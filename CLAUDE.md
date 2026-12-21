@@ -25,10 +25,10 @@
 - **Every PR keeps the docs true.** It updates its line in `docs/hot.md`, and `docs/architecture/`, `docs/product.md` and `docs/runbooks/` where it changes what they say, and adds or edits an ADR for a lasting technical choice (`docs/adr/README.md` says when). Outside research goes in `docs/research/`, a platform's rules in `docs/platforms/`.
 - **Trunk-based.** Branch from `main`; merge back as soon as the checks pass and your own `/code-review` findings are fixed. Stacks are at most 3 PRs deep, each branch already in a PR.
 - **`main` changes only through a PR.** The `.githooks/pre-push` hook refuses a direct push. The deny list in `.claude/settings.json` blocks `--no-verify`, force pushes, pushes to `main` and `rm -rf`; don't look for a way round either (ADR 0003).
-- **Checks run on the owner's Mac** (ADR 0004): `harness/check --pr <n>` before every merge, its summary pasted into the PR body under "## Local checks". Full suites run only that way, so they wait their turn; single test files while developing.
+- **Checks run on the owner's Mac** (ADR 0004): `istack check --pr <n>` before every merge, its summary pasted into the PR body under "## Local checks". Full suites run only that way, so they wait their turn; single test files while developing.
 - **Unfinished or unproven features merge behind a flag, off** (ADR 0005).
 - **Bug fixes start with a failing test.** Rules that must hold for every input (money, permissions, limits, never doing a thing twice) get a property test beside the examples.
-- **Strict linting, always.** The linter runs at its strictest with warnings as errors, and has this project's own rules. An exception is one line, with the reason beside it. The formatter runs on each file Claude edits (`harness/format-edited`), and `check format` gates the merge.
+- **Strict linting, always.** The linter runs at its strictest with warnings as errors, and has this project's own rules. An exception is one line, with the reason beside it. The formatter runs on each file Claude edits (`istack format-edited`), and `check format` gates the merge.
 - **A correction made twice becomes a check, not more text:** a lint rule whose message names the cause and the fix, proven on a bad and an allowed sample, or a test (ADR 0003).
 - **Watch production yourself,** once something is live. After each deploy and live test, read the error tracker and the server logs, fix what is real, and close what is fixed.
 - **Free tiers only.** Pick services with a free plan that can't turn into a bill. A paid plan, or a sign-up that asks for a card, goes in `docs/owner-todo.md` with the price and why.
@@ -61,8 +61,9 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 7. **No secrets in code, docs, logs or prompts.** Environment variables only, each named in `.env.example`.
 
 ## Commands
-- All checks before a merge: `harness/check --pr <n>`. What it runs is listed in `harness/checks`.
-- Docs only: `harness/docs-lint`
+- All checks before a merge: `istack check --pr <n>`. What it runs is listed in `harness/checks`.
+- Docs only: `istack docs`. The guards only: `istack doctor`
+- `istack` missing on this machine: https://github.com/irakli941/istack-cli#install
 - Install: {{INSTALL_COMMAND}}
 - Run it: {{RUN_COMMAND}}
 - One test file: {{ONE_TEST_COMMAND}}

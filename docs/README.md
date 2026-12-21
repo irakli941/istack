@@ -1,6 +1,6 @@
 # Docs index
 
-Start here. Find the row for your task, open only those pages, and follow their links. `harness/docs-lint` fails when a page points at something missing, is linked from no index, or contradicts another page about status.
+Start here. Find the row for your task, open only those pages, and follow their links. `istack docs` fails when a page points at something missing, is linked from no index, or contradicts another page about status.
 
 ## Every task
 | Page | What it answers |

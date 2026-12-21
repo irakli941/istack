@@ -5,7 +5,7 @@ description: Check all of docs/ against the code on main and fix what is stale. 
 
 # Docs checkup
 
-`harness/docs-lint` already catches broken pointers, orphan pages and statuses that disagree; run it first and clear its warnings. This is the part that needs judgement: is what the pages say still true?
+`istack docs` already catches broken pointers, orphan pages and statuses that disagree; run it first and clear its warnings. This is the part that needs judgement: is what the pages say still true?
 
 1. **Find the window.** `docs/architecture/README.md` says the date and PR it was last checked against. List what merged since: `gh pr list --state merged --search "merged:>=<date>" --limit 1000 --json number,title,mergedAt`. No date there yet, or the owner asked for everything: drop `--search` and take every merged PR.
 2. **Walk the PRs.** For each one, compare the pages it should have changed with the code on `main`:
@@ -23,7 +23,7 @@ description: Check all of docs/ against the code on main and fix what is stale. 
    - an item in `docs/owner-todo.md` that is already done.
 4. **Fix the pages in one docs PR.** The code on `main` settles a disagreement. When the code looks wrong rather than the page, leave the page and report the bug.
 5. **Run the walk test** below on the fixed pages.
-6. **Move the "Checked against" line** to today and the last PR, log the checkup in `docs/decisions.md`, and list in the PR body what was stale. The same kind of staleness for the second time becomes a check in `harness/docs-lint` with a case in `harness/selftest` (ADR 0003).
+6. **Move the "Checked against" line** to today and the last PR, log the checkup in `docs/decisions.md`, and list in the PR body what was stale. The same kind of staleness for the second time becomes a check: a test, or another line in `harness/checks` (ADR 0003).
 
 ## The walk test
 
@@ -46,4 +46,4 @@ Shortens `docs/decisions.md` without losing a word. The entries themselves are n
 1. Keep the newest 20 entries. Move the older ones, word for word and in order, to `docs/decisions/<first date>-to-<last date>.md` (dates as `2027-01-10`), and add its row in `docs/decisions/README.md`.
 2. Under `## Still in force, from folded entries`, the first section of `docs/decisions.md`, write one line for each moved decision that still holds, grouped by subject, linking to its entry. Take every number and name from the entry itself. One that a later entry reversed gets no line; one you can't tell gets a line saying so.
 3. Prove nothing was lost. Both counts are the same before and after, not counting the "Still in force" heading: `cat docs/decisions.md docs/decisions/2*.md | grep -c '^## '`. And every removed line is in the new file: `git diff docs/decisions.md | grep '^-' | grep -v '^--- a/' | cut -c2- | grep -vxFf docs/decisions/<new file>.md` prints nothing.
-4. `harness/docs-lint` passes. A pointer from another page to a moved heading now points at the new file.
+4. `istack docs` passes. A pointer from another page to a moved heading now points at the new file.

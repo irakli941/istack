@@ -21,7 +21,7 @@ Used the same way here, in PRs and in every message to the owner.
 "On" and "tested live" are separate facts. A feature can be one without the other, so write both.
 
 ## Features
-A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested live" is "no", or the date and how. `harness/docs-lint` compares each row with its spec.
+A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested live" is "no", or the date and how. `istack docs` compares each row with its spec.
 
 | Feature | Status | Tested live |
 |---|---|---|

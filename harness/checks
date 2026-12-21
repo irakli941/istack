@@ -1,12 +1,15 @@
-# What harness/check runs before every merge, in order. Any command in any language:
+# What `istack check` runs before every merge, in order. Any command in any language:
 #   check <name>: <command>
-# The formatter, given one file at a time. Claude Code runs it after each edit (harness/format-edited):
+# The formatter, given one file at a time. Claude Code runs it after each edit (`istack format-edited`):
 #   format: <command that formats the files named after it>
 # Files people see. A PR that changes one shows the changed screens, or says why not:
 #   screens: <folder or file>
 
-check docs: harness/docs-lint
-check harness: harness/selftest
+# The rules this project is checked by. A newer istack still checks it the same way.
+istack: 1
+
+check docs: istack docs
+check harness: istack doctor
 
 # The project's own. The tools are chosen at setup; "lint" and "test" are always here (ADR 0003).
 # Lint is the strictest setting the language has, plus this project's own rules, with warnings as

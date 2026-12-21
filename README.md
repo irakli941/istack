@@ -54,7 +54,11 @@ You need [Claude Code](https://claude.com/product/claude-code), `git` and the [G
 gh repo create my-app --template irakli941/istack --private --clone
 ```
 
-**2. Install the workflow plugin.** Once per computer.
+**2. Install the checker and the workflow plugin.** Once per computer.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh
+```
 
 ```bash
 claude plugin install pstack --marketplace michael-denyer/pstack-claude
@@ -99,7 +103,7 @@ A rule written in prose gets read, then forgotten, then broken again. So istack 
 
 1. **A bug fix starts with a failing test.** Otherwise nobody knows whether the fix fixed anything.
 2. **The second time a mistake shows up, it becomes a check.** A lint rule whose message names the cause and the fix, or a test.
-3. **From then on `harness/check` refuses it before merge.** Nobody has to remember.
+3. **From then on `istack check` refuses it before merge.** Nobody has to remember.
 
 ## What's in the box
 
@@ -120,9 +124,7 @@ my-app/
 │   ├── specs/          one short spec per feature
 │   └── owner-todo.md   what only you can do
 ├── harness/
-│   ├── check           every check, one command
-│   ├── checks          your linter and tests
-│   └── docs-lint       keeps the docs true
+│   └── checks          your linter and tests, one per line
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
 │   └── skills/         setup, grilling, docs checkup
@@ -147,12 +149,14 @@ my-app/
 <summary><b>Checks</b> (4)</summary>
 <br />
 
-| Script | What it does |
+| Command | What it does |
 |---|---|
-| [`harness/check`](harness/check) | Runs every check before a merge, on your computer. Its summary goes in the pull request |
-| [`harness/docs-lint`](harness/docs-lint) | Finds broken links, orphan pages, stale pages and pages that disagree about a feature's status |
-| [`harness/selftest`](harness/selftest) | Tests the guards themselves on good and bad samples, so an edit can't switch one off unnoticed |
-| [`harness/format-edited`](harness/format-edited) | Formats each file right after Claude edits it, so spacing is never a review comment |
+| `istack check` | Runs every check in [`harness/checks`](harness/checks) before a merge, on your computer. Its summary goes in the pull request |
+| `istack docs` | Finds broken links, orphan pages, stale pages and pages that disagree about a feature's status |
+| `istack doctor` | Tries the guards themselves, the hook and the blocked commands, so an edit can't switch one off unnoticed |
+| `istack format-edited` | Formats each file right after Claude edits it, so spacing is never a review comment |
+
+All four are one program, [`istack`](https://github.com/irakli941/istack-cli).
 
 </details>
 
@@ -182,6 +186,10 @@ my-app/
 
 </details>
 
+## Why Go
+
+A skill is an instruction, and Claude can skip an instruction. So the checks are a real program, [`istack`](https://github.com/irakli941/istack-cli), and it says no before a merge. It is written in Go, so it is one small file with nothing else to install. It works with any language your project uses, and it behaves the same on every machine.
+
 ## FAQ
 
 <details>
@@ -204,7 +212,7 @@ Those are workflow packs: skills for how to plan, build and review. istack is th
 <summary><b>Do I need to know how to code?</b></summary>
 <br />
 
-No. You need to know what you want, and to say yes or no to one page of scope. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
+No. You need to know what you want, and to say yes or no to one page of scope. If you do read code, the checker is [one small Go program](https://github.com/irakli941/istack-cli) with no dependencies.
 
 </details>
 
@@ -279,7 +287,7 @@ The ideas are theirs. The selection and the wiring are istack.
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `harness/check` before you open one. The banners are code too: edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`.
+Issues and pull requests are welcome. Run `istack check` before you open one. The banners are code too: edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`.
 
 ## Licence
 
