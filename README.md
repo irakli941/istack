@@ -34,10 +34,10 @@ A month in, your project is too big for Claude to keep in its head, and the same
 You could catch all three yourself, by checking every change Claude makes. istack makes the repo do it. Your project starts with three things already in place:
 
 - **Memory.** `docs/` holds what is being built, what was decided and why. Every session starts from it, so you never explain your project twice.
-- **Proof.** Before anything merges, one command runs the linter, the tests and a docs check. And nothing is just "done": a feature is *planned*, *built*, *on* or *tested live*.
+- **Proof.** Before any change goes in, one command looks for mistakes in the code, runs the tests and checks the docs. And nothing is just "done": a feature is *planned*, *built*, *on* or *tested live*.
 - **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes an automatic check. The third time, a machine says no.
 
-Your part is small: say what you want, approve one page of scope, and handle the few things only you can, like passwords and payments. Any language works, because Claude picks the stack at setup.
+Your part is small: say what you want, approve one page of scope, and handle the few things only you can, like passwords and payments. Any programming language works: Claude picks the tools that fit your project at setup.
 
 ## Quick start
 
@@ -76,7 +76,7 @@ cd my-app && claude
 Set up this project. It is called my-app and it ...
 ```
 
-Claude reads the kit, writes a one-page scope and stops for your yes. Then it picks the stack, sets up the linter and the tests, breaks one rule on purpose to watch the check fail, and opens the first pull request.
+Claude reads the kit, writes a one-page scope and stops for your yes. Then it picks the tools, sets up the checks and the tests, breaks one rule on purpose to watch the check fail, and opens the first pull request.
 
 <details>
 <summary><b>No GitHub CLI</b></summary>
@@ -154,7 +154,7 @@ my-app/
 | Command | What it does |
 |---|---|
 | `istack check` | Runs every check in [`harness/checks`](harness/checks) before a merge, on your computer. Its summary goes in the pull request |
-| `istack docs` | Finds broken links, orphan pages, stale pages and pages that disagree about a feature's status |
+| `istack docs` | Finds broken links, pages nothing links to, out-of-date pages and pages that disagree about a feature's status |
 | `istack doctor` | Tries the guards themselves, the hook and the blocked commands, so an edit can't switch one off unnoticed |
 | `istack format-edited` | Formats each file right after Claude edits it, so spacing is never a review comment |
 
@@ -183,7 +183,7 @@ All four are one program, [`istack`](https://github.com/irakli941/istack-cli).
 | [`CLAUDE.md`](CLAUDE.md) | The rules, in under 10,000 characters. Every session loads it |
 | [`docs/hot.md`](docs/hot.md) | Where work stands, in under 3,000 characters. Every session loads it too |
 | [`docs/product.md`](docs/product.md) | The scope, and how far each feature got |
-| [`docs/decisions.md`](docs/decisions.md) and [`docs/adr/`](docs/adr/README.md) | Every decision with its reason. The log folds when it gets long |
+| [`docs/decisions.md`](docs/decisions.md) and [`docs/adr/`](docs/adr/README.md) | Every decision with its reason. When the log gets long, old entries move to an archive and a summary stays |
 | [`docs/owner-todo.md`](docs/owner-todo.md) | The things only you can do, such as passwords and payments, with exact steps |
 
 </details>
@@ -230,7 +230,7 @@ Yes. MIT. You bring your own Claude Code plan.
 <summary><b>Which languages and frameworks does it support?</b></summary>
 <br />
 
-Any. At setup Claude picks what fits your product, writes down why, and puts that stack's linter, formatter and test runner into [`harness/checks`](harness/checks).
+Any. At setup Claude picks what fits your product, writes down why, and adds the matching linter, formatter and tests to [`harness/checks`](harness/checks).
 
 </details>
 
@@ -272,8 +272,8 @@ The ideas are theirs. The selection and the wiring are istack.
 | The workflow: plan, build, review | [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), [ported to Claude Code](https://github.com/michael-denyer/pstack-claude) by Michael Denyer |
 | `grilling`, `grill-me`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `docs/` as memory | Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) |
-| `hot.md`, the log that folds, the docs linter | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
-| The walk test | [icm-architect](https://github.com/RinDig/icm-architect) |
+| `hot.md`, the decision log's archive, the docs check | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
+| Testing the docs on a session with no memory | [icm-architect](https://github.com/RinDig/icm-architect) |
 | Blocked commands, a formatter after each edit | [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) |
 
 <details>
@@ -281,7 +281,7 @@ The ideas are theirs. The selection and the wiring are istack.
 <br />
 
 - **A second workflow pack.** Two sets of plan, review and ship steps contradict each other.
-- **A built-in stack.** Setup picks the linter and the tests, because Node tooling is wrong for a Swift project.
+- **A fixed tech stack.** Setup picks the linter and tests that fit your project's language.
 - **claude-obsidian as a plugin.** Three of its ideas were enough.
 - **icm-architect's stage folders.** Specs and pull requests do that job here.
 
