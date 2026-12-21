@@ -2,7 +2,8 @@
 // then a bug that has been here before bounces off the checks and comes back as a rule.
 import { brick, bubble, bug, burst, color, frame, heading, steps, terminal, tick, timeline } from './lib.mjs';
 
-export function hero() {
+// `compact` is the narrow version for phones: the words on top, the stack below, no terminal.
+export function hero({ compact = false } = {}) {
   const T = 24;
   const tl = timeline(T);
   const CX = 850; // middle of the stack
@@ -68,8 +69,8 @@ export function hero() {
   const shield = `${dome} stroke-dasharray="2 15" opacity="0" class="${tl.show(15.9, 17.8, 0.2)}"/>
 ${dome} opacity="0" class="${tl.anim([[0, { o: 0 }, 'hold'], [HIT, { o: 1 }, 'out'], [HIT + 0.5, { o: 0 }, 'hold']])}"/>`;
   const fly = tl.anim([
-    [0, { x: 1160, y: -50, r: 20, o: 0 }, 'hold'],
-    [15.3, { x: 1160, y: -50, r: 20, o: 1 }, 'in'],
+    [0, { x: 1270, y: -64, r: 20, o: 0 }, 'hold'],
+    [15.3, { x: 1270, y: -64, r: 20, o: 1 }, 'in'],
     [HIT, { x: 983, y: 92, r: 35, o: 1 }, 'out'],
     [HIT + 0.42, { x: 1068, y: 34, r: 260, o: 1 }, 'in'],
     [HIT + 1.0, { x: 1122, y: 352, r: 540, o: 1 }, 'out'],
@@ -118,8 +119,18 @@ ${dome} opacity="0" class="${tl.anim([[0, { o: 0 }, 'hold'], [HIT, { o: 1 }, 'ou
   const ground = `<path d="M628 ${GROUND + 2} H1172" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
 <text x="1168" y="${GROUND + 26}" font-size="13" letter-spacing="2" text-anchor="end" class="mb mu">main</text>`;
 
-  const body = [left, ground, crane, rules, memory, checks, appBrick, scan, dust, note, ticks, confetti, shield, bonk, `<g opacity="0" class="${fly}">${bug()}</g>`, dizzy, poof, rule, nope, phew].join('\n');
+  // On the narrow version the heading sits above the stack, so the brick comes down from a beam under it.
+  const BEAM = 40;
+  const hung = (inner) => (compact ? `<g clip-path="url(#below)">${inner}</g>` : inner);
+  const beam = compact
+    ? `<clipPath id="below"><rect x="0" y="${BEAM}" width="1400" height="600"/></clipPath>
+<path d="M${CX - 170} ${BEAM} H${CX + 170}" stroke="var(--text)" stroke-width="6" stroke-linecap="round" opacity="0" class="${tl.show(0.2, 7.6)}"/>`
+    : '';
+  const scene = [ground, beam, hung(crane), rules, memory, checks, hung(appBrick), scan, dust, note, ticks, confetti, shield, bonk, `<g opacity="0" class="${fly}">${bug()}</g>`, dizzy, poof, rule, nope, phew].join('\n');
+  const title = heading({ eyebrow: 'A CLAUDE CODE TEMPLATE', title: 'istack', size: 92, lines: [['Claude writes the code.'], ['The repo keeps it honest.', 'ac']] });
+  const body = compact ? `${title}\n<g transform="translate(-542 196)">${scene}</g>` : `${left}\n${scene}`;
   return frame({
+    ...(compact ? { w: 680, h: 620 } : {}),
     label:
       'istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named "your app" is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule.',
     css: tl.css(),

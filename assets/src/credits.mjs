@@ -11,11 +11,12 @@ export const sources = [
   { name: 'claude-code-best-practice', took: 'hard blocks, auto-format', fill: '#FF9BC0' },
 ];
 
-export function credits() {
+// `compact` is the narrow version for phones: the tower without the list beside it.
+export function credits({ compact = false } = {}) {
   const T = 16;
   const tl = timeline(T);
-  const CX = 902;
-  const GROUND = 388;
+  const CX = compact ? 250 : 902;
+  const GROUND = compact ? 478 : 388;
   const BH = 43;
   const first = 0.9;
   const every = 0.75;
@@ -42,12 +43,15 @@ export function credits() {
   });
 
   const body = [
-    heading({ eyebrow: 'CREDITS', title: 'Standing on shoulders.', size: 50, y: 52, lines: [['Six projects did the thinking first.']] }),
-    ledger,
+    compact
+      ? heading({ eyebrow: 'CREDITS', title: 'Standing on shoulders.', size: 37, x: 36, y: 46 })
+      : heading({ eyebrow: 'CREDITS', title: 'Standing on shoulders.', size: 50, y: 52, lines: [['Six projects did the thinking first.']] }),
+    compact ? '' : ledger,
     `<path d="M${CX - 250} ${GROUND + 2} H${CX + 250}" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>`,
     `<g transform="translate(${CX} ${GROUND})"><g class="${sway}">${tower}${us}${thanks}</g></g>`,
   ].join('\n');
   return frame({
+    ...(compact ? { w: 500, h: 510 } : {}),
     label: `Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks. ${sources.map((s) => `${s.name}: ${s.took}`).join('. ')}.`,
     css: tl.css(),
     body,
