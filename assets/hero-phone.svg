@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 620" width="680" height="620" role="img" aria-label="istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named &quot;your app&quot; is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 650" width="680" height="650" role="img" aria-label="istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named &quot;your app&quot; is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule.">
 <title>istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named &quot;your app&quot; is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule.</title>
 <defs>
 <style>
@@ -123,17 +123,17 @@ text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.6" fill="var(--dot)"/></pattern>
-<clipPath id="card"><rect width="680" height="620" rx="22"/></clipPath>
+<clipPath id="card"><rect width="680" height="650" rx="22"/></clipPath>
 </defs>
 <g clip-path="url(#card)">
-<rect width="680" height="620" fill="var(--paper)"/>
-<rect width="680" height="620" fill="url(#dots)"/>
+<rect width="680" height="650" fill="var(--paper)"/>
+<rect width="680" height="650" fill="url(#dots)"/>
 <text x="56" y="58" font-size="13" letter-spacing="3.2" class="mb ac">A CLAUDE CODE TEMPLATE</text>
 <text x="53" y="148.16" font-size="92" letter-spacing="-1.84" class="h t">istack</text><text x="56" y="188.16" font-size="25" class="b t">Claude writes the code.</text><text x="56" y="219.16" font-size="25" class="b ac">The repo keeps it honest.</text>
-<g transform="translate(-542 196)"><path d="M628 376 H1172" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(-542 226)"><path d="M628 376 H1172" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
 <text x="1168" y="400" font-size="13" letter-spacing="2" text-anchor="end" class="mb mu">main</text>
-<clipPath id="below"><rect x="0" y="40" width="1400" height="600"/></clipPath>
-<path d="M680 40 H1020" stroke="var(--text)" stroke-width="6" stroke-linecap="round" opacity="0" class="a105"/>
+<clipPath id="below"><rect x="0" y="50" width="1400" height="600"/></clipPath>
+<path d="M680 50 H1020" stroke="var(--text)" stroke-width="6" stroke-linecap="round" opacity="0" class="a105"/>
 <g clip-path="url(#below)"><g transform="translate(850 0)"><g class="a9" transform="translate(0 -300)">
 <path d="M0 -400 V124" stroke="var(--text)" stroke-width="4"/>
 <rect x="-21" y="121" width="42" height="15" rx="4" fill="var(--text)"/></g></g></g>
@@ -194,5 +194,5 @@ text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 <g transform="translate(672 174)"><g opacity="0" class="a63"><path d="M-90.4 -62 h96.4 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-14 l-6 16 l-12 -16 h-64.4 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z" fill="#fff" class="o" stroke-width="4"/>
 <text x="-42.2" y="-30" font-size="24" text-anchor="middle" class="h ln">phew.</text></g></g></g>
 </g>
-<rect x="1.5" y="1.5" width="677" height="617" rx="21" fill="none" stroke="var(--edge)" stroke-width="3"/>
+<rect x="1.5" y="1.5" width="677" height="647" rx="21" fill="none" stroke="var(--edge)" stroke-width="3"/>
 </svg>

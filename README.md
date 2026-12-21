@@ -6,8 +6,8 @@
 <h1 align="center">istack</h1>
 
 <p align="center">
-  <b>Claude writes the code. The repo keeps it honest.</b><br />
-  A GitHub template for <a href="https://claude.com/product/claude-code">Claude Code</a> projects that have to last longer than a weekend.
+  <b>Day one with Claude Code is easy. istack is for day thirty.</b><br />
+  A GitHub template that gives your <a href="https://claude.com/product/claude-code">Claude Code</a> project a memory, proof, and rules with teeth.
 </p>
 
 <p align="center">
@@ -25,21 +25,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>
 
-**Day one with Claude Code is easy. istack is for day thirty.**
-
-By then the project is bigger than one conversation, and the same three things go wrong:
+A month in, your project is bigger than one conversation, and the same three things go wrong:
 
 - Claude starts a session with no idea what you decided last week.
 - "Done" turns out to mean written, not working.
 - The mistake you corrected on Monday is back on Thursday.
 
-You can catch all three by reading every diff. istack makes the repo catch them instead. It is a starting repo with three things already in place under your app:
+You can catch all three by reading every diff. istack makes the repo do it. Your project starts with three things already in place:
 
 - **Memory.** `docs/` holds what is being built, what was decided and why. Every session starts from it, so you never explain your project twice.
-- **Proof.** Before anything merges, one command runs the linter, the tests and a docs check, and its result goes in the pull request. "Done" has to pass it.
-- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test, so the third time is refused by a machine.
+- **Proof.** Before anything merges, one command runs the linter, the tests and a docs check. And nothing is just "done": a feature is *planned*, *built*, *on* or *tested live*.
+- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test. The third time, a machine says no.
 
-Your part is small: say what you want, approve one page of scope, and do the few things only you can, like passwords and payments. It works in any language: Claude picks the stack at setup.
+Your part is small: say what you want, approve one page of scope, and handle the few things only you can, like passwords and payments. Any language works, because Claude picks the stack at setup.
 
 ## Quick start
 
@@ -103,36 +101,32 @@ A rule written in prose gets read, then forgotten, then broken again. So istack 
 2. **The second time a mistake shows up, it becomes a check.** A lint rule whose message names the cause and the fix, or a test.
 3. **From then on `harness/check` refuses it before merge.** Nobody has to remember.
 
-The same goes for the dangerous commands. Force pushes, pushes to `main`, `--no-verify` and `rm -rf` are blocked in [`.claude/settings.json`](.claude/settings.json).
-
-And nothing is called done early. A feature is *planned*, *built*, *on* or *tested live*, and `harness/docs-lint` fails when two pages disagree about which.
-
 ## What's in the box
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/box-phone.svg" />
-  <img src="assets/box.svg" width="100%" alt="Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the checks: lint, tests and docs, before every merge. It says: prove it." />
+  <img src="assets/box.svg" width="100%" alt="Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the proof: lint, tests and docs, before every merge. It says: prove it." />
 </picture>
 
 Your new repository starts like this. Every part is a plain file you can read and change.
 
 ```
 my-app/
-├── CLAUDE.md             the rules, read every session
+├── CLAUDE.md           the rules, read every session
 ├── docs/
-│   ├── hot.md            where work stands right now
-│   ├── product.md        the scope you approved
-│   ├── decisions.md      every decision, with its reason
-│   ├── specs/            a short spec for each feature
-│   └── owner-todo.md     the few things only you can do
+│   ├── hot.md          where work stands
+│   ├── product.md      the scope you approved
+│   ├── decisions.md    every decision, and why
+│   ├── specs/          one short spec per feature
+│   └── owner-todo.md   what only you can do
 ├── harness/
-│   ├── check             every check, in one command
-│   ├── checks            your linter and tests, as plain commands
-│   └── docs-lint         catches docs that are stale or disagree
+│   ├── check           every check, one command
+│   ├── checks          your linter and tests
+│   └── docs-lint       keeps the docs true
 ├── .claude/
-│   ├── settings.json     the dangerous commands, blocked
-│   └── skills/           setup, arguing with a plan, checking the docs
-└── .githooks/pre-push    no pushes straight to main
+│   ├── settings.json   dangerous commands, blocked
+│   └── skills/         setup, grilling, docs checkup
+└── .githooks/pre-push  no pushes straight to main
 ```
 
 <details>
