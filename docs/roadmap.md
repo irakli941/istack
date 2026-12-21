@@ -1,0 +1,15 @@
+# Roadmap
+
+What comes in which order. The state of each feature is in [product.md](product.md).
+
+Each phase ends in something that can be checked, and starts with what takes longest to arrive from outside: accounts, approvals, reviews.
+
+## Phase 0: accounts and approvals
+The owner's steps are in [owner-todo.md](owner-todo.md).
+
+## Phase 1: one feature, end to end
+The smallest useful path, deployed and tested live.
+
+## Phase 2: the rest of v1
+
+## Phase 3: launch
