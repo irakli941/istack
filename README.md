@@ -39,7 +39,7 @@ You can catch all three by reading every diff. istack makes the repo catch them 
 - **Proof.** Before anything merges, one command runs the linter, the tests and a docs check, and its result goes in the pull request. "Done" has to pass it.
 - **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test, so the third time is refused by a machine.
 
-Your part is small: say what you want, approve one page of scope, and do the few things only you can, like passwords and payments. No language is built in. Claude picks the stack at setup.
+Your part is small: say what you want, approve one page of scope, and do the few things only you can, like passwords and payments. It works in any language: Claude picks the stack at setup.
 
 ## Quick start
 
@@ -194,7 +194,7 @@ my-app/
 <summary><b>How is this different from a good CLAUDE.md?</b></summary>
 <br />
 
-A `CLAUDE.md` is text. Claude reads it and mostly follows it. istack keeps that text short and backs it with things that run: a check before every merge, commands that are blocked outright, and a linter for the docs themselves. A rule that gets broken twice moves out of the text and into a check.
+A `CLAUDE.md` is text, and text gets skipped. istack keeps that text short and backs it with things that run: a check before every merge, commands that are blocked outright, and a linter for the docs themselves. A rule that gets broken twice moves out of the text and into a check.
 
 </details>
 
@@ -231,18 +231,10 @@ Any. At setup Claude picks what fits your product, writes down why, and puts tha
 </details>
 
 <details>
-<summary><b>Why do the checks run on my computer and not in GitHub Actions?</b></summary>
-<br />
-
-Free Actions minutes for private repositories run out, and a starter kit shouldn't send you a bill. So `harness/check` runs on your computer and puts its summary in the pull request.
-
-</details>
-
-<details>
 <summary><b>Does it work with Cursor, Codex or other agents?</b></summary>
 <br />
 
-It is built for Claude Code. The docs and skills are plain Markdown, so they work anywhere. The blocked commands and the hooks are Claude Code settings.
+It is built for Claude Code. The docs and skills are plain Markdown, so they work anywhere.
 
 </details>
 
@@ -269,7 +261,7 @@ Yes. It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Sh
   <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
 </picture>
 
-Every idea in here is public. istack is the selection: which ones to use, how little of each, and the wiring that makes them work as one.
+The ideas are theirs. The selection and the wiring are istack.
 
 | Part | Comes from |
 |---|---|
@@ -281,7 +273,7 @@ Every idea in here is public. istack is the selection: which ones to use, how li
 | Blocked commands, a formatter after each edit | [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) |
 
 <details>
-<summary><b>What was left out, and why</b></summary>
+<summary><b>Left out on purpose</b></summary>
 <br />
 
 - **A second workflow pack.** Two sets of plan, review and ship steps contradict each other.
