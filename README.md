@@ -37,7 +37,7 @@ You can catch all three by reading every diff. istack makes the repo catch them 
 
 - **Memory.** `docs/` holds what is being built, what was decided and why. Every session starts from it, so you never explain your project twice.
 - **Proof.** Before anything merges, one command runs the linter, the tests and a docs check, and its result goes in the pull request. "Done" has to pass it.
-- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test, so the third time is refused by a machine and not caught by you.
+- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test, so the third time is refused by a machine.
 
 Your part is small: say what you want, approve one page of scope, and do the few things only you can, like passwords and payments. No language is built in. Claude picks the stack at setup.
 
@@ -72,7 +72,7 @@ cd my-app && claude
 Set up this project. It is called my-app and it ...
 ```
 
-Claude reads the kit, writes a one-page scope and stops for your yes. Then it picks the stack, sets up the linter and the tests, breaks one rule on purpose to watch the check fail, and opens the first pull request. The setup skill deletes itself when it is done.
+Claude reads the kit, writes a one-page scope and stops for your yes. Then it picks the stack, sets up the linter and the tests, breaks one rule on purpose to watch the check fail, and opens the first pull request.
 
 <details>
 <summary><b>No GitHub CLI</b></summary>
@@ -100,10 +100,10 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 A rule written in prose gets read, then forgotten, then broken again. So istack keeps the prose short and moves what it can into something that runs.
 
 1. **A bug fix starts with a failing test.** Otherwise nobody knows whether the fix fixed anything.
-2. **The second time a mistake shows up, it becomes a check.** That is a lint rule whose message names the cause and the fix, or a test. Each rule is proven on one bad sample and one good one.
+2. **The second time a mistake shows up, it becomes a check.** A lint rule whose message names the cause and the fix, or a test.
 3. **From then on `harness/check` refuses it before merge.** Nobody has to remember.
 
-The same goes for the dangerous commands. Force pushes, pushes to `main`, `--no-verify` and `rm -rf` are blocked in [`.claude/settings.json`](.claude/settings.json), not discouraged in a paragraph.
+The same goes for the dangerous commands. Force pushes, pushes to `main`, `--no-verify` and `rm -rf` are blocked in [`.claude/settings.json`](.claude/settings.json).
 
 And nothing is called done early. A feature is *planned*, *built*, *on* or *tested live*, and `harness/docs-lint` fails when two pages disagree about which.
 
@@ -169,7 +169,7 @@ my-app/
 | Part | What it does |
 |---|---|
 | [Deny list](.claude/settings.json) | Blocks the dangerous commands. Setup adds blocks for your product, such as its production database |
-| [`pre-push` hook](.githooks/pre-push) | Refuses a push to `main`. GitHub's free plan has no branch protection for private repositories |
+| [`pre-push` hook](.githooks/pre-push) | Refuses a push to `main` |
 | [Pull request template](.github/pull_request_template.md) | Asks for the proof: what was checked, how far it got, and the screens that changed |
 
 </details>
@@ -202,7 +202,7 @@ A `CLAUDE.md` is text. Claude reads it and mostly follows it. istack keeps that 
 <summary><b>How is it different from pstack, gstack or superpowers?</b></summary>
 <br />
 
-Those are workflow packs: skills for how to plan, build and review. istack is the repo around the workflow: the memory, the checks and the guardrails. It uses [pstack](https://github.com/michael-denyer/pstack-claude) for the workflow, and only pstack, because two packs bring two sets of steps that contradict each other. To use another pack, edit the "Which skill when" table in [`CLAUDE.md`](CLAUDE.md).
+Those are workflow packs: skills for how to plan, build and review. istack is the repo around the workflow: the memory, the checks and the guardrails. It runs on [pstack](https://github.com/michael-denyer/pstack-claude). To use another pack, change one table in [`CLAUDE.md`](CLAUDE.md).
 
 </details>
 
@@ -210,7 +210,7 @@ Those are workflow packs: skills for how to plan, build and review. istack is th
 <summary><b>Do I need to know how to code?</b></summary>
 <br />
 
-No. You need to know what you want, and to say yes or no to one page of scope. The kit is built for an owner who sets direction and doesn't review pull requests. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
+No. You need to know what you want, and to say yes or no to one page of scope. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
 
 </details>
 
@@ -218,7 +218,7 @@ No. You need to know what you want, and to say yes or no to one page of scope. T
 <summary><b>Is it free?</b></summary>
 <br />
 
-Yes. It is MIT licensed, with no account and nothing to pay for. You use it with your own Claude Code plan.
+Yes. MIT. You bring your own Claude Code plan.
 
 </details>
 
@@ -226,7 +226,7 @@ Yes. It is MIT licensed, with no account and nothing to pay for. You use it with
 <summary><b>Which languages and frameworks does it support?</b></summary>
 <br />
 
-Any. Nothing in the kit hints at one. At setup Claude picks what fits your product and writes down why, then puts that stack's linter, formatter and test runner into [`harness/checks`](harness/checks) as plain commands.
+Any. At setup Claude picks what fits your product, writes down why, and puts that stack's linter, formatter and test runner into [`harness/checks`](harness/checks).
 
 </details>
 
@@ -234,15 +234,7 @@ Any. Nothing in the kit hints at one. At setup Claude picks what fits your produ
 <summary><b>Why do the checks run on my computer and not in GitHub Actions?</b></summary>
 <br />
 
-Free Actions minutes for private repositories run out, and a starter kit shouldn't send you a bill. `harness/check` runs locally, two runs at a time, and its summary goes in the pull request. The cost is that GitHub itself won't stop a merge with failing checks. This repository is public, where Actions is free, so its own self-test does run there.
-
-</details>
-
-<details>
-<summary><b>Is the deny list a sandbox?</b></summary>
-<br />
-
-No. It stops accidents. A deny rule matches a command as Claude writes it, and the git hook stops slips, not intent. Treat both as guardrails and keep real secrets out of reach.
+Free Actions minutes for private repositories run out, and a starter kit shouldn't send you a bill. So `harness/check` runs on your computer and puts its summary in the pull request.
 
 </details>
 
@@ -250,23 +242,7 @@ No. It stops accidents. A deny rule matches a command as Claude writes it, and t
 <summary><b>Does it work with Cursor, Codex or other agents?</b></summary>
 <br />
 
-It is built and tested with Claude Code only. The docs and skills are plain Markdown and would travel. The deny list and the hooks are Claude Code settings and would not.
-
-</details>
-
-<details>
-<summary><b>Does it work on Windows?</b></summary>
-<br />
-
-Not tested. The scripts are `sh` and Perl, so WSL is the place to try.
-
-</details>
-
-<details>
-<summary><b>Will my project get later improvements to the template?</b></summary>
-<br />
-
-No. A repository made from a template is a copy, not a fork. To pick up a change, copy the file across.
+It is built for Claude Code. The docs and skills are plain Markdown, so they work anywhere. The blocked commands and the hooks are Claude Code settings.
 
 </details>
 
@@ -274,7 +250,7 @@ No. A repository made from a template is a copy, not a fork. To pick up a change
 <summary><b>Has it built anything real?</b></summary>
 <br />
 
-It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify shops that is being built this way. Everything about WhatsApp and Shopify stayed behind. What is left is the part that would have helped on day one.
+Yes. It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify shops, which is built this way.
 
 </details>
 
@@ -293,14 +269,14 @@ It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify
   <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
 </picture>
 
-Every idea in here is public, and most are someone else's. istack is the selection: which ones to use, how little of each, and the wiring that makes them work as one.
+Every idea in here is public. istack is the selection: which ones to use, how little of each, and the wiring that makes them work as one.
 
 | Part | Comes from |
 |---|---|
-| The workflow: plan, build, review | [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), in Michael Denyer's [port for Claude Code](https://github.com/michael-denyer/pstack-claude). Installed as a plugin, not copied |
-| `grilling`, `grill-me`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills), copied with their MIT licence |
+| The workflow: plan, build, review | [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), [ported to Claude Code](https://github.com/michael-denyer/pstack-claude) by Michael Denyer |
+| `grilling`, `grill-me`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `docs/` as memory | Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) |
-| `hot.md`, the log that folds, the docs linter | Ideas from [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
+| `hot.md`, the log that folds, the docs linter | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
 | The walk test | [icm-architect](https://github.com/RinDig/icm-architect) |
 | Blocked commands, a formatter after each edit | [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) |
 
@@ -308,25 +284,17 @@ Every idea in here is public, and most are someone else's. istack is the selecti
 <summary><b>What was left out, and why</b></summary>
 <br />
 
-- **A second workflow pack.** Two sets of plan, review and ship steps contradict each other, so pstack is the only one.
-- **A built-in stack.** A strict linter and tests are required, but setup chooses them. Node tooling is wrong for a Swift project.
-- **claude-obsidian as a plugin.** It is a 15-skill pack for research notes and it needs Python. Three of its ideas were enough.
-- **icm-architect's numbered stage folders.** They suit repeating content work. Specs and pull requests do that job here.
-
-The [decision records](docs/adr/README.md) give the reasons in full.
+- **A second workflow pack.** Two sets of plan, review and ship steps contradict each other.
+- **A built-in stack.** Setup picks the linter and the tests, because Node tooling is wrong for a Swift project.
+- **claude-obsidian as a plugin.** Three of its ideas were enough.
+- **icm-architect's stage folders.** Specs and pull requests do that job here.
 
 </details>
 
 ## Contributing
 
-Issues and pull requests are welcome. Before you open one, run the kit's own checks:
-
-```bash
-harness/check
-```
-
-A new or changed guard needs a case in [`harness/selftest`](harness/selftest): one sample it must catch and one it must leave alone. The banners are code as well. Edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`, which also draws the narrow versions that phones get.
+Issues and pull requests are welcome. Run `harness/check` before you open one. The banners are code too: edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`.
 
 ## Licence
 
-[MIT](LICENSE). The three skills copied from mattpocock/skills keep their own MIT licence beside them. The banners embed [Rubik](https://github.com/googlefonts/rubik) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) under the [SIL Open Font License](assets/src/fonts).
+[MIT](LICENSE).
