@@ -234,7 +234,7 @@ It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify
 <summary><b>Why is it called istack?</b></summary>
 <br />
 
-[gstack](https://github.com/garrytan/gstack) is Garry Tan's. [pstack](https://github.com/cursor/plugins/tree/main/pstack) is poteto's. The i is mine. Another Claude Code kit, [Ilexpwh/istack](https://github.com/Ilexpwh/istack), got to the name too. The two are not related.
+[gstack](https://github.com/garrytan/gstack) is Garry Tan's. [pstack](https://github.com/cursor/plugins/tree/main/pstack) is poteto's. The i is mine.
 
 </details>
 
