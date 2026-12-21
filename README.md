@@ -25,15 +25,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>
 
-**istack is the part of a project that isn't the product:** the rules Claude follows, the memory it reads at the start of every session, and the checks that must pass before anything merges. Make a copy, say what you want to build, and approve one page of scope. After that the repo does the supervising.
+**istack is the setup I build products with, packed as a template.** I don't read every diff, so the repo has to. It holds the rules Claude follows, the memory it reads at the start of every session, and the checks that must pass before anything merges.
+
+It is not a framework, and few of the ideas are mine. It is my pick of what is already out there, wired into one repo. The last section says [what I took and what I left out](#standing-on-shoulders).
+
+A project goes like this:
 
 - **Scope.** You say what you want. Claude writes one page and waits for your yes.
-- **Build.** Every feature starts as a short spec, gets argued with, then gets built on a branch. `main` changes only through a pull request.
-- **Check.** One command, `harness/check`, runs the linter, the tests and the docs lint before every merge. It refuses to run in a project that has no linter or no tests.
-- **Remember.** What is being built, what was decided and why all live in `docs/`. A new session picks up from the files, not from a chat history.
-- **Learn.** A mistake made twice becomes a lint rule or a test, so there is no third time.
+- **Build.** Each feature gets a short spec, an argument and a branch. `main` changes only through a pull request.
+- **Check.** One command, `harness/check`, runs the linter, the tests and the docs lint before every merge.
+- **Remember.** What was built, what was decided and why all live in `docs/`. A new session starts from the files, not from a chat history.
+- **Learn.** A mistake made twice becomes a lint rule or a test. There is no third time.
 
-It assumes no language. Claude picks the stack at setup. The harness itself is `sh` and Perl, which your computer already has.
+No language is built in. Claude picks the stack at setup, and the harness itself is `sh` and Perl, which your computer already has.
 
 ## Quick start
 
@@ -103,6 +107,8 @@ And nothing is called done early. A feature is *planned*, *built*, *on* or *test
 
 ## What's in the box
 
+Everything is a plain file you can read and change.
+
 <details open>
 <summary><b>Skills</b> (5)</summary>
 <br />
@@ -162,7 +168,7 @@ And nothing is called done early. A feature is *planned*, *built*, *on* or *test
 <summary><b>Do I need to know how to code?</b></summary>
 <br />
 
-No. You need to know what you want, and to say yes or no to one page of scope. It was built for an owner who sets direction and doesn't review pull requests. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
+No. You need to know what you want, and to say yes or no to one page of scope. I set direction and don't review pull requests, and the kit is built for that. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
 
 </details>
 
@@ -245,29 +251,27 @@ It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify
   <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
 </picture>
 
-Very little here is new. istack mostly stacks these:
+Most of what makes this work was already out there. I went through it, kept what fit and left the rest. So istack is a selection: one workflow, three skills and a handful of ideas, wired to work as one.
 
-- **[pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (poteto), in Michael Denyer's [port for Claude Code](https://github.com/michael-denyer/pstack-claude). The whole workflow for planning, building and reviewing. It is installed as a plugin, not copied.
-- **[mattpocock/skills](https://github.com/mattpocock/skills).** `grilling`, `grill-me` and `writing-for-agents`, copied with their MIT licence beside them.
-- **Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).** `docs/` as a wiki that Claude maintains, with an index and a log.
-- **[claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian).** The short "where work stands" page, a decision log that folds, and a docs linter.
-- **[icm-architect](https://github.com/RinDig/icm-architect).** The walk test, where a session with no memory answers six questions from the files alone.
-- **[claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice).** Hard blocks in settings, and a formatter that runs after each edit.
+**What I took**
 
-<details>
-<summary><b>Left out on purpose</b></summary>
-<br />
+- **The workflow** is [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), in Michael Denyer's [port for Claude Code](https://github.com/michael-denyer/pstack-claude). It plans, builds and reviews. It is installed as a plugin, not copied.
+- **Three skills** come from [mattpocock/skills](https://github.com/mattpocock/skills): `grilling`, `grill-me` and `writing-for-agents`, copied with their MIT licence beside them.
+- **`docs/` as memory** is Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): a wiki that Claude maintains, with an index and a log.
+- **The "where work stands" page, the decision log that folds and the docs linter** are ideas from [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian).
+- **The walk test** is from [icm-architect](https://github.com/RinDig/icm-architect): a session with no memory answers six questions from the files alone.
+- **Hard blocks in settings and a formatter after each edit** are from [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice).
 
-| Option | Why it lost |
-|---|---|
-| Node, TypeScript and ESLint built in | The first version had them. They are wrong for a Swift or Python project, so setup picks the stack |
-| claude-obsidian, installed as it is | It is a 15-skill pack for research notes, it needs Python, and it would sit beside pstack |
-| icm-architect's numbered stage folders | They suit repeated content work. Specs and pull requests already do that job here |
-| Rules as text only | Claude reads them, sometimes forgets them, and repeats the mistake |
+**What I left out**
+
+- **A second workflow pack.** Two sets of plan, review and ship steps contradict each other, so pstack is the only one.
+- **A built-in stack.** A strict linter and tests are required, but setup chooses them. Node tooling is wrong for a Swift project.
+- **claude-obsidian as a plugin.** It is a 15-skill pack for research notes and it needs Python. Three of its ideas were enough.
+- **icm-architect's numbered stage folders.** They suit repeating content work. Specs and pull requests do that job here.
+
+**What I added** is the wiring: one command that runs every check, a self-test for the checks themselves, and a setup skill that fits the kit to your product.
 
 The [decision records](docs/adr/README.md) give the reasons in full.
-
-</details>
 
 ## Contributing
 
