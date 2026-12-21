@@ -45,12 +45,12 @@ Those numbers show volume, not quality. The better evidence is what happened to 
 
 | Date | What went wrong | What happened next |
 |---|---|---|
-| 8 Dec | A new Chrome version crashed the chat page. | A lint rule refuses the code pattern that caused it, in every file (PR 106). |
-| 10 Dec | One of several paths to WhatsApp skipped a signature, so the first real message was refused. | A lint rule allows that address in one place only (PR 173). |
-| 16 Dec | Six menus sent the wrong value when you chose "none". | The new lint rule found a seventh menu that nobody had noticed (PR 262). |
-| 16 Dec | When 8 requests created the same record at once, 61 to 70 of 80 attempts failed. | None of 80 fail now, and a lint rule refuses the old pattern (PR 272). |
-| 21 Dec | About 40 places in the docs were out of date. | A Claude session with no memory read the docs and found five contradictions. All are fixed (PR 297). |
-| 21 Dec | Two sending rules in the code disagreed with the docs. | The docs review in PR 297 found them. Failing tests came first, then the fix (PR 298). |
+| 8&nbsp;Dec | A new Chrome version crashed the chat page. | A lint rule refuses the code pattern that caused it, in every file (PR&nbsp;106). |
+| 10&nbsp;Dec | One of several paths to WhatsApp skipped a signature, so the first real message was refused. | A lint rule allows that address in one place only (PR&nbsp;173). |
+| 16&nbsp;Dec | Six menus sent the wrong value when you chose "none". | The new lint rule found a seventh menu that nobody had noticed (PR&nbsp;262). |
+| 16&nbsp;Dec | When 8 requests created the same record at once, 61 to 70 of 80 attempts failed. | None of 80 fail now, and a lint rule refuses the old pattern (PR&nbsp;272). |
+| 21&nbsp;Dec | About 40 places in the docs were out of date. | A Claude session with no memory read the docs and found five contradictions. All are fixed (PR&nbsp;297). |
+| 21&nbsp;Dec | Two sending rules in the code disagreed with the docs. | The docs review in PR&nbsp;297 found them. Failing tests came first, then the fix (PR&nbsp;298). |
 
 The checks did not catch everything. The first three problems turned up only when someone used the real app, which is why "built" and "tested live" are separate words here.
 
@@ -139,16 +139,13 @@ Claude writes a one-page scope and waits for your yes. Then it picks the stack, 
 This is what happens to each feature after that:
 
 ```mermaid
-flowchart LR
-    you(["You say what you want"]) --> scope["Claude writes the scope<br/>and questions it"]
-    scope --> yes{"Your yes"}
-    yes --> spec["Short spec<br/>per feature"]
-    spec --> build["Build on a branch"]
+flowchart TD
+    spec["Short spec, questioned by Claude"] --> build["Build on a branch"]
     build --> check{"harness/check"}
-    check -- fails --> build
-    check -- passes --> merge["Merge"]
-    merge --> docs[("docs/<br/>state, decisions, scope")]
-    docs -- "read by every session" --> spec
+    check -- "fails" --> build
+    check -- "passes" --> merge["Merge"]
+    merge --> docs[("docs/ says what changed and why")]
+    docs -- "every new session reads it" --> spec
     merge -. "same mistake twice" .-> rule["New lint rule or test"]
     rule -.-> check
 ```
