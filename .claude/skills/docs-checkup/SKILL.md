@@ -1,6 +1,6 @@
 ---
 name: docs-checkup
-description: Check all of docs/ against the code on main and fix what is stale. Use when the owner asks if the docs are up to date, before a release, or before showing the docs to someone outside. Also use its walk test alone after a big change to docs/ or CLAUDE.md, and its fold when docs-lint says the decision log is long.
+description: Check all of docs/ against the code on main and fix what is stale. Use when the owner asks if the docs are up to date, before a release, or before showing the docs to someone outside. Also use its walk test alone after a big change to docs/ or CLAUDE.md, and its fold when `istack docs` says the decision log is long.
 ---
 
 # Docs checkup

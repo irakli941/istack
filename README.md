@@ -43,7 +43,7 @@ Your part is small: say what you want, approve one page of scope, and handle the
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/quickstart-phone.svg" />
-  <img src="assets/quickstart.svg" width="100%" alt="Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: install the pstack plugin. Three: start claude in the folder and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes." />
+  <img src="assets/quickstart.svg" width="100%" alt="Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: install the istack checker and the pstack plugin. Three: start claude in the folder and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes." />
 </picture>
 
 You need [Claude Code](https://claude.com/product/claude-code), `git` and the [GitHub CLI](https://cli.github.com), on macOS or Linux.
@@ -63,6 +63,8 @@ curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.s
 ```bash
 claude plugin install pstack --marketplace michael-denyer/pstack-claude
 ```
+
+If the installer says its folder isn't on your `PATH`, carry on. Setup fixes it.
 
 **3. Open the folder and say what you want.**
 
