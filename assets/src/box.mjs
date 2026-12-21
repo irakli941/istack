@@ -4,7 +4,7 @@ import { brick, bubble, color, frame, heading, landing, timeline } from './lib.m
 const parts = [
   { label: 'CLAUDE.md', fill: color.rules, mouth: 'flat', name: 'RULES', says: 'read me first.', does: 'One short page, read every session.', glasses: true },
   { label: 'docs/', fill: color.memory, mouth: 'smile', name: 'MEMORY', says: 'I remember.', does: 'What was decided, and why.', cheeks: true },
-  { label: 'harness/', fill: color.checks, mouth: 'flat', name: 'CHECKS', says: 'prove it.', does: 'Lint, tests and docs, before every merge.' },
+  { label: 'harness/', fill: color.checks, mouth: 'flat', name: 'PROOF', says: 'prove it.', does: 'Lint, tests and docs, before every merge.' },
 ];
 const glasses = '<g fill="none" stroke="var(--line)" stroke-width="3"><circle cx="-17" r="11.5"/><circle cx="17" r="11.5"/><path d="M-5.5 0 h11"/></g>';
 const cheeks = '<ellipse cx="-30" cy="8" rx="6" ry="4" fill="#FF8552" opacity=".55"/><ellipse cx="30" cy="8" rx="6" ry="4" fill="#FF8552" opacity=".55"/>';
@@ -43,7 +43,7 @@ export function box({ compact = false } = {}) {
   return frame({
     ...(compact ? { w: 420, h: 150 + 3 * 216 - 14 } : {}),
     label:
-      'Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the checks: lint, tests and docs, before every merge. It says: prove it.',
+      'Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the proof: lint, tests and docs, before every merge. It says: prove it.',
     css: tl.css(),
     body,
   });

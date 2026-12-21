@@ -120,7 +120,7 @@ ${dome} opacity="0" class="${tl.anim([[0, { o: 0 }, 'hold'], [HIT, { o: 1 }, 'ou
 <text x="1168" y="${GROUND + 26}" font-size="13" letter-spacing="2" text-anchor="end" class="mb mu">main</text>`;
 
   // On the narrow version the heading sits above the stack, so the brick comes down from a beam under it.
-  const BEAM = 40;
+  const BEAM = 50;
   const hung = (inner) => (compact ? `<g clip-path="url(#below)">${inner}</g>` : inner);
   const beam = compact
     ? `<clipPath id="below"><rect x="0" y="${BEAM}" width="1400" height="600"/></clipPath>
@@ -128,9 +128,9 @@ ${dome} opacity="0" class="${tl.anim([[0, { o: 0 }, 'hold'], [HIT, { o: 1 }, 'ou
     : '';
   const scene = [ground, beam, hung(crane), rules, memory, checks, hung(appBrick), scan, dust, note, ticks, confetti, shield, bonk, `<g opacity="0" class="${fly}">${bug()}</g>`, dizzy, poof, rule, nope, phew].join('\n');
   const title = heading({ eyebrow: 'A CLAUDE CODE TEMPLATE', title: 'istack', size: 92, lines: [['Claude writes the code.'], ['The repo keeps it honest.', 'ac']] });
-  const body = compact ? `${title}\n<g transform="translate(-542 196)">${scene}</g>` : `${left}\n${scene}`;
+  const body = compact ? `${title}\n<g transform="translate(-542 226)">${scene}</g>` : `${left}\n${scene}`;
   return frame({
-    ...(compact ? { w: 680, h: 620 } : {}),
+    ...(compact ? { w: 680, h: 650 } : {}),
     label:
       'istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named "your app" is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule.',
     css: tl.css(),
