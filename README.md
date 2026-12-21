@@ -25,17 +25,17 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>
 
-A month in, your project is bigger than one conversation, and the same three things go wrong:
+A month in, your project is too big for Claude to keep in its head, and the same three things go wrong:
 
 - Claude starts a session with no idea what you decided last week.
 - Claude says "done" about code it wrote but never ran.
 - The mistake you corrected on Monday is back on Thursday.
 
-You can catch all three by reading every diff. istack makes the repo do it. Your project starts with three things already in place:
+You could catch all three yourself, by checking every change Claude makes. istack makes the repo do it. Your project starts with three things already in place:
 
 - **Memory.** `docs/` holds what is being built, what was decided and why. Every session starts from it, so you never explain your project twice.
 - **Proof.** Before anything merges, one command runs the linter, the tests and a docs check. And nothing is just "done": a feature is *planned*, *built*, *on* or *tested live*.
-- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test. The third time, a machine says no.
+- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes an automatic check. The third time, a machine says no.
 
 Your part is small: say what you want, approve one page of scope, and handle the few things only you can, like passwords and payments. Any language works, because Claude picks the stack at setup.
 
