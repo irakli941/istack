@@ -2,7 +2,8 @@
 // and a fix, the second time it is turned into a check, and the third time it bounces off.
 import { W, brick, bubble, bug, burst, color, frame, heading, tick, timeline } from './lib.mjs';
 
-export function twice() {
+// `compact` is the narrow version for phones: the three panels under each other.
+export function twice({ compact = false } = {}) {
   const T = 19;
   const tl = timeline(T);
   const PW = 348;
@@ -12,12 +13,12 @@ export function twice() {
   const gone = (p = {}) => [[RESET, { ...p, o: 1 }], [RESET + 0.3, { ...p, o: 0 }, 'hold']];
 
   const panel = (i, name, from, to, caption, inner) => {
-    const x = 56 + i * (PW + 22);
+    const [x, y] = compact ? [36, 150 + i * (PH + 30)] : [56 + i * (PW + 22), PY];
     const now = tl.anim([[0, { o: 0 }, 'hold'], [from, { o: 1 }, 'hold'], [to, { o: 0 }, 'hold']]);
     const done = tl.anim([[0, { o: 0 }, 'hold'], [to, { o: 1 }, 'hold'], [RESET + 0.3, { o: 0 }, 'hold']]);
     const tab = (fill, cls, extra) =>
       `<g ${extra}><rect x="18" y="-15" width="${name.length * 10.4 + 26}" height="30" rx="8" fill="${fill}" class="o" stroke-width="3"/><text x="31" y="5" font-size="13" letter-spacing="2" class="mb ${cls}">${name}</text></g>`;
-    return `<g transform="translate(${x} ${PY})">
+    return `<g transform="translate(${x} ${y})">
 <clipPath id="p${i}"><rect width="${PW}" height="${PH}" rx="16"/></clipPath>
 <rect x="7" y="7" width="${PW}" height="${PH}" rx="16" class="ln"/>
 <rect width="${PW}" height="${PH}" rx="16" fill="var(--chip)" class="o" stroke-width="4"/>
@@ -67,12 +68,15 @@ ${tab('var(--chip)', 'mu', '')}${tab(color.checks, 'ln', `class="${done}"`)}${ta
   ].join('');
 
   const body = [
-    heading({ eyebrow: 'THE ONE IDEA', title: 'Once is a fix. Twice is a rule.', size: 50, y: 52 }),
+    compact
+      ? `${heading({ eyebrow: 'THE ONE IDEA', title: 'Once is a fix.', size: 44, x: 36, y: 46 })}<text x="33" y="132" font-size="44" letter-spacing="-0.88" class="h ac">Twice is a rule.</text>`
+      : heading({ eyebrow: 'THE ONE IDEA', title: 'Once is a fix. Twice is a rule.', size: 50, y: 52 }),
     panel(0, 'ONCE', 0.4, 5.6, 'A failing test first, then the fix.', p1),
     panel(1, 'TWICE', 5.6, 11.6, 'Same mistake again: make it a check.', p2),
     panel(2, 'THIRD TIME', 11.6, 17.2, 'Refused before it can merge.', p3),
   ].join('\n');
   return frame({
+    ...(compact ? { w: 420, h: 150 + 3 * (PH + 30) } : {}),
     label:
       'Once is a fix, twice is a rule: a comic in three panels. Once: a bug says hi, a test fails, the fix makes it pass. Twice: the same bug comes back and is stamped into a lint rule. Third time: the bug flies at the harness brick, which says nope, and it bounces off before it can merge.',
     css: tl.css(),

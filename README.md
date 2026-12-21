@@ -1,4 +1,7 @@
-<img src="assets/hero.svg" width="1200" height="420" alt="istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named 'your app' is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule." />
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/hero-phone.svg" />
+  <img src="assets/hero.svg" width="100%" alt="istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named 'your app' is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule." />
+</picture>
 
 <h1 align="center">istack</h1>
 
@@ -34,7 +37,10 @@ It assumes no language. Claude picks the stack at setup. The harness itself is `
 
 ## Quick start
 
-<img src="assets/quickstart.svg" width="1200" height="420" alt="Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: install the pstack plugin. Three: start claude in the folder and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes." />
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/quickstart-phone.svg" />
+  <img src="assets/quickstart.svg" width="100%" alt="Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: install the pstack plugin. Three: start claude in the folder and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes." />
+</picture>
 
 You need [Claude Code](https://claude.com/product/claude-code), `git` and the [GitHub CLI](https://cli.github.com), on macOS or Linux.
 
@@ -80,7 +86,10 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 
 ## Once is a fix. Twice is a rule.
 
-<img src="assets/twice.svg" width="1200" height="420" alt="Once is a fix, twice is a rule: a comic in three panels. Once: a bug says hi, a test fails, the fix makes it pass. Twice: the same bug comes back and is stamped into a lint rule. Third time: the bug flies at the harness brick, which says nope, and it bounces off before it can merge." />
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/twice-phone.svg" />
+  <img src="assets/twice.svg" width="100%" alt="Once is a fix, twice is a rule: a comic in three panels. Once: a bug says hi, a test fails, the fix makes it pass. Twice: the same bug comes back and is stamped into a lint rule. Third time: the bug flies at the harness brick, which says nope, and it bounces off before it can merge." />
+</picture>
 
 A rule written in prose gets read, then forgotten, then broken again. So istack keeps the prose short and moves what it can into something that runs.
 
@@ -231,7 +240,10 @@ It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify
 
 ## Standing on shoulders
 
-<img src="assets/credits.svg" width="1200" height="420" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/credits-phone.svg" />
+  <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
+</picture>
 
 Very little here is new. istack mostly stacks these:
 
@@ -265,7 +277,7 @@ Issues and pull requests are welcome. Before you open one, run the kit's own che
 harness/check
 ```
 
-A new or changed guard needs a case in [`harness/selftest`](harness/selftest): one sample it must catch and one it must leave alone. The banners are code as well. Edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`.
+A new or changed guard needs a case in [`harness/selftest`](harness/selftest): one sample it must catch and one it must leave alone. The banners are code as well. Edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`, which also draws the narrow versions that phones get.
 
 ## Licence
 

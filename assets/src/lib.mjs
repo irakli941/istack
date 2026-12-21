@@ -69,8 +69,9 @@ export function timeline(T) {
 }
 
 // The frame every banner shares: paper, dotted grid, fonts, and a dark palette for dark screens.
-export function frame({ label, body, css }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">
+// `w` and `h` change only for the narrow versions made for phones.
+export function frame({ label, body, css, w = W, h = H }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
 <defs>
 <style>
@@ -90,14 +91,14 @@ ${css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.6" fill="var(--dot)"/></pattern>
-<clipPath id="card"><rect width="${W}" height="${H}" rx="22"/></clipPath>
+<clipPath id="card"><rect width="${w}" height="${h}" rx="22"/></clipPath>
 </defs>
 <g clip-path="url(#card)">
-<rect width="${W}" height="${H}" fill="var(--paper)"/>
-<rect width="${W}" height="${H}" fill="url(#dots)"/>
+<rect width="${w}" height="${h}" fill="var(--paper)"/>
+<rect width="${w}" height="${h}" fill="url(#dots)"/>
 ${body}
 </g>
-<rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="21" fill="none" stroke="var(--edge)" stroke-width="3"/>
+<rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="21" fill="none" stroke="var(--edge)" stroke-width="3"/>
 </svg>
 `;
 }

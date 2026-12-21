@@ -1,11 +1,12 @@
 // Quick start: the three things you type, and the kit arriving brick by brick.
 import { brick, bubble, color, frame, heading, landing, steps, terminal, timeline } from './lib.mjs';
 
-export function quickstart() {
+// `compact` is the narrow version for phones: the stack without the terminal, since the commands are in the README under it.
+export function quickstart({ compact = false } = {}) {
   const T = 20;
   const tl = timeline(T);
-  const CX = 978;
-  const GROUND = 374;
+  const CX = compact ? 260 : 978;
+  const GROUND = compact ? 452 : 374;
   const BH = 52;
   const out = [[T - 0.6, { o: 1 }], [T - 0.2, { o: 0 }, 'hold']];
   const drop = (level, t, inner) => `<g transform="translate(${CX} ${GROUND - level * BH})"><g class="${tl.anim([...landing(t), ...out.map(([s, p, e]) => [s, { ...p, y: 0 }, e])])}">${inner}</g></g>`;
@@ -51,15 +52,16 @@ export function quickstart() {
   });
 
   const body = [
-    heading({ eyebrow: 'QUICK START', title: 'Three steps. One yes.', size: 50, y: 52 }),
-    steps(tl, { x: 786, y: 52, names: ['COPY', 'PLUGIN', 'ASK'], times: [0.4, 4.5, 8.1], end: T - 2.2 }),
-    term,
+    heading({ eyebrow: 'QUICK START', title: 'Three steps. One yes.', size: compact ? 40 : 50, x: compact ? 36 : undefined, y: compact ? 46 : 52 }),
+    steps(tl, { x: compact ? 36 : 786, y: compact ? 122 : 52, names: ['COPY', 'PLUGIN', 'ASK'], times: [0.4, 4.5, 8.1], end: T - 2.2 }),
+    compact ? '' : term,
     `<path d="M${CX - 190} ${GROUND + 2} H${CX + 190}" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>`,
     stack,
     slot,
     ask,
   ].join('\n');
   return frame({
+    ...(compact ? { w: 520, h: 482 } : {}),
     label:
       'Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: claude plugin install pstack --marketplace michael-denyer/pstack-claude. Three: cd my-app, start claude and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes.',
     css: tl.css(),
