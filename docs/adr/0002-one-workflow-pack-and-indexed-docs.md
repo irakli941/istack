@@ -11,7 +11,7 @@ Two workflow packs bring two sets of plan, review and ship steps that contradict
 - **`docs/README.md` is the index.** A task reads `docs/hot.md`, the index, the architecture page and the ADR index, then only the pages its area needs, and searches the log.
 - **`docs/hot.md` is the short memory.** Under 3,000 characters, loaded by `CLAUDE.md` in every session: what is being built, what is next, what to watch out for. It points at pages and proves nothing by itself; the page it links to wins.
 - **The log is folded, never cut.** When `docs/decisions.md` passes 40,000 characters, its oldest entries move word for word into `docs/decisions/`, and one line for each that still holds stays behind.
-- **Upkeep is checked.** `harness/docs-lint` fails on a pointer to something missing, an orphan page, a feature or ADR whose status differs between two pages, a stale `hot.md`, or a `CLAUDE.md` grown too long. It warns about outside facts older than 180 days. The `docs-checkup` skill covers whether pages are still true.
+- **Upkeep is checked.** `istack docs` fails on a pointer to something missing, an orphan page, a feature or ADR whose status differs between two pages, a stale `hot.md`, or a `CLAUDE.md` grown too long. It warns about outside facts older than 180 days. The `docs-checkup` skill covers whether pages are still true.
 - **The files alone are enough.** The walk test in `docs-checkup` sends an agent with no memory through the docs. State lives in them too: a spec's status line says what is left.
 
 ## Not done, and why

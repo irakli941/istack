@@ -31,7 +31,7 @@ export function quickstart({ compact = false } = {}) {
     y: 142,
     w: 716,
     h: 242,
-    size: 15,
+    size: 13,
     title: 'terminal',
     rows: { whoWidth: 2 },
     scenes: [
@@ -41,8 +41,9 @@ export function quickstart({ compact = false } = {}) {
         lines: [
           { who: '$', tone: 'you', text: 'gh repo create my-app --template irakli941/istack --private --clone', at: 0.6, takes: 2.0 },
           { indent: 2, text: 'my-app: created, private, cloned.', color: 'check', at: 2.9, typed: false },
-          { who: '$', tone: 'you', text: 'claude plugin install pstack --marketplace michael-denyer/pstack-claude', at: 4.6, takes: 2.0 },
-          { indent: 2, text: 'pstack: installed.', color: 'check', at: 6.9, typed: false },
+          { who: '$', tone: 'you', text: 'curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh', at: 4.6, takes: 1.3 },
+          { who: '$', tone: 'you', text: 'claude plugin install pstack --marketplace michael-denyer/pstack-claude', at: 6.1, takes: 1.2 },
+          { indent: 2, text: 'istack and pstack: installed.', color: 'check', at: 7.5, typed: false },
           { who: '$', tone: 'you', text: 'cd my-app && claude', at: 8.2 },
           { who: '>', tone: 'claude', text: 'Set up this project. It is called my-app and it ...', at: 9.8, takes: 2.0 },
           { indent: 2, text: 'one page of scope written. waiting for your yes.', color: 'claude', at: 12.2, typed: false },
@@ -53,7 +54,7 @@ export function quickstart({ compact = false } = {}) {
 
   const body = [
     heading({ eyebrow: 'QUICK START', title: 'Three steps. One yes.', size: compact ? 40 : 50, x: compact ? 36 : undefined, y: compact ? 46 : 52 }),
-    steps(tl, { x: compact ? 36 : 786, y: compact ? 122 : 52, names: ['COPY', 'PLUGIN', 'ASK'], times: [0.4, 4.5, 8.1], end: T - 2.2 }),
+    steps(tl, { x: compact ? 36 : 786, y: compact ? 122 : 52, names: ['COPY', 'INSTALL', 'ASK'], times: [0.4, 4.5, 8.1], end: T - 2.2 }),
     compact ? '' : term,
     `<path d="M${CX - 190} ${GROUND + 2} H${CX + 190}" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>`,
     stack,
@@ -63,7 +64,7 @@ export function quickstart({ compact = false } = {}) {
   return frame({
     ...(compact ? { w: 520, h: 482 } : {}),
     label:
-      'Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: claude plugin install pstack --marketplace michael-denyer/pstack-claude. Three: cd my-app, start claude and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes.',
+      'Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: install the istack checker and the pstack plugin. Three: cd my-app, start claude and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes.',
     css: tl.css(),
     body,
   });
