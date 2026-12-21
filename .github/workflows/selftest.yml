@@ -1,0 +1,21 @@
+# The kit's own self-test, on Linux and macOS. It runs only in irakli941/istack, which is public,
+# where Actions is free. A project made from this template checks on its own machine (ADR 0004),
+# and its setup deletes this file.
+name: self-test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  selftest:
+    if: github.repository == 'irakli941/istack'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: harness/check
