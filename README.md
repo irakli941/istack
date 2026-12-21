@@ -7,7 +7,7 @@
 
 <p align="center">
   <b>Claude writes the code. The repo keeps it honest.</b><br />
-  A GitHub template for building a product with <a href="https://claude.com/product/claude-code">Claude Code</a> when nobody is going to read every diff.
+  A GitHub template for <a href="https://claude.com/product/claude-code">Claude Code</a> projects that have to last longer than a weekend.
 </p>
 
 <p align="center">
@@ -25,19 +25,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>
 
-**istack is the setup I build products with, packed as a template.** I don't read every diff, so the repo has to. It holds the rules Claude follows, the memory it reads at the start of every session, and the checks that must pass before anything merges.
+**Day one with Claude Code is easy. istack is for day thirty.**
 
-It is not a framework, and few of the ideas are mine. It is my pick of what is already out there, wired into one repo. The last section says [what I took and what I left out](#standing-on-shoulders).
+By then the project is bigger than one conversation, and the same three things go wrong:
 
-A project goes like this:
+- Claude starts a session with no idea what you decided last week.
+- "Done" turns out to mean written, not working.
+- The mistake you corrected on Monday is back on Thursday.
 
-- **Scope.** You say what you want. Claude writes one page and waits for your yes.
-- **Build.** Each feature gets a short spec, an argument and a branch. `main` changes only through a pull request.
-- **Check.** One command, `harness/check`, runs the linter, the tests and the docs lint before every merge.
-- **Remember.** What was built, what was decided and why all live in `docs/`. A new session starts from the files, not from a chat history.
-- **Learn.** A mistake made twice becomes a lint rule or a test. There is no third time.
+You can catch all three by reading every diff. istack makes the repo catch them instead. It is a starting repo with three things already in place under your app:
 
-No language is built in. Claude picks the stack at setup, and the harness itself is `sh` and Perl, which your computer already has.
+- **Memory.** `docs/` holds what is being built, what was decided and why. Every session starts from it, so you never explain your project twice.
+- **Proof.** Before anything merges, one command runs the linter, the tests and a docs check, and its result goes in the pull request. "Done" has to pass it.
+- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes a lint rule or a test, so the third time is refused by a machine and not caught by you.
+
+Your part is small: say what you want, approve one page of scope, and do the few things only you can, like passwords and payments. No language is built in. Claude picks the stack at setup.
 
 ## Quick start
 
@@ -107,9 +109,33 @@ And nothing is called done early. A feature is *planned*, *built*, *on* or *test
 
 ## What's in the box
 
-Everything is a plain file you can read and change.
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/box-phone.svg" />
+  <img src="assets/box.svg" width="100%" alt="Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the checks: lint, tests and docs, before every merge. It says: prove it." />
+</picture>
 
-<details open>
+Your new repository starts like this. Every part is a plain file you can read and change.
+
+```
+my-app/
+├── CLAUDE.md             the rules, read every session
+├── docs/
+│   ├── hot.md            where work stands right now
+│   ├── product.md        the scope you approved
+│   ├── decisions.md      every decision, with its reason
+│   ├── specs/            a short spec for each feature
+│   └── owner-todo.md     the few things only you can do
+├── harness/
+│   ├── check             every check, in one command
+│   ├── checks            your linter and tests, as plain commands
+│   └── docs-lint         catches docs that are stale or disagree
+├── .claude/
+│   ├── settings.json     the dangerous commands, blocked
+│   └── skills/           setup, arguing with a plan, checking the docs
+└── .githooks/pre-push    no pushes straight to main
+```
+
+<details>
 <summary><b>Skills</b> (5)</summary>
 <br />
 
@@ -165,10 +191,34 @@ Everything is a plain file you can read and change.
 ## FAQ
 
 <details>
+<summary><b>How is this different from a good CLAUDE.md?</b></summary>
+<br />
+
+A `CLAUDE.md` is text. Claude reads it and mostly follows it. istack keeps that text short and backs it with things that run: a check before every merge, commands that are blocked outright, and a linter for the docs themselves. A rule that gets broken twice moves out of the text and into a check.
+
+</details>
+
+<details>
+<summary><b>How is it different from pstack, gstack or superpowers?</b></summary>
+<br />
+
+Those are workflow packs: skills for how to plan, build and review. istack is the repo around the workflow: the memory, the checks and the guardrails. It uses [pstack](https://github.com/michael-denyer/pstack-claude) for the workflow, and only pstack, because two packs bring two sets of steps that contradict each other. To use another pack, edit the "Which skill when" table in [`CLAUDE.md`](CLAUDE.md).
+
+</details>
+
+<details>
 <summary><b>Do I need to know how to code?</b></summary>
 <br />
 
-No. You need to know what you want, and to say yes or no to one page of scope. I set direction and don't review pull requests, and the kit is built for that. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
+No. You need to know what you want, and to say yes or no to one page of scope. The kit is built for an owner who sets direction and doesn't review pull requests. If you do read code, the whole harness is about 400 lines of `sh` and Perl.
+
+</details>
+
+<details>
+<summary><b>Is it free?</b></summary>
+<br />
+
+Yes. It is MIT licensed, with no account and nothing to pay for. You use it with your own Claude Code plan.
 
 </details>
 
@@ -193,14 +243,6 @@ Free Actions minutes for private repositories run out, and a starter kit shouldn
 <br />
 
 No. It stops accidents. A deny rule matches a command as Claude writes it, and the git hook stops slips, not intent. Treat both as guardrails and keep real secrets out of reach.
-
-</details>
-
-<details>
-<summary><b>Do I have to use pstack?</b></summary>
-<br />
-
-The kit expects it. [`CLAUDE.md`](CLAUDE.md) sends every non-trivial task through `pstack:poteto-mode`. You can swap it for another workflow pack by editing the "Which skill when" table. Don't run two packs side by side: two sets of plan, review and ship steps contradict each other.
 
 </details>
 
@@ -251,27 +293,29 @@ It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Shopify
   <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
 </picture>
 
-Most of what makes this work was already out there. I went through it, kept what fit and left the rest. So istack is a selection: one workflow, three skills and a handful of ideas, wired to work as one.
+Every idea in here is public, and most are someone else's. istack is the selection: which ones to use, how little of each, and the wiring that makes them work as one.
 
-**What I took**
+| Part | Comes from |
+|---|---|
+| The workflow: plan, build, review | [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), in Michael Denyer's [port for Claude Code](https://github.com/michael-denyer/pstack-claude). Installed as a plugin, not copied |
+| `grilling`, `grill-me`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills), copied with their MIT licence |
+| `docs/` as memory | Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) |
+| `hot.md`, the log that folds, the docs linter | Ideas from [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
+| The walk test | [icm-architect](https://github.com/RinDig/icm-architect) |
+| Blocked commands, a formatter after each edit | [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) |
 
-- **The workflow** is [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), in Michael Denyer's [port for Claude Code](https://github.com/michael-denyer/pstack-claude). It plans, builds and reviews. It is installed as a plugin, not copied.
-- **Three skills** come from [mattpocock/skills](https://github.com/mattpocock/skills): `grilling`, `grill-me` and `writing-for-agents`, copied with their MIT licence beside them.
-- **`docs/` as memory** is Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): a wiki that Claude maintains, with an index and a log.
-- **The "where work stands" page, the decision log that folds and the docs linter** are ideas from [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian).
-- **The walk test** is from [icm-architect](https://github.com/RinDig/icm-architect): a session with no memory answers six questions from the files alone.
-- **Hard blocks in settings and a formatter after each edit** are from [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice).
-
-**What I left out**
+<details>
+<summary><b>What was left out, and why</b></summary>
+<br />
 
 - **A second workflow pack.** Two sets of plan, review and ship steps contradict each other, so pstack is the only one.
 - **A built-in stack.** A strict linter and tests are required, but setup chooses them. Node tooling is wrong for a Swift project.
 - **claude-obsidian as a plugin.** It is a 15-skill pack for research notes and it needs Python. Three of its ideas were enough.
 - **icm-architect's numbered stage folders.** They suit repeating content work. Specs and pull requests do that job here.
 
-**What I added** is the wiring: one command that runs every check, a self-test for the checks themselves, and a setup skill that fits the kit to your product.
-
 The [decision records](docs/adr/README.md) give the reasons in full.
+
+</details>
 
 ## Contributing
 

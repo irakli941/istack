@@ -5,6 +5,7 @@ import { write } from './lib.mjs';
 import { hero } from './hero.mjs';
 import { quickstart } from './quickstart.mjs';
 import { twice } from './twice.mjs';
+import { box } from './box.mjs';
 import { credits } from './credits.mjs';
 
 const banners = {
@@ -14,6 +15,8 @@ const banners = {
   'quickstart-phone': () => quickstart({ compact: true }),
   twice,
   'twice-phone': () => twice({ compact: true }),
+  box,
+  'box-phone': () => box({ compact: true }),
   credits,
   'credits-phone': () => credits({ compact: true }),
 };
