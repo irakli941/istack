@@ -1,0 +1,15 @@
+#!/bin/sh
+# GitHub's free plan has no branch protection for a private repo, so this stands in for it:
+# a push that would create, move, overwrite or delete main stops here. Every Claude session and
+# every harness/check run switches it on.
+# The line is "<local ref> <local sha> <remote ref> <remote sha>", and the local ref can hold spaces
+# ("main@{1 day ago}"), so match the remote ref in the whole line instead of counting fields.
+while IFS= read -r line; do
+  case "$line" in
+    *" refs/heads/main "*)
+      echo "Refused: main only changes through a pull request (CLAUDE.md, trunk-based)." >&2
+      echo "Push your own branch, open a PR, then: gh pr merge <n> --merge" >&2
+      exit 1
+      ;;
+  esac
+done

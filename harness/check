@@ -1,0 +1,88 @@
+#!/usr/bin/perl
+# Every check a merge needs, run on this machine instead of GitHub Actions (ADR 0004).
+# The checks themselves are listed in harness/checks. Paste the summary into the PR body
+# under "## Local checks".
+# Usage: harness/check [--pr <number>]
+#
+# Perl because it comes with macOS and with git on Linux: the harness must run whatever the
+# project is written in, with nothing to install.
+use strict;
+use warnings;
+use IO::Socket::INET;
+use POSIX qw(strftime);
+
+my $pr;
+if (@ARGV) {
+  die "Usage: harness/check [--pr <number>]\n" unless @ARGV == 2 && $ARGV[0] eq '--pr' && $ARGV[1] =~ /^\d+$/;
+  $pr = $ARGV[1];
+}
+chomp(my $root = `git rev-parse --show-toplevel`);
+chdir $root or die "Not in a git repository.\n";
+system 'git', 'config', 'core.hooksPath', '.githooks';
+$| = 1;
+
+my (@checks, @screens);
+open my $config, '<', 'harness/checks' or die "harness/checks is missing.\n";
+while (<$config>) {
+  next if /^\s*(#|$)/;
+  if    (/^check\s+([^:]+):\s*(.+?)\s*$/) { push @checks, [$1, $2] }
+  elsif (/^screens:\s*(.+?)\s*$/)         { push @screens, $1 }
+  elsif (/^format:\s*\S/)                 { }
+  else                                    { die "harness/checks line $.: expected 'check <name>: <command>', 'format: <command>' or 'screens: <path>'.\n" }
+}
+for my $needed (qw(lint test)) {
+  die "harness/checks has no \"check $needed: <command>\". Every project has a strict linter and tests (ADR 0003).\n"
+    unless grep { $_->[0] eq $needed } @checks;
+}
+
+my $place = take_place();
+my (@summary, $failed);
+for (@checks) {
+  my ($name, $command) = @$_;
+  if ($failed)                    { push @summary, "- not run: $name"; next }
+  if ($command =~ /\{\{[A-Z_]+\}\}/) { push @summary, "- skip $name: not chosen yet"; next }
+  print "\n> $name: $command\n";
+  my $started = time;
+  my $status  = system '/bin/sh', '-c', $command;
+  exit 130 if ($status & 127) == 2;
+  $failed = $status != 0;
+  push @summary, sprintf '- %s %s: %ds', $failed ? 'FAIL' : 'pass', $name, time - $started;
+}
+push @summary, screens_shown() if $pr && !$failed;
+
+chomp(my $head = `git rev-parse --short HEAD`);
+my $dirty = `git status --porcelain` ? ', with uncommitted changes' : '';
+print "\n## Local checks ($head$dirty, ", strftime('%Y-%m-%d %H:%M UTC', gmtime), ")\n", map { "$_\n" } @summary;
+exit($failed ? 1 : 0);
+
+# At most two runs at once on this machine: more starved each other and wedged a shared database.
+# A place is a local port this process holds. The system frees it when the process ends, however it
+# ends, so a dead run can't keep one. Projects that use the same ports share the limit.
+sub take_place {
+  my @ports = split /,/, $ENV{HARNESS_PLACES} || '24391,24392';
+  for (my $told = 0; ; sleep 1) {
+    for my $port (@ports) {
+      my $socket = IO::Socket::INET->new(LocalAddr => '127.0.0.1', LocalPort => $port, Listen => 1, Proto => 'tcp');
+      return $socket if $socket;
+      die "Can't use port $port: $!\n" unless $!{EADDRINUSE};
+    }
+    print "Other check runs are going on this machine. Waiting for a place...\n" unless $told++;
+  }
+}
+
+sub screens_shown {
+  return '- pass screens: no screens listed in harness/checks' unless @screens;
+  my $body = `gh pr view $pr --json body --jq .body`;
+  my $ok = $? == 0;
+  chomp(my $base = `gh pr view $pr --json baseRefName --jq .baseRefName`);
+  if (!$ok || $? != 0 || system('git', 'fetch', '-q', 'origin', $base) != 0) {
+    $failed = 1;
+    return "- FAIL screens: could not read PR $pr";
+  }
+  open my $diff, '-|', 'git', 'diff', '--name-only', 'FETCH_HEAD...HEAD', '--', @screens or die $!;
+  chomp(my @changed = <$diff>);
+  return '- pass screens: nothing people see changed' unless @changed;
+  return '- pass screens: shown or explained in the PR body' if $body =~ /!\[[^\]]*\]\(|<img |^No screenshots: *\S/m;
+  $failed = 1;
+  return '- FAIL screens: add screenshots or "No screenshots: <why>" for ' . join ', ', @changed;
+}
