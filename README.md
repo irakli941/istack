@@ -28,7 +28,7 @@
 A month in, your project is bigger than one conversation, and the same three things go wrong:
 
 - Claude starts a session with no idea what you decided last week.
-- "Done" turns out to mean written, not working.
+- Claude says "done" about code it wrote but never ran.
 - The mistake you corrected on Monday is back on Thursday.
 
 You can catch all three by reading every diff. istack makes the repo do it. Your project starts with three things already in place:
