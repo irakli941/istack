@@ -17,7 +17,7 @@ Start here. Find the row for your task, open only those pages, and follow their 
 | [specs/](specs/README.md) | You build or change a feature. One file per feature. |
 | [owner-todo.md](owner-todo.md) | A step needs the owner's hands. Add it there. |
 | [platforms/](platforms/README.md) | You touch an outside platform: its rules, limits and review requirements. |
-| [architecture/security.md](architecture/security.md) | You touch sign-in, secrets, personal data or a public route. |
+| [architecture/security.md](architecture/security.md) | You touch sign-in, secrets, personal data, payments or a public route: the threat model and a checklist to prove. |
 | [runbooks/](runbooks/README.md) | You deploy, roll back, restore or rotate a secret, or something is down. |
 | [research/](research/README.md) | You are about to research something: check it isn't answered already. |
 | [project-instructions.md](project-instructions.md) | You set up or change the instructions of the Claude project. |

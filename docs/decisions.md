@@ -10,3 +10,6 @@ A general deny list in `.claude/settings.json` (`--no-verify`, force push, push 
 
 ## One command merges, and it checks what it merges (22 Dec 2026)
 `istack merge <n>` replaces "run the checks, paste the summary, then `gh pr merge`", and the deny list refuses the old way. With it came rules level 2: every review finding is answered, `istack prove` shows that a fix's test fails without the fix, a loosened check has a reason, and a pre-commit hook refuses keys. Why: running the checks first was only a rule in the text, so a merge could skip it, or merge a commit added after it. Left out: checks each time Claude stops, and a second agent that approves. (ADR 0006)
+
+## The security page starts as a checklist, not an empty form (22 Dec 2026)
+`docs/architecture/security.md` now comes with 29 rules that fit any app with users, each waiting for how it holds and its proof. They were compared with level 1 of OWASP ASVS 5.0.0, plus what a small app needs from levels 2 and 3. Why: an empty form makes every project find the same rules again, and one that is missing is never noticed. Left out: the rest of the 70 level 1 rules, because a list that takes a week to fill is not filled. The page says who needs the full standard.

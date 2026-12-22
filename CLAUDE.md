@@ -50,7 +50,7 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 | Any non-trivial work: feature, bug, refactor, slow page | `pstack:poteto-mode`; it picks the playbook |
 | A spec, plan, roadmap or scope change | `grilling` |
 | Reviewing a diff before merge | `/code-review` |
-| Before a release | `/security-review`, then `docs-checkup` |
+| Before a release | `/security-review`, then the empty rows of the checklist in `docs/architecture/security.md`, then `docs-checkup` |
 | Editing `CLAUDE.md`, a skill, or another page agents follow | `writing-for-agents` |
 | The same mistake twice | `pstack:correct`, ending in a lint rule or test |
 
