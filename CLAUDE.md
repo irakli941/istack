@@ -67,6 +67,7 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 ## Commands
 - Merge a PR: `istack merge <n>`. The checks alone: `istack check --pr <n>`. What they run is listed in `harness/checks`.
 - Docs only: `istack docs`. The guards only: `istack doctor`
+- A newer istack, only when the owner asks: `istack update`, then a PR of its own.
 - `istack` missing on this machine: https://github.com/irakli941/istack-cli#install
 - Install: {{INSTALL_COMMAND}}
 - Run it: {{RUN_COMMAND}}

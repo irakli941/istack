@@ -197,6 +197,7 @@ my-app/
 | `istack docs` | Finds broken links, pages nothing links to, out-of-date pages, and pages that disagree about a feature's status |
 | `istack doctor` | Tries the guards with a made-up push to `main` and a made-up key, and reads the list of blocked commands |
 | `istack format-edited` | Formats each file right after Claude edits it |
+| `istack update` | Brings the program and your project's files to the latest version |
 
 **Skills.** These are the instructions for work that needs judgment.
 
@@ -213,7 +214,17 @@ Planning, building and reviewing come from [pstack](https://github.com/michael-d
 
 ## Updating
 
-Run the install line from step 2 again. A newer `istack` checks your project by the level written in [`harness/checks`](harness/checks), `istack: 2` today, so an update never fails a project that passed. To move a project up a level, follow [these steps](https://github.com/irakli941/istack-cli#updates-never-fail-a-passing-project).
+When a new version is out, tell Claude to run one command in your project:
+
+```bash
+istack update
+```
+
+It updates the program on your computer and the files in your project: the rules, the skills, the git hooks and the blocked commands. They arrive as a pull request, so your checks run before anything changes.
+
+What you changed stays. A rule you added is still there. When you and istack changed the same line, Claude sees both and settles it.
+
+You choose when. A project on an older version keeps working.
 
 ## Where the ideas come from
 
