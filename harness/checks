@@ -4,9 +4,16 @@
 #   format: <command that formats the files named after it>
 # Files people see. A PR that changes one shows the changed screens, or says why not:
 #   screens: <folder or file>
+# Where the tests are. `istack prove` tells the test from the fix by it, and a PR that deletes a
+# test says why:
+#   tests: <folder or pattern>
+# Files that hold a rule, such as the linter's settings. A PR that changes one says why. This file,
+# .claude/settings.json and .githooks/ always count:
+#   guards: <file>
+# A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.
-istack: 1
+istack: 2
 
 check docs: istack docs
 check harness: istack doctor
@@ -18,3 +25,5 @@ format: {{FORMAT_COMMAND}}
 check format: {{FORMAT_CHECK_COMMAND}}
 check lint: {{LINT_COMMAND}}
 check test: {{TEST_COMMAND}}
+tests: {{TEST_FILES}}
+guards: {{LINT_SETTINGS}}
