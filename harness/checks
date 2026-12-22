@@ -1,5 +1,7 @@
 # What `istack check` runs before every merge, in order. Any command in any language:
 #   check <name>: <command>
+# Write the command itself, not the name of a script that holds it, such as one in package.json. A
+# PR that changes this file says why, and nobody asks when the script changes.
 # The formatter, given one file at a time. Claude Code runs it after each edit (`istack format-edited`):
 #   format: <command that formats the files named after it>
 # Files people see. A PR that changes one shows the changed screens, or says why not:
@@ -17,6 +19,9 @@ istack: 2
 
 check docs: istack docs
 check harness: istack doctor
+
+# `istack merge` tests the newest main, so its packages must be there too. When the tools don't
+# install them by themselves, that is the first check: `check packages: pnpm install --frozen-lockfile`.
 
 # The project's own. The tools are chosen at setup; "lint" and "test" are always here (ADR 0003).
 # Lint is the strictest setting the language has, plus this project's own rules, with warnings as
