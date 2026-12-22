@@ -110,7 +110,7 @@ ${dome} opacity="0" class="${tl.anim([[0, { o: 0 }, 'hold'], [HIT, { o: 1 }, 'ou
         { from: 0, to: 4, lines: [{ who: 'you', text: 'build me a bill splitter', at: 0.5 }, { who: 'claude', text: 'one page of scope. yes?', at: 2.2 }] },
         { from: 4, to: 8, lines: [{ who: 'you', text: 'yes.', at: 4.4, takes: 0.4 }, { who: 'claude', text: 'spec. branch. build.', at: 5.0 }] },
         { from: 8, to: 12, lines: [{ who: 'check', text: 'lint. tests. docs.', at: 8.4 }, { who: 'check', text: 'pass. pass. pass.', at: 10.3, takes: 1.5 }] },
-        { from: 12, to: 15, lines: [{ who: 'claude', text: 'merged.', at: 12.2 }, { who: 'docs', text: 'wrote down what and why.', at: 13.0 }] },
+        { from: 12, to: 15, lines: [{ who: 'claude', text: 'istack merge 1. merged.', at: 12.1, takes: 0.8 }, { who: 'docs', text: 'wrote down what and why.', at: 13.0 }] },
         { from: 15, to: 23.6, lines: [{ who: 'bug', text: 'psst. remember me?', at: 15.4 }, { who: 'check', text: "nope. you're a lint rule now.", at: 17.1 }] },
       ],
     }),
