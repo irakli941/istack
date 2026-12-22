@@ -4,11 +4,11 @@ import { brick, bubble, color, frame, heading, landing, terminal, timeline } fro
 // Bottom of the tower first. `took` is what istack owes each one, in a few words.
 export const sources = [
   { name: 'pstack', took: 'plan, build, review', fill: color.rules },
-  { name: 'mattpocock/skills', took: 'the grilling', fill: color.memory },
+  { name: 'mattpocock/skills', took: 'the grilling skills', fill: color.memory },
   { name: "karpathy's LLM wiki", took: 'docs/ as memory', fill: color.checks },
-  { name: 'claude-obsidian', took: 'hot page, docs lint', fill: color.app },
-  { name: 'icm-architect', took: 'the walk test', fill: '#B9A2FF' },
-  { name: 'claude-code-best-practice', took: 'hard blocks, auto-format', fill: '#FF9BC0' },
+  { name: 'claude-obsidian', took: 'hot.md, the docs check', fill: color.app },
+  { name: 'icm-architect', took: 'docs tested with no memory', fill: '#B9A2FF' },
+  { name: 'claude-code-best-practice', took: 'blocked commands, formatter', fill: '#FF9BC0' },
 ];
 
 // `compact` is the narrow version for phones: the tower without the list beside it.

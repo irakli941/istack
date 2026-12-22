@@ -1,6 +1,6 @@
 // How a change reaches main: one change goes through every gate of `istack merge` and lands on
 // main, then one with a bug in it is stopped at the checks.
-import { brick, bubble, bug, burst, color, frame, heading, timeline } from './lib.mjs';
+import { brick, bubble, bug, burst, color, frame, heading, terminal, timeline } from './lib.mjs';
 
 const gates = [
   { name: 'newest main', does: 'brought in first' },
@@ -98,9 +98,21 @@ ${lamp(at, ROAD - 90, i)}
     ? `<text x="${ROAD + 208}" y="${spot(2) - 10}" font-size="16" opacity="0" class="mb ac ${tl.show(second[2] + 0.9, RESET)}">stopped</text>`
     : `<g transform="translate(${back + 8} ${ROAD - BH - 52})"><g opacity="0" class="${tl.pop(second[2] + 0.9, RESET)}">${bubble('not merged.', { size: 20 })}</g></g>`;
 
+  // The command and its answer, in the program's own words. A second pull request, so a second number.
   const command = compact
     ? ''
-    : `<g transform="translate(846 60)"><rect x="6" y="6" width="298" height="52" rx="12" class="ln"/><rect width="298" height="52" rx="12" fill="var(--panel)" stroke="var(--edge)" stroke-width="3"/><text x="22" y="33" font-size="20" class="m" fill="${color.memory}">$ <tspan fill="#F7EFE0">istack merge 12</tspan></text></g>`;
+    : terminal(tl, {
+        x: 810,
+        y: 36,
+        w: 334,
+        h: 94,
+        size: 18,
+        rows: { whoWidth: 2 },
+        scenes: [
+          { from: 0, to: 8.8, lines: [{ who: '$', tone: 'you', text: 'istack merge 12', at: 0.3, takes: 0.5 }, { text: 'Merged PR 12 into main', color: 'check', at: landed + 0.1, typed: false }] },
+          { from: 8.8, to: RESET + 0.3, lines: [{ who: '$', tone: 'you', text: 'istack merge 13', at: 9.0, takes: 0.5 }, { text: 'Not merged: a check failed', color: 'bug', at: second[2] + 0.5, typed: false }] },
+        ],
+      });
 
   const body = [
     compact
@@ -118,7 +130,7 @@ ${lamp(at, ROAD - 90, i)}
   return frame({
     ...(compact ? { w: 420, h: 716 } : {}),
     label:
-      'One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main. A second change has a bug in it, is stopped at the checks and is not merged.',
+      'One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed.',
     css: tl.css(),
     body,
   });
