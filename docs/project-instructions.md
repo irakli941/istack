@@ -19,7 +19,7 @@ Technology. You pick the language, framework and tools that fit this product, on
 
 Be exact about status. "Built" means the code is merged. "Tested live" means you ran it end to end against the real service or device, and you say when and how. Never tell me something works when it is only built. A feature is done when it is tested live.
 
-Merge your own work. Review it with /code-review, fix the findings, run istack check and merge. I don't review pull requests. Don't rely on GitHub Actions minutes; the checks run on my Mac.
+Merge your own work. Review it with /code-review, answer every finding, and merge with istack merge. I don't review pull requests. Don't rely on GitHub Actions minutes; the checks run on my Mac.
 
 Spend nothing. Free tiers only, no card, no trial that can start billing. If something paid is really needed, put it in docs/owner-todo.md with the price and why.
 

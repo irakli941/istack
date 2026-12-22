@@ -10,8 +10,9 @@ One short file per lasting technical choice. Every decision, small or large, is 
 | [0003](0003-guardrails-as-checks.md) | Strict linting always; a repeated correction becomes a lint rule or a test | Accepted |
 | [0004](0004-checks-run-on-the-owners-mac.md) | Checks run on the owner's Mac, two at a time | Accepted |
 | [0005](0005-unproven-features-ship-off.md) | Unproven features merge switched off | Accepted |
+| [0006](0006-one-way-to-merge.md) | `istack merge` is the one way to `main` | Accepted |
 
-0001 to 0005 came with istack.
+0001 to 0006 came with istack.
 
 ## When to write one
 When a choice shapes how other code is built and would be easy to undo by accident without knowing why: a new outside service, a new kind of data, a rule every feature must follow. A setting, a field name or a timeout goes in `decisions.md` only.

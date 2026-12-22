@@ -130,7 +130,7 @@ my-app/
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
 │   └── skills/         setup, grilling, docs checkup
-└── .githooks/pre-push  no pushes straight to main
+└── .githooks/          no pushes to main, no keys in a commit
 ```
 
 <details>
@@ -148,17 +148,19 @@ my-app/
 </details>
 
 <details>
-<summary><b>Checks</b> (4)</summary>
+<summary><b>Checks</b> (6)</summary>
 <br />
 
 | Command | What it does |
 |---|---|
-| `istack check` | Runs every check in [`harness/checks`](harness/checks) before a merge, on your computer. Its summary goes in the pull request |
+| `istack merge` | The one way to merge: brings in the newest `main`, runs every check, writes the proof into the pull request and merges exactly that |
+| `istack check` | Runs every check in [`harness/checks`](harness/checks), on your computer |
+| `istack prove` | Takes a bug fix out for a moment, to see its test fail without it |
 | `istack docs` | Finds broken links, pages nothing links to, out-of-date pages and pages that disagree about a feature's status |
 | `istack doctor` | Tries the guards themselves, the hook and the blocked commands, so an edit can't switch one off unnoticed |
 | `istack format-edited` | Formats each file right after Claude edits it, so spacing is never a review comment |
 
-All four are one program, [`istack`](https://github.com/irakli941/istack-cli).
+All six are one program, [`istack`](https://github.com/irakli941/istack-cli).
 
 </details>
 
@@ -169,7 +171,7 @@ All four are one program, [`istack`](https://github.com/irakli941/istack-cli).
 | Part | What it does |
 |---|---|
 | [Deny list](.claude/settings.json) | Blocks the dangerous commands. Setup adds blocks for your product, such as its production database |
-| [`pre-push` hook](.githooks/pre-push) | Refuses a push to `main` |
+| [Git hooks](.githooks) | Refuse a push to `main`, and a commit with a secret key in it |
 | [Pull request template](.github/pull_request_template.md) | Asks for the proof: what was checked, how far it got, and the screens that changed |
 
 </details>
