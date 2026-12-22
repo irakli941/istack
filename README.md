@@ -226,6 +226,8 @@ What you changed stays. A rule you added is still there. When you and istack cha
 
 You choose when. A project on an older version keeps working.
 
+If your `istack` doesn't know the command yet, run the install line from step 2 once more. From then on, `istack update` is enough.
+
 ## Where the ideas come from
 
 <p>
