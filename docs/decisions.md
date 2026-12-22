@@ -13,3 +13,6 @@ A general deny list in `.claude/settings.json` (`--no-verify`, force push, push 
 
 ## The security page starts as a checklist, not an empty form (22 Dec 2026)
 `docs/architecture/security.md` now comes with 29 rules that fit any app with users, each waiting for how it holds and its proof. They were compared with level 1 of OWASP ASVS 5.0.0, plus what a small app needs from levels 2 and 3. Why: an empty form makes every project find the same rules again, and one that is missing is never noticed. Left out: the rest of the 70 level 1 rules, because a list that takes a week to fill is not filled. The page says who needs the full standard.
+
+## One command checks the whole app for security (22 Dec 2026)
+`/security-check` goes through the checklist against the whole app, proves each rule, fixes what is safe to fix and tells the owner in plain words what is open. The owner runs it before launch and whenever they want. Why: nothing can tell that an app is about to launch, and filling a row at a time while building depends on remembering. Left out: a line at the start of each session that counts open rows, because a reminder that is always there stops being read. `/security-review` stays for a single change.

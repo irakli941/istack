@@ -167,7 +167,7 @@ my-app/
 │   └── checks          your linter and tests, one per line
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
-│   └── skills/         setup, grilling, docs checkup
+│   └── skills/         setup, grilling, docs checkup, security check
 ├── .githooks/          refuse a push to main and a commit with a key
 └── .github/            the pull request template
 ```
@@ -191,6 +191,7 @@ my-app/
 | [`grilling`](.claude/skills/grilling/SKILL.md) | Argues with a spec or a plan while changing it is still cheap |
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | Asks you the questions instead |
 | [`docs-checkup`](.claude/skills/docs-checkup/SKILL.md) | Compares the docs with the code, then sends a session with no memory through them |
+| [`security-check`](.claude/skills/security-check/SKILL.md) | Checks the whole app against 29 security rules, fixes what it can, and tells you what is still open |
 | [`writing-for-agents`](.claude/skills/writing-for-agents/SKILL.md) | Keeps the pages Claude follows short and unambiguous |
 
 Planning, building and reviewing come from [pstack](https://github.com/michael-denyer/pstack-claude). To use another workflow, change one table in [`CLAUDE.md`](CLAUDE.md).
