@@ -29,7 +29,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 | What happens | What istack does |
 |---|---|
 | A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts from the current state and looks up the rest. |
-| Claude says "done" about code that nobody ran. | A feature is *planned*, *built*, *on* or *tested live*, and *tested live* needs the date and how. Two pages that disagree fail the docs check. |
+| Claude says "done" about code that nobody ran. | Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested, and the docs check fails when two pages disagree. |
 | A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. A test that still passes is refused. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the pull request until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
@@ -46,7 +46,7 @@ You need [Claude Code](https://claude.com/product/claude-code), `git` and the [G
 gh repo create my-app --template irakli941/istack --private --clone
 ```
 
-**2. Install the `istack` program and the workflow plugin.** Once per computer. If the installer says its folder isn't on your `PATH`, carry on: setup fixes it.
+**2. Install the `istack` program and the workflow plugin.** Once per computer. If the installer says its folder isn't on your `PATH`, carry on. Setup fixes it.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh
@@ -61,6 +61,8 @@ claude plugin install pstack --marketplace michael-denyer/pstack-claude
 ```bash
 cd my-app && claude
 ```
+
+Then tell Claude, in your own words:
 
 ```
 Set up this project. It is called my-app and it ...
@@ -86,10 +88,12 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 
 ## How a change reaches main
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/merge-phone.svg" />
-  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main. A second change has a bug in it, is stopped at the checks and is not merged." />
+  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed." />
 </picture>
+</p>
 
 Claude opens a pull request, reviews it with `/code-review`, and runs one command:
 
@@ -101,25 +105,37 @@ It brings in the newest `main`, runs every check on the result, writes what pass
 
 It refuses, and says what to do, when:
 
-- a test, the linter or the docs check fails, on its own or together with the newest `main`
-- a commit added after the checks ran breaks one of them
+- a check fails, such as the linter, the tests or the docs check
+- the pull request has a commit the checks didn't run on
 - a finding of the review has no answer: fixed, written down for later, or dismissed with a reason
 - a pull request titled as a fix has no test that fails without it, and doesn't say why
-- a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why (it knows how JavaScript, Python, Go, Java, Kotlin, Swift and Rust do this)
-- a screen changed and the pull request doesn't show it
+- a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why
+- a screen changed, and the pull request has no screenshot and doesn't say why
 - a check on GitHub failed or is still running
 - the pull request is a draft, comes from a fork, or isn't based on `main`
 
-A git hook works earlier: it refuses a commit with a `.env` file, or with a key from Anthropic, OpenAI, Stripe, GitHub, AWS, Google, Slack, Shopify, Meta or npm.
+A refusal names what is missing. This change skipped two tests:
+
+```
+$ istack merge 12
+Not merged: the pull request is not ready
+- guards: write "Guards changed: <why>" in the PR body for 2 fewer tests, "it.skip" added 2×
+```
+
+It knows how JavaScript, TypeScript, Python, Go, Java, Kotlin, Swift and Rust skip a test or silence a lint rule.
+
+A git hook works earlier. It refuses a commit with a `.env` file, or with a key from Anthropic, OpenAI, Stripe, GitHub, AWS, Google, Slack, Shopify, Meta or npm.
 
 Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/blob/main/internal/cli/level2_test.go), against real git repositories.
 
 ## Once is a fix. Twice is a rule.
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/twice-phone.svg" />
   <img src="assets/twice.svg" width="100%" alt="Once is a fix, twice is a rule: a comic in three panels. Once: a bug says hi, a test fails, the fix makes it pass. Twice: the same bug comes back and is stamped into a lint rule. Third time: the bug flies at the harness brick, which says nope, and it bounces off before it can merge." />
 </picture>
+</p>
 
 Claude can skip an instruction. A check has to pass before `istack merge` merges. So istack keeps the instructions short and moves what it can into checks:
 
@@ -129,10 +145,12 @@ Claude can skip an instruction. A check has to pass before `istack merge` merges
 
 ## What's in the box
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/box-phone.svg" />
   <img src="assets/box.svg" width="100%" alt="Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the proof: lint, tests and docs, before every merge. It says: prove it." />
 </picture>
+</p>
 
 Every part is a plain file you can read and change.
 
@@ -154,7 +172,7 @@ my-app/
 └── .github/            the pull request template
 ```
 
-**Commands.** All of them are one program, [`istack`](https://github.com/irakli941/istack-cli): a single file with nothing else to install.
+**Commands.** All of them are one program, [`istack`](https://github.com/irakli941/istack-cli), a single file with nothing else to install.
 
 | Command | What it does |
 |---|---|
@@ -179,14 +197,16 @@ Planning, building and reviewing come from [pstack](https://github.com/michael-d
 
 ## Updating
 
-Run the install line from step 2 again. Your project keeps its rules: the program checks it by the level written in [`harness/checks`](harness/checks), `istack: 2` today. To move a project up a level, follow [these steps](https://github.com/irakli941/istack-cli#updates-never-fail-a-passing-project).
+Run the install line from step 2 again. A newer `istack` checks your project by the level written in [`harness/checks`](harness/checks), `istack: 2` today, so an update never fails a project that passed. To move a project up a level, follow [these steps](https://github.com/irakli941/istack-cli#updates-never-fail-a-passing-project).
 
 ## Where the ideas come from
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/credits-phone.svg" />
   <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
 </picture>
+</p>
 
 Six projects gave istack its parts:
 
@@ -227,7 +247,7 @@ A `CLAUDE.md` is text, and Claude can skip text. istack keeps it under 10,000 ch
 <summary><b>How is it different from pstack, gstack or superpowers?</b></summary>
 <br />
 
-Those are workflow packs: skills for how to plan, build and review. istack is the repository around the workflow. It runs on pstack, and one workflow pack is enough: two sets of plan, review and ship steps contradict each other.
+Those are workflow packs: skills for how to plan, build and review. istack is the repository around the workflow. It runs on pstack. One workflow pack is enough, because two sets of plan, review and ship steps contradict each other.
 
 </details>
 
