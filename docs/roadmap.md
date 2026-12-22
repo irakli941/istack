@@ -13,4 +13,4 @@ The smallest useful path, deployed and tested live.
 ## Phase 2: the rest of v1
 
 ## Phase 3: launch
-Starts with `/security-check`, which goes through the [security checklist](architecture/security.md#checklist) against the whole app.
+Starts with `/security-check`, which goes through the [security checklist](architecture/security.md#checklist) against the whole app. Real people come in once it answers "yes".

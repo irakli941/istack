@@ -23,7 +23,7 @@ Try things only on our own app, with test accounts and made-up data. Read live s
 7. **Fix what you found,** the worst first, each in its own small PR with a test that failed before the fix. These go to the owner instead, in `docs/owner-todo.md` with exact steps: anything that needs their password, payment or account, deletes data, signs people out or changes a live setting. A leaked key is one: it has to be replaced at the service it opens, today.
 8. **Bring the page up to date in one PR.** Every row has How and Proof, or `not needed: <why>`, or stands under "Known gaps" with how bad it is and what would close it. Write the date and the commit in the "Last full check" line.
 9. **Tell the owner,** in a few plain lines without jargon:
-   - whether real people can come in now: yes, or not yet and what is missing;
+   - whether real people can come in now. "Yes" takes no serious hole open and every row proven, `not needed` or a known gap that isn't serious. Otherwise "not yet", and what is missing;
    - what was wrong and is fixed, and what the page said that was no longer true;
    - what is still open, and what could happen because of it;
    - what only they can do.
