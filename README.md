@@ -6,45 +6,37 @@
 <h1 align="center">istack</h1>
 
 <p align="center">
-  <b>Day one with Claude Code is easy. istack is for day thirty.</b><br />
-  A GitHub template that gives your <a href="https://claude.com/product/claude-code">Claude Code</a> project a memory, proof, and rules with teeth.
+  A GitHub template for projects that <a href="https://claude.com/product/claude-code">Claude Code</a> builds.<br />
+  It gives the repository a memory, checks that run before every merge, and one way to merge.
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#once-is-a-fix-twice-is-a-rule">The idea</a> ·
+  <a href="#how-a-change-reaches-main">How a change reaches main</a> ·
   <a href="#whats-in-the-box">What's in the box</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#standing-on-shoulders">Credits</a>
+  <a href="#where-the-ideas-come-from">Where the ideas come from</a> ·
+  <a href="#faq">FAQ</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/irakli941/istack/actions/workflows/selftest.yml"><img src="https://github.com/irakli941/istack/actions/workflows/selftest.yml/badge.svg" alt="Self-test" /></a>
-  <a href="https://claude.com/product/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-template-F0441E" alt="Claude Code template" /></a>
-  <a href="https://github.com/michael-denyer/pstack-claude"><img src="https://img.shields.io/badge/workflow-pstack-5B9BFF" alt="Workflow: pstack" /></a>
+  <a href="https://github.com/irakli941/istack-cli/releases/latest"><img src="https://img.shields.io/github/v/release/irakli941/istack-cli?label=istack-cli&color=5B9BFF" alt="Latest istack-cli release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>
 
-A month in, your project is too big for Claude to keep in its head, and the same three things go wrong:
+As a project grows, the same problems come back. istack has an answer for each:
 
-- Claude starts a session with no idea what you decided last week.
-- Claude says "done" about code it wrote but never ran.
-- The mistake you corrected on Monday is back on Thursday.
+| What happens | What istack does |
+|---|---|
+| A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts by reading them. |
+| Claude says "done" about code that nobody ran. | A feature is *planned*, *built*, *on* or *tested live*, and the docs check compares those words across pages. |
+| A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. It has to fail. |
+| A test gets in the way, so it is skipped or deleted. | The pull request can't merge until it says why. |
+| A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
 
-You could catch all three yourself, by checking every change Claude makes. istack makes the repo do it. Your project starts with three things already in place:
-
-- **Memory.** `docs/` holds what is being built, what was decided and why. Every session starts from it, so you never explain your project twice.
-- **Proof.** Before any change goes in, one command looks for mistakes in the code, runs the tests and checks the docs. And nothing is just "done": a feature is *planned*, *built*, *on* or *tested live*.
-- **Rules with teeth.** `CLAUDE.md` is one short page of rules. Break one twice and it becomes an automatic check. The third time, a machine says no.
-
-Your part is small: say what you want, approve one page of scope, and handle the few things only you can, like passwords and payments. Any programming language works: Claude picks the tools that fit your project at setup.
+You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. It works with any programming language.
 
 ## Quick start
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/quickstart-phone.svg" />
-  <img src="assets/quickstart.svg" width="100%" alt="Quick start in three steps. One: gh repo create my-app --template irakli941/istack --private --clone. Two: install the istack checker and the pstack plugin. Three: start claude in the folder and tell it to set up the project. The three bricks of the kit drop into place, and a dashed space for your app waits on top for your yes." />
-</picture>
 
 You need [Claude Code](https://claude.com/product/claude-code), `git` and the [GitHub CLI](https://cli.github.com), on macOS or Linux.
 
@@ -54,7 +46,7 @@ You need [Claude Code](https://claude.com/product/claude-code), `git` and the [G
 gh repo create my-app --template irakli941/istack --private --clone
 ```
 
-**2. Install the checker and the workflow plugin.** Once per computer.
+**2. Install the `istack` program and the workflow plugin.** Once per computer.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh
@@ -63,8 +55,6 @@ curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.s
 ```bash
 claude plugin install pstack --marketplace michael-denyer/pstack-claude
 ```
-
-If the installer says its folder isn't on your `PATH`, carry on. Setup fixes it.
 
 **3. Open the folder and say what you want.**
 
@@ -76,23 +66,53 @@ cd my-app && claude
 Set up this project. It is called my-app and it ...
 ```
 
-Claude reads the kit, writes a one-page scope and stops for your yes. Then it picks the tools, sets up the checks and the tests, breaks one rule on purpose to watch the check fail, and opens the first pull request.
+Claude writes a one-page scope and waits for your yes. Then it picks the tools, sets up the linter and the tests, breaks one rule on purpose to see the check fail, and merges the first pull request.
 
 <details>
-<summary><b>No GitHub CLI</b></summary>
+<summary><b>Without the GitHub CLI</b></summary>
 <br />
 
-Press **Use this template** at the top of this page, choose **Private**, then clone your new repository and carry on from step 2.
+Press **Use this template** at the top of this page, choose **Private**, clone your new repository and carry on from step 2. Merging needs the GitHub CLI, so install it before the first pull request.
 
 </details>
 
 <details>
-<summary><b>Working from a Claude project instead of the terminal</b></summary>
+<summary><b>In a Claude project instead of the terminal</b></summary>
 <br />
 
 Paste [these instructions](docs/project-instructions.md) into the project's settings. They tell every thread to start from the files in the repository.
 
 </details>
+
+## How a change reaches main
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/merge-phone.svg" />
+  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main. A second change has a bug in it, is stopped at the checks and is not merged." />
+</picture>
+
+Claude opens a pull request, reviews it with `/code-review`, and runs one command:
+
+```bash
+istack merge 12
+```
+
+It brings in the newest `main`, runs every check on the result, writes what passed into the pull request, and merges that commit. If `main` moves in the meantime, it starts again. `gh pr merge` is blocked in Claude Code, so Claude has no other way to merge.
+
+It stops, and says what to do, when:
+
+- a test, the linter or the docs check fails, on its own or together with the newest `main`
+- a commit added after the checks ran breaks one of them
+- a finding of the review has no answer: fixed, written down for later, or dismissed with a reason
+- a bug fix has no test that fails without it
+- a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why
+- a screen changed and the pull request doesn't show it
+- a check on GitHub failed or is still running
+- the pull request is a draft, comes from a fork, or isn't based on `main`
+
+A secret key or a `.env` file is stopped earlier: the git hook refuses the commit.
+
+Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/blob/main/internal/cli/level2_test.go), against real git repositories.
 
 ## Once is a fix. Twice is a rule.
 
@@ -101,11 +121,11 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
   <img src="assets/twice.svg" width="100%" alt="Once is a fix, twice is a rule: a comic in three panels. Once: a bug says hi, a test fails, the fix makes it pass. Twice: the same bug comes back and is stamped into a lint rule. Third time: the bug flies at the harness brick, which says nope, and it bounces off before it can merge." />
 </picture>
 
-A rule written in prose gets read, then forgotten, then broken again. So istack keeps the prose short and moves what it can into something that runs.
+Claude can skip an instruction. It can't skip a check that has to pass before the merge. So istack keeps the instructions short and moves what it can into checks:
 
-1. **A bug fix starts with a failing test.** Otherwise nobody knows whether the fix fixed anything.
-2. **The second time a mistake shows up, it becomes a check.** A lint rule whose message names the cause and the fix, or a test.
-3. **From then on `istack check` refuses it before merge.** Nobody has to remember.
+1. **A bug fix starts with a failing test.** `istack prove` shows that the test catches the bug.
+2. **The second time a mistake shows up, it becomes a check:** a lint rule whose message names the cause and the fix, or a test.
+3. **A rule no check can hold** goes in `.claude/rules/`, where it loads only for the files it is about.
 
 ## What's in the box
 
@@ -114,7 +134,7 @@ A rule written in prose gets read, then forgotten, then broken again. So istack 
   <img src="assets/box.svg" width="100%" alt="Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the proof: lint, tests and docs, before every merge. It says: prove it." />
 </picture>
 
-Your new repository starts like this. Every part is a plain file you can read and change.
+Every part is a plain file you can read and change.
 
 ```
 my-app/
@@ -130,69 +150,68 @@ my-app/
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
 │   └── skills/         setup, grilling, docs checkup
-└── .githooks/          no pushes to main, no keys in a commit
+├── .githooks/          no pushes to main, no keys in a commit
+└── .github/            the pull request template
 ```
 
-<details>
-<summary><b>Skills</b> (5)</summary>
-<br />
+**Commands.** All of them are one program, [`istack`](https://github.com/irakli941/istack-cli): a single file with nothing else to install.
+
+| Command | What it does |
+|---|---|
+| `istack check` | Runs every check in [`harness/checks`](harness/checks), on your computer |
+| `istack merge` | Merges a pull request, as above |
+| `istack prove` | Shows that a bug fix's test fails without the fix |
+| `istack docs` | Finds broken links, pages nothing links to, out-of-date pages, and pages that disagree about a feature's status |
+| `istack doctor` | Tries the guards with a made-up push to `main` and a made-up key, and reads the list of blocked commands |
+| `istack format-edited` | Formats each file right after Claude edits it |
+
+**Skills.** These are the instructions for work that needs judgment.
 
 | Skill | What it does |
 |---|---|
 | [`start-project`](.claude/skills/start-project/SKILL.md) | Turns the template into your project, then deletes itself |
-| [`grilling`](.claude/skills/grilling/SKILL.md) | Argues with a spec or plan while changing it is still cheap |
-| [`grill-me`](.claude/skills/grill-me/SKILL.md) | The same interview, pointed at you |
+| [`grilling`](.claude/skills/grilling/SKILL.md) | Argues with a spec or a plan while changing it is still cheap |
+| [`grill-me`](.claude/skills/grill-me/SKILL.md) | Asks you the questions instead |
 | [`docs-checkup`](.claude/skills/docs-checkup/SKILL.md) | Compares the docs with the code, then sends a session with no memory through them |
 | [`writing-for-agents`](.claude/skills/writing-for-agents/SKILL.md) | Keeps the pages Claude follows short and unambiguous |
 
-</details>
+Planning, building and reviewing come from [pstack](https://github.com/michael-denyer/pstack-claude). To use another workflow, change one table in [`CLAUDE.md`](CLAUDE.md).
 
-<details>
-<summary><b>Checks</b> (6)</summary>
-<br />
+## Updating
 
-| Command | What it does |
+Run the install line from step 2 again. Your project keeps its rules: the program checks it by the level written in [`harness/checks`](harness/checks), `istack: 2` today. To move a project up a level, follow [these steps](https://github.com/irakli941/istack-cli#updates-never-fail-a-passing-project).
+
+## Where the ideas come from
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/credits-phone.svg" />
+  <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
+</picture>
+
+Six projects gave istack its parts:
+
+| Project | In istack |
 |---|---|
-| `istack merge` | The one way to merge: brings in the newest `main`, runs every check, writes the proof into the pull request and merges exactly that |
-| `istack check` | Runs every check in [`harness/checks`](harness/checks), on your computer |
-| `istack prove` | Takes a bug fix out for a moment, to see its test fail without it |
-| `istack docs` | Finds broken links, pages nothing links to, out-of-date pages and pages that disagree about a feature's status |
-| `istack doctor` | Tries the guards themselves, the hook and the blocked commands, so an edit can't switch one off unnoticed |
-| `istack format-edited` | Formats each file right after Claude edits it, so spacing is never a review comment |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), [ported to Claude Code](https://github.com/michael-denyer/pstack-claude) by Michael Denyer | The workflow: plan, build, review |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `grilling`, `grill-me`, `writing-for-agents` |
+| Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | `docs/` as memory |
+| [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | `hot.md`, the decision log's archive, the docs check |
+| [icm-architect](https://github.com/RinDig/icm-architect) | Testing the docs on a session with no memory |
+| [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | Blocked commands, a formatter after each edit |
 
-All six are one program, [`istack`](https://github.com/irakli941/istack-cli).
+And these teams published how they run coding agents:
 
-</details>
-
-<details>
-<summary><b>Guardrails</b> (3)</summary>
-<br />
-
-| Part | What it does |
+| Team | In istack |
 |---|---|
-| [Deny list](.claude/settings.json) | Blocks the dangerous commands. Setup adds blocks for your product, such as its production database |
-| [Git hooks](.githooks) | Refuse a push to `main`, and a commit with a secret key in it |
-| [Pull request template](.github/pull_request_template.md) | Asks for the proof: what was checked, how far it got, and the screens that changed |
+| [Google](https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale) | `istack prove`, and rules that load only for their own files |
+| [Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) | The fixed steps as a program, and at most two rounds of review fixes |
+| [Shopify](https://shopify.engineering/under-the-river) | Merging one at a time, always on the newest `main` |
+| [Spotify](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) | One line for a check that passes, the reason for one that fails |
+| [Cloudflare](https://blog.cloudflare.com/ai-code-review) | Every review finding is fixed, written down for later, or dismissed with a reason |
+| [Anthropic](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | No deleting or skipping a test to get past it |
+| [OpenAI](https://openai.com/index/harness-engineering) | Short instructions, and lint messages that carry the fix |
 
-</details>
-
-<details>
-<summary><b>Memory</b> (5)</summary>
-<br />
-
-| Page | What it holds |
-|---|---|
-| [`CLAUDE.md`](CLAUDE.md) | The rules, in under 10,000 characters. Every session loads it |
-| [`docs/hot.md`](docs/hot.md) | Where work stands, in under 3,000 characters. Every session loads it too |
-| [`docs/product.md`](docs/product.md) | The scope, and how far each feature got |
-| [`docs/decisions.md`](docs/decisions.md) and [`docs/adr/`](docs/adr/README.md) | Every decision with its reason. When the log gets long, old entries move to an archive and a summary stays |
-| [`docs/owner-todo.md`](docs/owner-todo.md) | The things only you can do, such as passwords and payments, with exact steps |
-
-</details>
-
-## Why Go
-
-A skill is an instruction, and Claude can skip an instruction. So the checks are a real program, [`istack`](https://github.com/irakli941/istack-cli), and it says no before a merge. It is written in Go, so it is one small file with nothing else to install. It works with any language your project uses, and it behaves the same on every machine.
+[The full list](https://github.com/irakli941/istack-cli/blob/main/docs/research.md) says what each team does and what istack left out.
 
 ## FAQ
 
@@ -200,7 +219,7 @@ A skill is an instruction, and Claude can skip an instruction. So the checks are
 <summary><b>How is this different from a good CLAUDE.md?</b></summary>
 <br />
 
-A `CLAUDE.md` is text, and text gets skipped. istack keeps that text short and backs it with things that run: a check before every merge, commands that are blocked outright, and a linter for the docs themselves. A rule that gets broken twice moves out of the text and into a check.
+A `CLAUDE.md` is text, and Claude can skip text. istack keeps it under 10,000 characters and backs it with a program that refuses the merge, commands that are blocked, and a linter for the docs.
 
 </details>
 
@@ -208,7 +227,7 @@ A `CLAUDE.md` is text, and text gets skipped. istack keeps that text short and b
 <summary><b>How is it different from pstack, gstack or superpowers?</b></summary>
 <br />
 
-Those are workflow packs: skills for how to plan, build and review. istack is the repo around the workflow: the memory, the checks and the guardrails. It runs on [pstack](https://github.com/michael-denyer/pstack-claude). To use another pack, change one table in [`CLAUDE.md`](CLAUDE.md).
+Those are workflow packs: skills for how to plan, build and review. istack is the repository around the workflow. It runs on pstack, and one workflow pack is enough: two sets of plan, review and ship steps contradict each other.
 
 </details>
 
@@ -216,23 +235,23 @@ Those are workflow packs: skills for how to plan, build and review. istack is th
 <summary><b>Do I need to know how to code?</b></summary>
 <br />
 
-No. You need to know what you want, and to say yes or no to one page of scope. If you do read code, the checker is [one small Go program](https://github.com/irakli941/istack-cli) with no dependencies.
+No. You need to know what you want, and to say yes or no to one page of scope.
 
 </details>
 
 <details>
-<summary><b>Is it free?</b></summary>
+<summary><b>Do the checks need GitHub Actions?</b></summary>
 <br />
 
-Yes. MIT. You bring your own Claude Code plan.
+No. They run on your computer, so a private repository costs nothing. If the repository has checks on GitHub too, they have to pass as well.
 
 </details>
 
 <details>
-<summary><b>Which languages and frameworks does it support?</b></summary>
+<summary><b>Why is the program written in Go?</b></summary>
 <br />
 
-Any. At setup Claude picks what fits your product, writes down why, and adds the matching linter, formatter and tests to [`harness/checks`](harness/checks).
+Go builds one small file per platform. It needs nothing else installed, works with a project in any language, and behaves the same on every machine.
 
 </details>
 
@@ -240,7 +259,7 @@ Any. At setup Claude picks what fits your product, writes down why, and adds the
 <summary><b>Does it work with Cursor, Codex or other agents?</b></summary>
 <br />
 
-It is built for Claude Code. The docs and skills are plain Markdown, so they work anywhere.
+It is built for Claude Code. The docs are plain Markdown, and `istack` and the git hooks run in any terminal.
 
 </details>
 
@@ -256,43 +275,14 @@ Yes. It was pulled out of [piopio](https://piopioapp.com), a WhatsApp app for Sh
 <summary><b>Why is it called istack?</b></summary>
 <br />
 
-[gstack](https://github.com/garrytan/gstack) is Garry Tan's. [pstack](https://github.com/cursor/plugins/tree/main/pstack) is poteto's. The i is mine.
-
-</details>
-
-## Standing on shoulders
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/credits-phone.svg" />
-  <img src="assets/credits.svg" width="100%" alt="Standing on shoulders: six bricks stack up, one for each project istack is built from, and a small istack brick lands on top and says thanks." />
-</picture>
-
-The ideas are theirs. The selection and the wiring are istack.
-
-| Part | Comes from |
-|---|---|
-| The workflow: plan, build, review | [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), [ported to Claude Code](https://github.com/michael-denyer/pstack-claude) by Michael Denyer |
-| `grilling`, `grill-me`, `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `docs/` as memory | Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) |
-| `hot.md`, the decision log's archive, the docs check | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
-| Testing the docs on a session with no memory | [icm-architect](https://github.com/RinDig/icm-architect) |
-| Blocked commands, a formatter after each edit | [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) |
-
-<details>
-<summary><b>Left out on purpose</b></summary>
-<br />
-
-- **A second workflow pack.** Two sets of plan, review and ship steps contradict each other.
-- **A fixed tech stack.** Setup picks the linter and tests that fit your project's language.
-- **claude-obsidian as a plugin.** Three of its ideas were enough.
-- **icm-architect's stage folders.** Specs and pull requests do that job here.
+[gstack](https://github.com/garrytan/gstack) is Garry Tan's and [pstack](https://github.com/cursor/plugins/tree/main/pstack) is poteto's. The i is mine.
 
 </details>
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `istack check` before you open one. The banners are code too: edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`.
+Issues and pull requests are welcome. Run `istack check` before you open one. The pictures are code: edit [`assets/src/`](assets/src) and run `node assets/src/build.mjs`.
 
-## Licence
+## License
 
-[MIT](LICENSE).
+[MIT](LICENSE)
