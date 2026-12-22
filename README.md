@@ -125,7 +125,7 @@ Not merged: the pull request is not ready
 
 It knows how JavaScript, TypeScript, Python, Go, Java, Kotlin, Swift and Rust skip a test or silence a lint rule.
 
-A git hook works earlier. It refuses a commit with a `.env` file, a private key, a database address with a password in it, or a key from Anthropic, OpenAI, Stripe, GitHub, AWS, Google, Slack, Shopify, Meta or npm.
+A git hook works earlier. It refuses a commit with a `.env` file, a private key, a database password, or a key from one of 104 services, such as OpenAI, Stripe, GitHub, AWS, Google, Cloudflare and Shopify. A key from any other service is found by the name beside it: a random value called `api_key`, `token`, `secret` or `password` is refused too.
 
 Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/blob/main/internal/cli/level2_test.go), against real git repositories.
 
