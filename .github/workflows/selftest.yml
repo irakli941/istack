@@ -1,4 +1,4 @@
-# The kit's own self-test, on Linux and macOS. It runs only in irakli941/istack, which is public,
+# The kit's own self-test, on Linux. `istack merge` runs the same checks on a Mac. It runs only in irakli941/istack, which is public,
 # where Actions is free. A project made from this template checks on its own machine (ADR 0004),
 # and its setup deletes this file.
 name: self-test
@@ -11,13 +11,7 @@ permissions:
 jobs:
   selftest:
     if: github.repository == 'irakli941/istack'
-    strategy:
-      fail-fast: false
-      matrix:
-        # `istack merge` checks on a Mac before it merges. GitHub's Macs can take half an hour to
-        # start, so they check main after the merge.
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
