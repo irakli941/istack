@@ -1,6 +1,8 @@
 # Security
 
-The threat model and the checklist. Claude fills it in as the project is built, and updates it in any PR that touches sign-in, secrets, personal data, payments or a public route.
+The threat model and the checklist. `/security-check` goes through all of it against the whole app; run it before real people come in, and again whenever you want to know. A PR that changes something a row describes corrects that row.
+
+Last full check: never.
 
 ## What we protect
 
@@ -25,7 +27,7 @@ What is special to this product. The checklist below has what every app needs.
 
 ## Checklist
 
-One row per rule. **How** names the file or the setting. **Proof** is a test that fails when the rule breaks, a try against the live app, or a dated look at a setting. A rule that doesn't apply says `not needed: <why>`. An empty row is an open question, and none is left before the first real user.
+One row per rule. **How** names the file or the setting. **Proof** is a test that fails when the rule breaks, a try against the live app, or a dated look at a setting. A rule that doesn't apply says `not needed: <why>`. An empty row is an open question.
 
 ### Requests that come in
 | Rule | How | Proof | ASVS |

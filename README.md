@@ -33,6 +33,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 | A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. A test that still passes is refused. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the pull request until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
+| The app is ready for real people, and nobody has checked that it is safe. | `/security-check` goes through the whole app, fixes what it can and tells you what is still open. |
 
 You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. It works with any programming language.
 
@@ -143,6 +144,20 @@ Claude can skip an instruction. A check has to pass before `istack merge` merges
 2. **The second time a mistake shows up, it becomes a check:** a lint rule whose message names the cause and the fix, or a test.
 3. **A rule no check can hold** goes in `.claude/rules/`, where it loads only for the files it is about.
 
+## Before real people come in
+
+Type one command in Claude Code:
+
+```
+/security-check
+```
+
+Claude goes through the whole app with [29 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
+
+It fixes what is safe to fix, each with a test, and writes the proof down in the security page. Then it tells you in plain words whether people can come in, what is still open, and what only you can do.
+
+Run it again whenever you want to know. It starts by correcting what the page says that is no longer true.
+
 ## What's in the box
 
 <p>
@@ -167,7 +182,7 @@ my-app/
 │   └── checks          your linter and tests, one per line
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
-│   └── skills/         setup, grilling, docs checkup
+│   └── skills/         setup, grilling, docs checkup, security check
 ├── .githooks/          refuse a push to main and a commit with a key
 └── .github/            the pull request template
 ```
@@ -191,6 +206,7 @@ my-app/
 | [`grilling`](.claude/skills/grilling/SKILL.md) | Argues with a spec or a plan while changing it is still cheap |
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | Asks you the questions instead |
 | [`docs-checkup`](.claude/skills/docs-checkup/SKILL.md) | Compares the docs with the code, then sends a session with no memory through them |
+| [`security-check`](.claude/skills/security-check/SKILL.md) | Checks the whole app against 29 security rules, fixes what it can, and tells you what is still open |
 | [`writing-for-agents`](.claude/skills/writing-for-agents/SKILL.md) | Keeps the pages Claude follows short and unambiguous |
 
 Planning, building and reviewing come from [pstack](https://github.com/michael-denyer/pstack-claude). To use another workflow, change one table in [`CLAUDE.md`](CLAUDE.md).
