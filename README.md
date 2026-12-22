@@ -28,10 +28,10 @@ As a project grows, the same problems come back. istack has an answer for each:
 
 | What happens | What istack does |
 |---|---|
-| A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts by reading them. |
-| Claude says "done" about code that nobody ran. | A feature is *planned*, *built*, *on* or *tested live*, and the docs check compares those words across pages. |
-| A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. It has to fail. |
-| A test gets in the way, so it is skipped or deleted. | The pull request can't merge until it says why. |
+| A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts from the current state and looks up the rest. |
+| Claude says "done" about code that nobody ran. | A feature is *planned*, *built*, *on* or *tested live*, and *tested live* needs the date and how. Two pages that disagree fail the docs check. |
+| A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. A test that still passes is refused. |
+| A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the pull request until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
 
 You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. It works with any programming language.
@@ -46,7 +46,7 @@ You need [Claude Code](https://claude.com/product/claude-code), `git` and the [G
 gh repo create my-app --template irakli941/istack --private --clone
 ```
 
-**2. Install the `istack` program and the workflow plugin.** Once per computer.
+**2. Install the `istack` program and the workflow plugin.** Once per computer. If the installer says its folder isn't on your `PATH`, carry on: setup fixes it.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh
@@ -80,7 +80,7 @@ Press **Use this template** at the top of this page, choose **Private**, clone y
 <summary><b>In a Claude project instead of the terminal</b></summary>
 <br />
 
-Paste [these instructions](docs/project-instructions.md) into the project's settings. They tell every thread to start from the files in the repository.
+Paste [these instructions](docs/project-instructions.md) into the project's settings. They tell every thread to start from the files in the repository. They also let Claude work, use your browser and merge without asking you each time, so read them first and take out what you don't want.
 
 </details>
 
@@ -97,20 +97,20 @@ Claude opens a pull request, reviews it with `/code-review`, and runs one comman
 istack merge 12
 ```
 
-It brings in the newest `main`, runs every check on the result, writes what passed into the pull request, and merges that commit. If `main` moves in the meantime, it starts again. `gh pr merge` is blocked in Claude Code, so Claude has no other way to merge.
+It brings in the newest `main`, runs every check on the result, writes what passed into the pull request, and merges that commit. If `main` moves in the meantime, it starts again. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
 
-It stops, and says what to do, when:
+It refuses, and says what to do, when:
 
 - a test, the linter or the docs check fails, on its own or together with the newest `main`
 - a commit added after the checks ran breaks one of them
 - a finding of the review has no answer: fixed, written down for later, or dismissed with a reason
-- a bug fix has no test that fails without it
-- a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why
+- a pull request titled as a fix has no test that fails without it, and doesn't say why
+- a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why (it knows how JavaScript, Python, Go, Java, Kotlin, Swift and Rust do this)
 - a screen changed and the pull request doesn't show it
 - a check on GitHub failed or is still running
 - the pull request is a draft, comes from a fork, or isn't based on `main`
 
-A secret key or a `.env` file is stopped earlier: the git hook refuses the commit.
+A git hook works earlier: it refuses a commit with a `.env` file, or with a key from Anthropic, OpenAI, Stripe, GitHub, AWS, Google, Slack, Shopify, Meta or npm.
 
 Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/blob/main/internal/cli/level2_test.go), against real git repositories.
 
@@ -121,7 +121,7 @@ Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/
   <img src="assets/twice.svg" width="100%" alt="Once is a fix, twice is a rule: a comic in three panels. Once: a bug says hi, a test fails, the fix makes it pass. Twice: the same bug comes back and is stamped into a lint rule. Third time: the bug flies at the harness brick, which says nope, and it bounces off before it can merge." />
 </picture>
 
-Claude can skip an instruction. It can't skip a check that has to pass before the merge. So istack keeps the instructions short and moves what it can into checks:
+Claude can skip an instruction. A check has to pass before `istack merge` merges. So istack keeps the instructions short and moves what it can into checks:
 
 1. **A bug fix starts with a failing test.** `istack prove` shows that the test catches the bug.
 2. **The second time a mistake shows up, it becomes a check:** a lint rule whose message names the cause and the fix, or a test.
@@ -150,7 +150,7 @@ my-app/
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
 │   └── skills/         setup, grilling, docs checkup
-├── .githooks/          no pushes to main, no keys in a commit
+├── .githooks/          refuse a push to main and a commit with a key
 └── .github/            the pull request template
 ```
 
