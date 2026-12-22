@@ -25,7 +25,7 @@ What is special to this product. The checklist below has what every app needs.
 
 ## Checklist
 
-One row per rule. **How** names the file or the setting. **Proof** is a test that fails when the rule breaks, a try against the live app, or a dated look at a setting. A rule that doesn't apply says "not needed: <why>". An empty row is an open question, and none is left before the first real user.
+One row per rule. **How** names the file or the setting. **Proof** is a test that fails when the rule breaks, a try against the live app, or a dated look at a setting. A rule that doesn't apply says `not needed: <why>`. An empty row is an open question, and none is left before the first real user.
 
 ### Requests that come in
 | Rule | How | Proof | ASVS |
