@@ -126,7 +126,7 @@ Every session then tries the app the same way. Before a release, Claude goes thr
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/merge-phone.svg" />
-  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request says how the change was tried, answers its review and proves its fix. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed." />
+  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request says how the change was tried, answers its review and proves its fix. The checks pass: lint, tests and docs. CI passes, if the project has it. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed." />
 </picture>
 </p>
 
@@ -136,7 +136,7 @@ Claude tries the change, opens a pull request, reviews it with `/code-review`, a
 istack merge 12
 ```
 
-It brings in the newest `main`, makes sure every check passes on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
+It brings in the newest `main`, makes sure every check passes on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. A project that has CI, checks that run on GitHub, waits for those too. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
 
 Before the checks run, the pull request has to say what it is, a feature, a fix or something else, and bring its proof:
 
