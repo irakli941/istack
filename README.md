@@ -152,9 +152,9 @@ Type one command in Claude Code:
 /security-check
 ```
 
-Claude goes through the whole app with [33 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
+First, Anthropic's own [Claude Security](https://code.claude.com/docs/en/claude-security) reads the code and hunts for holes. Other agents try to disprove each one before it is reported. The scan can take over an hour and uses a lot of your Claude plan, so it asks you before it starts.
 
-Then Anthropic's own [Claude Security](https://code.claude.com/docs/en/claude-security) reads all the code and hunts for holes. Other agents try to disprove each one before it is reported. The scan can take over an hour and uses a lot of your Claude plan, so Claude asks you first.
+Then Claude goes through the whole app with [33 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
 
 It fixes what is safe to fix, each with a test, and writes the proof down in the security page. Then it tells you in plain words whether people can come in, what is still open, and what only you can do.
 

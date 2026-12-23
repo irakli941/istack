@@ -27,7 +27,8 @@ Compared with everything Anthropic publishes for this: the `/security-review` co
 
 - **`/security-check` runs the Claude Security scan** in place of our one agent with one question. Why: it sends an agent to each part of the app, and up to three more try to disprove each finding. It keeps improving without us, and its licence doesn't let us copy it. Ours keeps what a scan of the code can't see: settings, accounts, backups, deleting personal data, packages, and a proof for each rule.
 - **`/security-review` runs on a branch that changes sign-in, payments, customer data or a way in.** It was listed before a release, where it had nothing to read: it compares the branch with `main`, and by then everything is on `main`. The deep scan can read a branch too, but asks the owner each time.
-- **A hole counts once a test or a request shows it.**
+- **The scan comes first and doesn't get our security page.** Why: it asks the owner a question before it starts, and a wrong line on our page could hide a hole from it.
+- **Each hole is shown by a test, a request or a look** before it is fixed.
 - **Four more rules, now 33:** how data from outside is parsed, crypto, keys in the code, and AI features. File paths, templates and certificate checks joined rows that were there.
 
 Left out: the security guidance plugin, because it reviews every turn that changes a file, and that adds up. The GitHub version, because it needs a paid API key. `/security-review` never reports missing limits, outdated packages or text that tricks an AI, so the checklist keeps them. Our commit hook stays: it knows every kind of key Anthropic's does and more, and it refuses the commit where theirs warns. No new block on a merge, by the owner's choice.
