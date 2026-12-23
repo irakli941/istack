@@ -30,9 +30,11 @@ As a project grows, the same problems come back. istack has an answer for each:
 |---|---|
 | A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts from the current state and looks up the rest. |
 | Claude says "done" about code that nobody ran. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested, and the docs check fails when two pages disagree. |
+| Claude builds a feature and never opens it. | `istack merge` refuses a feature without a test and a line that says how it was tried, or why not. |
 | A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. A test that still passes is refused. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the pull request until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
+| A tool was set up on day one, and nobody knows whether it is used. | `istack parts` shows which parts are on, and when each was last used. |
 | The app is ready for real people, and nobody has checked that it is safe. | `/security-check` goes through the whole app, fixes what it can and tells you what is still open. |
 
 You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. It works with any programming language.
@@ -123,7 +125,9 @@ It refuses, and says what to do, when:
 - a check fails, such as the linter, the tests or the docs check
 - the pull request has a commit the checks didn't run on
 - a finding of the review has no answer: fixed, written down for later, or dismissed with a reason
-- a pull request titled as a fix has no test that fails without it, and doesn't say why
+- the pull request doesn't say what it is: a feature, a fix or something else
+- a feature has no test, or nothing about how it was tried in the running app, and doesn't say why
+- a fix has no test that fails without it, and doesn't say why
 - a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why
 - a screen changed, and the pull request has no screenshot and doesn't say why
 - a check on GitHub failed or is still running
@@ -157,6 +161,28 @@ Claude can skip an instruction. A check has to pass before `istack merge` merges
 1. **A bug fix starts with a failing test.** `istack prove` shows that the test catches the bug.
 2. **The second time a mistake shows up, it becomes a check:** a lint rule whose message names the cause and the fix, or a test.
 3. **A rule no check can hold** goes in `.claude/rules/`, where it loads only for the files it is about.
+
+## Is it really used?
+
+A skill can sit in a project for months without running once, and nothing looks wrong. So istack keeps count. Here, nobody has run the docs checkup yet:
+
+```
+$ istack parts
+PART                STATE              LAST USED    TIMES
+pstack              on, version 1.0.0  9 Jan 2027   31
+  pstack:deslop                        6 Jan 2027   4
+  pstack:poteto-mode                   9 Jan 2027   27
+docs-checkup        on                 never        0
+grilling            on                 8 Jan 2027   5
+/code-review        on                 9 Jan 2027   12
+istack merge        on                 9 Jan 2027   12
+istack prove        on                 4 Jan 2027   3
+formatter           on                 9 Jan 2027   46
+
+Counted on this machine since 23 Dec 2026.
+```
+
+It notes only the name and the time, in a file on your computer. The docs checkup reads the list before a release: a part nobody uses gets a better pointer, or goes.
 
 ## Before real people come in
 
@@ -201,7 +227,7 @@ my-app/
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
 │   └── skills/         setup, grilling, docs checkup, security check, verify
-├── .githooks/          refuse a push to main and a commit with a key
+├── .githooks/          refuse a push to main and a commit with a key, format each commit
 └── .github/            the pull request template
 ```
 
@@ -213,8 +239,8 @@ my-app/
 | `istack merge` | Merges a pull request, as above |
 | `istack prove` | Shows that a bug fix's test fails without the fix |
 | `istack docs` | Finds broken links, pages nothing links to, out-of-date pages, and pages that disagree about a feature's status |
-| `istack doctor` | Tries the guards with a made-up push to `main` and a made-up key, and reads the list of blocked commands |
-| `istack format-edited` | Formats each file right after Claude edits it |
+| `istack doctor` | Tries the guards with a made-up push to `main` and a made-up key, tries the formatter on a commit, and reads the list of blocked commands |
+| `istack parts` | Shows which parts are on, and when each was last used |
 | `istack update` | Brings the program and your project's files to the latest version |
 
 **Skills.** These are the instructions for work that needs judgment.
@@ -265,7 +291,7 @@ Six projects gave istack its parts:
 | Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | `docs/` as memory |
 | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | `hot.md`, the decision log's archive, the docs check |
 | [icm-architect](https://github.com/RinDig/icm-architect) | Testing the docs on a session with no memory |
-| [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | Blocked commands, a formatter after each edit |
+| [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | Blocked commands, a formatter that runs by itself, counting which skills are used |
 
 And these teams published how they run coding agents:
 

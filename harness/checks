@@ -2,8 +2,10 @@
 #   check <name>: <command>
 # Write the command itself, not the name of a script that holds it, such as one in package.json. A
 # PR that changes this file says why, and nobody asks when the script changes.
-# The formatter, given one file at a time. Claude Code runs it after each edit (`istack format-edited`):
-#   format: <command that formats the files named after it>
+# The formatter, given one file at a time. The commit hook runs it on each file of a commit
+# (`istack format-staged`), of any type, so it has to skip the ones it doesn't know, such as
+# `npx prettier --write --ignore-unknown`:
+#   format: <command that formats the file named after it>
 # Files people see. A PR that changes one shows the changed screens, or says why not:
 #   screens: <folder or file>
 # Where the tests are. `istack prove` tells the test from the fix by it, and a PR that deletes a
@@ -15,7 +17,7 @@
 # A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.
-istack: 2
+istack: 3
 
 check docs: istack docs
 check harness: istack doctor

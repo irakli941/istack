@@ -26,6 +26,7 @@ It reads the full OWASP chapters only for sign-in, payments and customer data, a
 Once the first feature runs, `pstack:create-verification-skill` writes a `verify` skill for the project: how to start the app, use each feature the way a person does, and keep the proof. Every change to what the app does goes through it before the review. `pstack:maintain-verification-skill` goes through all features before a release. Why: pstack has both skills, but leaves it to someone to run them, and istack never said when. So how a change was tried depended on the session, or it wasn't tried.
 
 After the first feature and not at setup, because the skill is only finished once it has driven the real app, and on day one there is none. The rule is in `CLAUDE.md`, so a project that is already running gets it with `istack update`. Once per pull request, because Claude Code otherwise runs a skill called `verify` before every commit, which costs a lot and shows little more. Left out: our own copy of the two skills, because pstack keeps them current. And a block on the merge: a program can see that "Proof" has text, not that someone tried the app.
+
 ## The security check runs Anthropic's tools instead of copying them (23 Dec 2026)
 Compared with everything Anthropic publishes for this: the `/security-review` command in Claude Code, its [GitHub version](https://github.com/anthropics/claude-code-security-review), and the [Claude Security](https://code.claude.com/docs/en/claude-security) and [security guidance](https://code.claude.com/docs/en/security-guidance) plugins.
 
@@ -36,3 +37,13 @@ Compared with everything Anthropic publishes for this: the `/security-review` co
 - **Four more rules, now 33:** how data from outside is parsed, crypto, keys in the code, and AI features. File paths, templates and certificate checks joined rows that were there.
 
 Left out: the security guidance plugin, because it reviews every turn that changes a file, and that adds up. The GitHub version, because it needs a paid API key. `/security-review` never reports missing limits, outdated packages or text that tricks an AI, so the checklist keeps them. Our commit hook stays: it knows every kind of key Anthropic's does and more, and it refuses the commit where theirs warns. No new block on a merge, by the owner's choice.
+
+## The parts that were only on paper get a check (23 Dec 2026)
+We compared what this template promises with what really ran in projects that use it. The workflow, the review and the merge checks ran almost every time. Three parts hardly ever did, and nothing showed it.
+
+- **`istack parts` lists each part, whether it is on, and when it was last used.** Claude Code tells istack each time a skill runs, and istack notes the name and the time, on this machine only. The docs checkup reads the list before a release. Why: a part that is switched on and never used looks the same as one that works.
+- **A pull request says what it is: feature, fix or other.** `istack prove` was asked for only when the title started with "fix", and most fixes have another title. A wrong word is now a false statement, where a missing one was nobody's fault.
+- **A feature needs a test and a line that says how it was tried in the running app,** or a written reason why not. This replaces the choice above to leave that block out. A program still can't see that someone tried the app, but it can refuse silence.
+- **The formatter runs on each commit** and no longer after each edit. The old hook saw only Claude's edit tools, and Claude writes most files through the shell.
+
+The rules for pull requests come as rules level 3, so a project that passes today still does until it updates. Left out: a merge that asks the log whether `/code-review` ran, because the log is on one machine and a review on another one counts too. Formatting after each shell command, because it would run on every command to catch the few that write a file. (ADR 0003, ADR 0006)
