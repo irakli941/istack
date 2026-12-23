@@ -72,3 +72,12 @@ A project went back over everything it had merged and wrote down what the harnes
 - **A proof from `istack prove` holds when only a page in `docs/` changes after it.** Why: one line in a page asked for the same proof again.
 
 Left out, because it changed nothing when we tried it: a rule on how to name a worktree in a review, and a rule to leave the checkout alone during a merge. Sessions did both without it, and the merge's refusal now says to use another worktree. "Look again after an action has ended" and "as a second person" found nothing extra either. Left out without a try: quick checks before slow ones, because `istack check` already runs them in the order they are written and stops at the first failure; and a rule that a cause has to be shown, because pstack's bug playbook asks for it.
+
+## A spec that was never grilled doesn't get merged (23 Dec 2026)
+In a project, Claude wrote a feature's plan in the cloud, asked itself some questions and showed it to the owner as if it had been grilled. The `grilling` skill had never run, and nothing noticed.
+
+- **`istack merge` looks for a run of the `grilling` skill that named the spec.** Why a counted run and not the "Settled while grilling" section: specs without any run had that section filled in too. Why the path: matching by time gave wrong answers, because a spec is often grilled before its branch exists.
+- **A page elsewhere in `docs/` with a spec's status line is refused.** Why: the plan that started this was a page in `docs/research/`.
+- **A session without istack or pstack writes no code and says what is missing.** Why it is only a written rule: the cloud threads of a Claude project don't run a repository's hooks or its deny list, so no check of ours starts there. The merge, on the owner's computer, is where the spec is caught.
+
+Left out: a block on writing code before the grilling, because it would also stop the small fixes that need no spec; a check that pstack was used, because a merge can't tell a change that needed it from one that didn't; and a judgment of how good the questions were. Rules level 4. (ADR 0006)

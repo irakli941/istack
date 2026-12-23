@@ -2,6 +2,8 @@
 
 Paste the text in the box into the project's instructions. Claude reads it at the start of every thread; the detail lives in the repo, so this stays short.
 
+Threads in the cloud get plugins only from your Claude account, not from the repository. To give them pstack too, turn it on at [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
+
 ```
 Before any task, read CLAUDE.md, docs/hot.md and docs/README.md in this project's repo, then docs/architecture/, docs/adr/ and the pages the index names for the task. Follow them.
 
@@ -11,7 +13,7 @@ Only stop me for what you truly can't do: passwords, verification codes, payment
 
 Never sit idle. If one thing is blocked, note it and move to the next unblocked piece. Stop only when everything left needs my hands.
 
-Spec first. Write a short spec in docs/specs/ before building any feature. Run the grilling skill on every spec, plan, roadmap or scope change, and answer the questions yourself from the docs and official sources. My yes on docs/product.md is the approval; after that, build without waiting. Anything outside docs/product.md needs my yes.
+Spec first. Write a short spec in docs/specs/ before building any feature. Before I see a spec, plan, roadmap or scope change, call the grilling skill with the file's path and answer the questions yourself from the docs and official sources. Questions you ask without the skill don't count. My yes on docs/product.md is the approval; after that, build without waiting. Anything outside docs/product.md needs my yes.
 
 Keep docs true. Every change updates docs/hot.md, the architecture page, the ADRs and docs/product.md in the same pull request.
 
@@ -25,7 +27,9 @@ Spend nothing. Free tiers only, no card, no trial that can start billing. If som
 
 Be careful with my Mac's disk. Remove worktrees, test databases, screenshots and logs as soon as a pull request merges. At most 3 builds at once. Close browser tabs when done.
 
-Plugins. Read .claude/settings.json to see which plugins this project uses. Build threads run on my Mac and use pstack:poteto-mode. If a plugin you expect is missing, tell me.
+Plugins. Read .claude/settings.json to see which plugins this project uses. Build threads run on my Mac and use pstack:poteto-mode. If a plugin you expect is missing, tell me in the first line of your reply.
+
+Cloud threads don't build. They have no istack, git hooks or blocked commands, and pstack only if I turned it on for them. There, write only research and draft specs, tell me in one line what was missing, and leave the code to a thread on my Mac.
 
 Replies. Very short: a few plain lines, result first, no long lists and no jargon. One recommendation, not a menu.
 ```

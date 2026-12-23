@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#a-plan-gets-questioned-first">A plan gets questioned first</a> ·
   <a href="#claude-tries-it-first">Claude tries it first</a> ·
   <a href="#how-a-change-reaches-main">How a change reaches main</a> ·
   <a href="#whats-in-the-box">What's in the box</a> ·
@@ -35,6 +36,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 |---|---|
 | A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and where work stands. Every session reads where work stands first and looks up the rest. |
 | Claude says "done" about a feature it never opened. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. `istack merge` asks every feature for its test, and for a line that says how it was tried. |
+| Claude says it questioned its own plan, and never did. | `istack merge` looks for [the run of the `grilling` skill](#a-plan-gets-questioned-first) on that plan. |
 | "Built" gets reported as "works". | Every feature is *planned*, *built* or *on*. Whether it was *tested live* is written beside it, with the date and how. |
 | A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` runs the test without the fix. A test that still passes doesn't catch the bug. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the change until it says why. |
@@ -94,6 +96,20 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 
 </details>
 
+## A plan gets questioned first
+
+Every feature starts with a spec, one short page that says what will be built. Before you see it, the `grilling` skill goes at it: what happens when the data is missing, when it is done twice, when a service is down? Claude looks up the answers and corrects the page.
+
+A page can say that this happened when it didn't. So istack counts each run of the skill, with the spec it was about, and `istack merge` refuses a spec that has none:
+
+```
+$ istack merge 12
+Not merged: the pull request is not ready
+- spec: docs/specs/tips.md: no run of the grilling skill on this machine named it. Call the skill with this path and settle what it asks. Questions you asked without the skill don't count. If it ran somewhere else or isn't needed, write "No grilling run: <where it ran, or why not>" in the PR body
+```
+
+To ask yourself, run `istack parts`. Under `grilling` it lists each spec and when it was questioned.
+
 ## Claude tries it first
 
 <p>
@@ -146,6 +162,7 @@ Before the checks run, the pull request has to say what it is, a feature, a fix 
 |---|---|
 | adds a feature | a test, and the line that says how it was tried in the running app |
 | fixes a bug | a test that fails without the fix |
+| adds a spec | a run of the `grilling` skill on it |
 | changes a screen | a screenshot |
 | deletes or skips a test, switches off a linter rule, or changes a check | the reason |
 | was reviewed | an answer to every finding: fixed, written down for later, or dismissed with a reason |
@@ -211,6 +228,8 @@ pstack                on, version 1.0.0  9 Jan 2027   31
 docs-checkup          on                 never        0
 grill-me              on                 24 Dec 2026  1
 grilling              on                 8 Jan 2027   5
+  docs/specs/split.md                    8 Jan 2027   2
+  docs/specs/tips.md                     29 Dec 2026  1
 security-check        on                 7 Jan 2027   1
 verify                on                 9 Jan 2027   9
 whole-app-review      on                 7 Jan 2027   1
@@ -228,7 +247,7 @@ The first skill counted in this project ran on 23 Dec 2026 at 10:41. Any before 
 A skill counts when Claude calls it or you type it, not when Claude opens its file or runs its script.
 ```
 
-It notes the part, the project and the time, in a file on your computer. The docs checkup reads the list before a release. For a part nobody uses, Claude finds out why. Then it makes clearer when to use the part, or proposes to take it out.
+It notes the part, the project and the time, and for `grilling` the spec, in a file on your computer. The docs checkup reads the list before a release. For a part nobody uses, Claude finds out why. Then it makes clearer when to use the part, or proposes to take it out.
 
 ## Before real people come in
 

@@ -18,9 +18,10 @@
 - **Claude builds and decides; the owner sets direction.** They don't write code or review PRs. Research, decide, log the decision with its reason in `docs/decisions.md`, and go on. Anything already in the plan needs no yes.
 - **What needs the owner's hands** (passwords, codes, payments, legal terms, a phone) goes in `docs/owner-todo.md` with the exact steps. Then carry on with whatever isn't blocked. Work stops only when everything left is on that list.
 - **Ask before** deleting real data or messaging real customers.
-- **One task per session.** Start each new task in a fresh session: a long one wastes tokens re-reading its own context.
+- **One task per session.** A long one wastes tokens re-reading its own context.
 - **Spec first.** Every feature starts with a short spec in `docs/specs/`.
-- **Grill every spec, plan, roadmap or scope change** with the `grilling` skill before the owner sees it. Here you play both sides: ask the questions, look up the facts in `docs/` and the official documentation, and settle each one yourself. Check the plan against `docs/architecture/` and `docs/adr/` and name any conflict. Always ask "which hard blocks does this need?" too (ADR 0003). Then build.
+- **Grill every spec, plan, roadmap or scope change** before the owner sees it: call the `grilling` skill with the file's path, which `istack merge` looks for. Play both sides, with facts from `docs/` and the official docs. Name any conflict with `docs/architecture/` or `docs/adr/`. Always ask "which hard blocks does this need?" (ADR 0003).
+- **No `istack` or pstack here,** as in the cloud? Tell the owner in one line, and write no code.
 - **Say exactly how far a thing got,** in the words of `docs/product.md`: planned, built, on, tested live. "Built" is never reported as "works".
 - **Done means tested live:** run against the real service or device, end to end, with the date and how it was checked written down.
 - **Say what a PR is:** `Kind: feature`, `Kind: fix` or `Kind: other` in its body. `istack merge` refuses a feature with no test or no "Tried:" line, and a fix that isn't proven. An honest "No test: <why>" is better than a wrong kind.
