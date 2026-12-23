@@ -4,7 +4,7 @@ import { brick, bubble, bug, burst, color, frame, heading, terminal, timeline } 
 
 const gates = [
   { name: 'newest main', does: 'brought in first' },
-  { name: 'pull request', does: 'reviewed, fix proven' },
+  { name: 'pull request', does: 'tried, reviewed, proven' },
   { name: 'checks', does: 'lint, tests, docs' },
   { name: 'GitHub', does: 'its own checks' },
 ];
@@ -16,7 +16,7 @@ export function merge({ compact = false } = {}) {
   const BW = compact ? 116 : 136;
   const BH = 50;
   const ROAD = compact ? 104 : 304; // the line everything moves along
-  const START = compact ? 176 : 120;
+  const START = compact ? 200 : 120;
   const END = compact ? 640 : 1058;
   const spot = (i) => (compact ? 262 + i * 88 : 300 + i * 188);
   const place = (along) => (compact ? { x: ROAD, y: along } : { x: along, y: ROAD });
@@ -130,7 +130,7 @@ ${lamp(at, ROAD - 90, i)}
   return frame({
     ...(compact ? { w: 420, h: 716 } : {}),
     label:
-      'One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed.',
+      'One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request says how the change was tried, answers its review and proves its fix. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed.',
     css: tl.css(),
     body,
   });

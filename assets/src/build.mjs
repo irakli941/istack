@@ -4,17 +4,26 @@
 import { write } from './lib.mjs';
 import { hero } from './hero.mjs';
 import { twice } from './twice.mjs';
+import { tryIt } from './try.mjs';
 import { merge } from './merge.mjs';
+import { used } from './parts.mjs';
+import { security } from './security.mjs';
 import { box } from './box.mjs';
 import { credits } from './credits.mjs';
 
 const banners = {
   hero,
   'hero-phone': () => hero({ compact: true }),
+  try: tryIt,
+  'try-phone': () => tryIt({ compact: true }),
   merge,
   'merge-phone': () => merge({ compact: true }),
   twice,
   'twice-phone': () => twice({ compact: true }),
+  parts: used,
+  'parts-phone': () => used({ compact: true }),
+  security,
+  'security-phone': () => security({ compact: true }),
   box,
   'box-phone': () => box({ compact: true }),
   credits,

@@ -84,6 +84,7 @@ svg{--paper:#F7EFE0;--dot:#E2D5BD;--text:#1B1A20;--mute:#8D8371;--line:#1B1A20;-
 text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .h{font-family:'R8',system-ui,sans-serif}.b{font-family:'R5',system-ui,sans-serif}
 .m{font-family:'M5',ui-monospace,Menlo,monospace}.mb{font-family:'M7',ui-monospace,Menlo,monospace}
+text{white-space:pre}
 .t{fill:var(--text)}.mu{fill:var(--mute)}.ac{fill:${color.accent}}.ln{fill:var(--line)}.cr{fill:#F7EFE0}
 .o{stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .s{stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -103,18 +104,19 @@ ${body}
 `;
 }
 
-// Eyes that blink at the given seconds, drawn around their own centre.
-export function eyes(tl, { gap = 17, blinks = [], size = 6.5 } = {}) {
-  const frames = [[0, { sy: 1 }, 'hold']];
+// Eyes that blink at the given seconds, drawn around their own centre. With `asleep` they stay
+// shut until that second.
+export function eyes(tl, { gap = 17, blinks = [], size = 6.5, asleep } = {}) {
+  const frames = asleep ? [[0, { sy: 0.12 }, 'hold'], [asleep, { sy: 0.12 }, 'out'], [asleep + 0.15, { sy: 1 }, 'hold']] : [[0, { sy: 1 }, 'hold']];
   for (const t of [...blinks].sort((a, b) => a - b)) frames.push([t, { sy: 1 }], [t + 0.07, { sy: 0.1 }], [t + 0.16, { sy: 1 }, 'hold']);
-  const cls = blinks.length ? ` class="${tl.anim(frames)}"` : '';
+  const cls = blinks.length || asleep ? ` class="${tl.anim(frames)}"` : '';
   const eye = (x) => `<circle cx="${x}" r="${size}" class="ln"/><circle cx="${x + 2.2}" cy="-2.2" r="${f(size / 3)}" fill="#fff"/>`;
   return `<g${cls}>${eye(-gap)}${eye(gap)}</g>`;
 }
 
 // A brick with a name and a face. Its origin is the middle of its bottom edge, so it can
 // squash and stretch against whatever it stands on.
-export function brick(tl, { w = 320, h = 60, fill, label, blinks = [], mouth = 'smile', extra = '', faceX, labelSize = 23 } = {}) {
+export function brick(tl, { w = 320, h = 60, fill, label, blinks = [], mouth = 'smile', extra = '', faceX, labelSize = 23, asleep } = {}) {
   const x = -w / 2;
   const fx = faceX ?? w / 2 - 62;
   const mouths = {
@@ -126,13 +128,13 @@ export function brick(tl, { w = 320, h = 60, fill, label, blinks = [], mouth = '
 <rect x="${x}" y="${-h}" width="${w}" height="${h}" rx="15" fill="${fill}" class="o"/>
 <rect x="${x + 14}" y="${-h + 9}" width="${w - 28}" height="7" rx="3.5" fill="#fff" opacity=".38"/>
 <text x="${x + 24}" y="${f(-h / 2 + labelSize * 0.38)}" font-size="${labelSize}" class="mb ln">${esc(label)}</text>
-<g transform="translate(${fx} ${-h / 2 - 2})">${eyes(tl, { blinks })}${mouths[mouth]}${extra}</g>`;
+<g transform="translate(${fx} ${-h / 2 - 2})">${eyes(tl, { blinks, asleep })}${mouths[mouth]}${extra}</g>`;
 }
 
 // Frames for something that drops from above and lands at `t` with a squash.
 export const landing = (t, { from = -460, fall = 0.42 } = {}) => [
-  [0, { y: from, o: 0 }, 'hold'],
-  [t - fall, { y: from, o: 1 }, 'in'],
+  // A landing in the first moments starts its fall at 0: a keyframe before 0 is dropped by browsers.
+  ...(t > fall ? [[0, { y: from, o: 0 }, 'hold'], [t - fall, { y: from, o: 1 }, 'in']] : [[0, { y: from, o: 1 }, 'in']]),
   [t, { y: 0, sx: 1, sy: 1, o: 1 }, 'out'],
   [t + 0.09, { y: 0, sx: 1.07, sy: 0.84, o: 1 }, 'out'],
   [t + 0.25, { y: 0, sx: 0.97, sy: 1.07, o: 1 }, 'io'],
@@ -159,6 +161,21 @@ ${leg(-14, -7)}${leg(0, 0)}${leg(14, 7)}
 <circle cx="-12" cy="6" r="4" class="ln"/><circle cx="12" cy="7" r="4" class="ln"/>
 <circle cx="-8" cy="-7" r="5.5" fill="#fff" class="o" stroke-width="3"/><circle cx="8" cy="-7" r="5.5" fill="#fff" class="o" stroke-width="3"/>
 <circle cx="-7" cy="-6.5" r="2.2" class="ln"/><circle cx="9" cy="-6.5" r="2.2" class="ln"/>`;
+}
+
+// The mouse pointer Claude uses when it tries the app. Its tip is at the origin.
+export function pointer() {
+  return `<path d="M3 5 V33 L10 26 L15 38 L21 35 L16 24 H26 Z" class="ln"/>
+<path d="M0 0 V28 L7 21 L12 33 L18 30 L13 19 H23 Z" fill="#fff" class="o" stroke-width="3.5"/>`;
+}
+
+// The pointer with a name on it, for a picture where more than one hand is at work. `left` puts
+// the name on the other side, for a pointer that works near the right edge.
+export function hand(name, fill, { left = false } = {}) {
+  const w = name.length * 8 + 18;
+  const x = left ? -w - 4 : 21;
+  return `${pointer()}<rect x="${x + 3}" y="30" width="${w}" height="24" rx="7" class="ln"/><rect x="${x}" y="27" width="${w}" height="24" rx="7" fill="${fill}" class="o" stroke-width="3"/>
+<text x="${x + w / 2}" y="44" font-size="12.5" text-anchor="middle" class="mb ln">${esc(name)}</text>`;
 }
 
 // Speech bubble with its tail at the origin, pointing down and to the right.
@@ -196,7 +213,7 @@ export function terminal(tl, { x, y, w, h, scenes, size = 16, title, rows }) {
       const tx = x + pad + whoW + (ln.indent ?? 0) * adv;
       const whoCls = ln.who && ln.at !== undefined && ln.at > (sc.from ?? 0) + 0.6 ? ` ${tl.anim([[0, { o: 0 }, 'hold'], [ln.at - 0.3, { o: 1 }, 'hold']])}` : '';
       if (ln.who) out += `<text x="${x + pad}" y="${f(by)}" font-size="${size}" class="mb${whoCls}" fill="${tones[ln.tone ?? ln.who] ?? ln.tone ?? tones.plain}">${esc(ln.who)}</text>`;
-      out += `<text x="${f(tx)}" y="${f(by)}" font-size="${size}" class="${ln.bold ? 'mb' : 'm'}" fill="${tones[ln.color] ?? '#F7EFE0'}">${esc(ln.text)}</text>`;
+      out += `<text x="${f(tx)}" y="${f(by)}" font-size="${size}" xml:space="preserve" class="${ln.bold ? 'mb' : 'm'}" fill="${tones[ln.color] ?? '#F7EFE0'}">${esc(ln.text)}</text>`;
       if (ln.at === undefined) return;
       const n = ln.text.length;
       if (ln.typed === false) {
@@ -216,9 +233,7 @@ export function terminal(tl, { x, y, w, h, scenes, size = 16, title, rows }) {
 }
 
 // The row of steps under the headline: each lights up while it is happening and stays dark after.
-export function steps(tl, { x, y, names, times, end }) {
-  const w = 74;
-  const gap = 16;
+export function steps(tl, { x, y, names, times, end, w = 74, gap = 16 }) {
   let out = '';
   names.forEach((name, i) => {
     const cx = x + i * (w + gap);
