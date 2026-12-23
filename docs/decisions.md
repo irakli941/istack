@@ -21,3 +21,14 @@ It reads the full OWASP chapters only for sign-in, payments and customer data, a
 
 ## One command updates the program and the project's files (22 Dec 2026)
 `istack update` installs the latest release of the program and merges what is new in the template into the project, on a branch that goes through a pull request. `harness/version` holds the version a project has. Why: a project got its copy of these files on day one and never again, so each new rule or skill had to be carried over by hand. git merges three versions of a file, so what the project changed stays. Each release of the program names one commit of the template: one version for both, and the build's signature covers the files too. Left out: moving the shared rules out of the project, because then a project couldn't reword one; and updates that start by themselves, because someone may want to stay on an older version.
+
+## The security check runs Anthropic's tools instead of copying them (23 Dec 2026)
+Compared with everything Anthropic publishes for this: the `/security-review` command in Claude Code, its [GitHub version](https://github.com/anthropics/claude-code-security-review), and the [Claude Security](https://code.claude.com/docs/en/claude-security) and [security guidance](https://code.claude.com/docs/en/security-guidance) plugins.
+
+- **`/security-check` runs the Claude Security scan** in place of our one agent with one question. Why: it sends an agent to each part of the app, and up to three more try to disprove each finding. It keeps improving without us, and its licence doesn't let us copy it. Ours keeps what a scan of the code can't see: settings, accounts, backups, deleting personal data, packages, and a proof for each rule.
+- **`/security-review` runs on a branch that changes sign-in, payments, customer data or a way in.** It was listed before a release, where it had nothing to read: it compares the branch with `main`, and by then everything is on `main`. The deep scan can read a branch too, but asks the owner each time.
+- **The scan comes first, and we don't point it to our security page.** Why: it asks the owner a question before it starts, and a wrong line on our page could hide a hole from it.
+- **Each hole is shown by a test, a request or a look** before it is fixed.
+- **Four more rules, now 33:** how data from outside is parsed, crypto, keys in the code, and AI features. File paths, templates and certificate checks joined rows that were there.
+
+Left out: the security guidance plugin, because it reviews every turn that changes a file, and that adds up. The GitHub version, because it needs a paid API key. `/security-review` never reports missing limits, outdated packages or text that tricks an AI, so the checklist keeps them. Our commit hook stays: it knows every kind of key Anthropic's does and more, and it refuses the commit where theirs warns. No new block on a merge, by the owner's choice.
