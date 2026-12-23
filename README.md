@@ -39,6 +39,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 | A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` runs the test without the fix. A test that still passes doesn't catch the bug. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the change until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, Claude turns it into a check that runs before every merge. |
+| Work sits on your computer for days, and is gone if the computer breaks. | Before Claude stops, istack looks for work that isn't on GitHub and tells Claude to save it. |
 | A tool was set up on day one, and nobody knows whether it is used. | `istack parts` shows which parts are on, and when each was last used. |
 | The app is ready for real people, and nobody has checked that it is safe. | `/security-check` goes through the whole app, fixes what it can and tells you what is still open. |
 
@@ -170,7 +171,9 @@ It knows how JavaScript, TypeScript, Python, Go, Java, Kotlin, Swift and Rust sk
 
 Keys are caught earlier, each time Claude saves a step of its work as a commit. A commit with a `.env` file, a private key, a database password, or a key from one of 104 services is refused. OpenAI, Stripe, GitHub, AWS, Google, Cloudflare and Shopify are among them. A key from any other service is found by the name beside it: a random value called `api_key`, `token`, `secret` or `password` is refused too.
 
-The merge rules and the key search are [tested in istack-cli](https://github.com/irakli941/istack-cli/tree/main/internal/cli), against real git repositories.
+Work is on GitHub long before it is merged. Each time Claude stops, istack looks for files and commits that are only on your computer. It tells Claude once, and Claude saves them on a branch of their own.
+
+The merge rules, the key search and the reminder are [tested in istack-cli](https://github.com/irakli941/istack-cli/tree/main/internal/cli), against real git repositories.
 
 ## Once is a fix. Twice is a rule.
 
@@ -216,6 +219,7 @@ istack check          on                 9 Jan 2027   21
 istack merge          on                 9 Jan 2027   12
 istack prove          on                 4 Jan 2027   3
 formatter             on                 9 Jan 2027   46
+save reminder         on                 8 Jan 2027   6
 
 Counted on this machine since 23 Dec 2026.
 The first skill counted in this project ran on 23 Dec 2026 at 10:41. Any before that are not in the table.
