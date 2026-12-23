@@ -11,6 +11,7 @@ svg{--paper:#F7EFE0;--dot:#E2D5BD;--text:#1B1A20;--mute:#8D8371;--line:#1B1A20;-
 text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .h{font-family:'R8',system-ui,sans-serif}.b{font-family:'R5',system-ui,sans-serif}
 .m{font-family:'M5',ui-monospace,Menlo,monospace}.mb{font-family:'M7',ui-monospace,Menlo,monospace}
+text{white-space:pre}
 .t{fill:var(--text)}.mu{fill:var(--mute)}.ac{fill:#F0441E}.ln{fill:var(--line)}.cr{fill:#F7EFE0}
 .o{stroke:var(--line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .s{stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}

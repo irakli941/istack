@@ -29,7 +29,7 @@ export function box({ compact = false } = {}) {
 <g transform="translate(${BW / 2 - 6} ${-BH - 8})"><g opacity="0" class="${tl.pop(at + 0.1, at + TURN - 0.2)}">${bubble(part.says, { size: 22 })}</g></g>
 <g opacity="0" class="${tl.show(at + 0.3, T - 0.4)}">
 <text y="34" font-size="13" letter-spacing="3.2" text-anchor="middle" class="mb ac">${part.name}</text>
-<text y="60" font-size="18" text-anchor="middle" class="b t">${part.does}</text></g></g>`;
+<text y="60" font-size="${compact ? 16.5 : 18}" text-anchor="middle" class="b t">${part.does}</text></g></g>`;
   };
 
   const ground = compact
@@ -41,7 +41,7 @@ export function box({ compact = false } = {}) {
 
   const body = [title, ground, ...parts.map(column)].join('\n');
   return frame({
-    ...(compact ? { w: 420, h: 150 + 3 * 216 - 14 } : {}),
+    ...(compact ? { w: 420, h: 150 + 3 * 216 + 4 } : {}),
     label:
       'Three bricks under your app. CLAUDE.md is the rules: one short page, read every session. It says: read me first. docs/ is the memory: what was decided, and why. It says: I remember. harness/ is the proof: lint, tests and docs, before every merge. It says: prove it.',
     css: tl.css(),

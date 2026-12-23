@@ -1,17 +1,18 @@
 <picture>
   <source media="(max-width: 640px)" srcset="assets/hero-phone.svg" />
-  <img src="assets/hero.svg" width="100%" alt="istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named 'your app' is lowered onto the stack. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule." />
+  <img src="assets/hero.svg" width="100%" alt="istack: a stack of three bricks named CLAUDE.md, docs/ and harness/. You ask for a bill splitter, Claude asks for one yes on the scope, and a brick named 'your app' is lowered onto the stack. Claude opens the app and tries it. The checks pass, the work is merged and docs/ gets a note. Then a bug that has been here before dives at the app, bounces off the checks, and is turned into one more rule." />
 </picture>
 
 <h1 align="center">istack</h1>
 
 <p align="center">
   A GitHub template for projects that <a href="https://claude.com/product/claude-code">Claude Code</a> builds.<br />
-  It gives the repository a memory, checks that run before every merge, and one way to merge.
+  It gives the repository a memory, has Claude try each change in the running app, and merges only what passed the checks.
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#claude-tries-it-first">Claude tries it first</a> ·
   <a href="#how-a-change-reaches-main">How a change reaches main</a> ·
   <a href="#whats-in-the-box">What's in the box</a> ·
   <a href="#where-the-ideas-come-from">Where the ideas come from</a> ·
@@ -26,18 +27,20 @@
 
 As a project grows, the same problems come back. istack has an answer for each:
 
-| What happens | What istack does |
+| What goes wrong | What istack does |
 |---|---|
-| A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts from the current state and looks up the rest. |
-| Claude says "done" about code that nobody ran. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested, and the docs check fails when two pages disagree. |
-| Claude builds a feature and never opens it. | `istack merge` refuses a feature without a test and a line that says how it was tried, or why not. |
-| A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. A test that still passes is refused. |
-| A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the pull request until it says why. |
-| A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
+| A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and where work stands. Every session reads where work stands first and looks up the rest. |
+| Claude says "done" about a feature it never opened. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. `istack merge` refuses a feature that has no test, or no line that says how it was tried. |
+| "Built" gets reported as "works". | Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested. |
+| A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` takes the fix out and runs the test again. A test that still passes proves nothing, and the fix is refused. |
+| A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the change until it says why. |
+| A mistake you corrected on Monday is back on Thursday. | The second time, it becomes a check that runs before every merge. |
 | A tool was set up on day one, and nobody knows whether it is used. | `istack parts` shows which parts are on, and when each was last used. |
 | The app is ready for real people, and nobody has checked that it is safe. | `/security-check` goes through the whole app, fixes what it can and tells you what is still open. |
 
 You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. It works with any programming language.
+
+Three words on this page, in case they are new: a **pull request** is one change, waiting to go in. **`main`** is the version of your project that counts. To **merge** is to put the change into `main`.
 
 ## Quick start
 
@@ -71,7 +74,7 @@ Then tell Claude, in your own words:
 Set up this project. It is called my-app and it ...
 ```
 
-Claude writes a one-page scope and waits for your yes. Then it picks the tools, sets up the linter and the tests, breaks one rule on purpose to see the check fail, and merges the first pull request.
+Claude writes a one-page scope and waits for your yes. Then it picks the tools and sets up the tests and a linter, a program that reads the code for known mistakes. It breaks one rule on purpose to see the check fail, and merges the first pull request.
 
 <details>
 <summary><b>Without the GitHub CLI</b></summary>
@@ -91,9 +94,24 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 
 ## Claude tries it first
 
-Tests can pass on an app that doesn't open. So before a change is reviewed, Claude starts your app, uses the change the way a person would, and writes what it did and saw into the pull request.
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/try-phone.svg" />
+  <img src="assets/try.svg" width="100%" alt="Claude tries it first. The tests pass. Claude opens the app anyway, a bill splitter: it types a bill of 90 and 3 people and presses Split. The app answers 'NaN each', and a bug looks out. Claude removes the bug and presses Split again. The app answers '30.00 each'. Claude takes a screenshot and writes into the pull request: Tried: split 90 by 3, saw 30.00 each. The pull request is ready for review." />
+</picture>
+</p>
 
-Every app starts and works differently. As soon as your first feature runs, Claude makes a skill for your project, called `verify`. It holds:
+Tests can pass on an app that doesn't open. So before a change is reviewed, Claude starts your app and uses the change the way a person would. It writes what it did and what it saw into the pull request, on a line that starts with `Tried:`.
+
+`istack merge` looks for that line. A feature without it is refused:
+
+```
+$ istack merge 12
+Not merged: the pull request is not ready
+- feature: use it in the running app, then write "Tried: <what you did, and what you saw>" or "Not tried: <why>" in the PR body
+```
+
+Every app starts and works differently, so each project gets its own instructions for this. As soon as your first feature runs, Claude writes them down as a skill called `verify`. It holds:
 
 - how to start the app, and how to tell that it is ready
 - a page for each feature: where to find it, how to use it, and what should happen
@@ -108,7 +126,7 @@ Every session then tries the app the same way. Before a release, Claude goes thr
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/merge-phone.svg" />
-  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request is reviewed and its fix proven. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed." />
+  <img src="assets/merge.svg" width="100%" alt="One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request says how the change was tried, answers its review and proves its fix. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed." />
 </picture>
 </p>
 
@@ -118,20 +136,21 @@ Claude tries the change, opens a pull request, reviews it with `/code-review`, a
 istack merge 12
 ```
 
-It brings in the newest `main`, runs every check on the result, writes what passed into the pull request, and merges that commit. If `main` moves in the meantime, it starts again. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
+It brings in the newest `main`, runs every check on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
 
-It refuses, and says what to do, when:
+Before the checks run, the pull request has to say what it is, a feature, a fix or something else, and bring its proof:
 
-- a check fails, such as the linter, the tests or the docs check
-- the pull request has a commit the checks didn't run on
-- a finding of the review has no answer: fixed, written down for later, or dismissed with a reason
-- the pull request doesn't say what it is: a feature, a fix or something else
-- a feature has no test, or nothing about how it was tried in the running app, and doesn't say why
-- a fix has no test that fails without it, and doesn't say why
-- a test was deleted or skipped, a lint rule was silenced, or a check was changed, and the pull request doesn't say why
-- a screen changed, and the pull request has no screenshot and doesn't say why
-- a check on GitHub failed or is still running
-- the pull request is a draft, comes from a fork, or isn't based on `main`
+| A pull request that | Needs |
+|---|---|
+| adds a feature | a test, and the line that says how it was tried in the running app |
+| fixes a bug | a test that fails without the fix |
+| changes a screen | a screenshot |
+| deletes or skips a test, silences a lint rule, or changes a check | the reason |
+| was reviewed | an answer to every finding: fixed, written down for later, or dismissed with a reason |
+
+Where one of these can't be done, the pull request says why.
+
+`istack merge` also refuses when a check fails, on your computer or on GitHub, and when the pull request is a draft, comes from a fork or isn't based on `main`.
 
 A refusal names what is missing. This change skipped two tests:
 
@@ -143,9 +162,9 @@ Not merged: the pull request is not ready
 
 It knows how JavaScript, TypeScript, Python, Go, Java, Kotlin, Swift and Rust skip a test or silence a lint rule.
 
-A git hook works earlier. It refuses a commit with a `.env` file, a private key, a database password, or a key from one of 104 services, such as OpenAI, Stripe, GitHub, AWS, Google, Cloudflare and Shopify. A key from any other service is found by the name beside it: a random value called `api_key`, `token`, `secret` or `password` is refused too.
+Keys are caught earlier, each time Claude saves a step of its work as a commit. A commit with a `.env` file, a private key, a database password, or a key from one of 104 services is refused. OpenAI, Stripe, GitHub, AWS, Google, Cloudflare and Shopify are among them. A key from any other service is found by the name beside it: a random value called `api_key`, `token`, `secret` or `password` is refused too.
 
-Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/blob/main/internal/cli/level2_test.go), against real git repositories.
+Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/tree/main/internal/cli), against real git repositories.
 
 ## Once is a fix. Twice is a rule.
 
@@ -164,27 +183,47 @@ Claude can skip an instruction. A check has to pass before `istack merge` merges
 
 ## Is it really used?
 
-A skill can sit in a project for months without running once, and nothing looks wrong. So istack keeps count. Here, nobody has run the docs checkup yet:
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/parts-phone.svg" />
+  <img src="assets/parts.svg" width="100%" alt="Is it really used? Five parts stand in a tower: grilling, docs-checkup, verify, /code-review and istack merge. Each time one is used, the number beside it goes up. docs-checkup sleeps through all of it and stays at 0. The command istack parts prints the table, and its row says: never, 0. Then docs-checkup wakes up, says oops, and is used for the first time." />
+</picture>
+</p>
+
+A skill can sit in a project for months without running once, and nothing looks wrong. So istack counts every use. Here, nobody has run the docs checkup yet:
 
 ```
 $ istack parts
-PART                STATE              LAST USED    TIMES
-pstack              on, version 1.0.0  9 Jan 2027   31
-  pstack:deslop                        6 Jan 2027   4
-  pstack:poteto-mode                   9 Jan 2027   27
-docs-checkup        on                 never        0
-grilling            on                 8 Jan 2027   5
-/code-review        on                 9 Jan 2027   12
-istack merge        on                 9 Jan 2027   12
-istack prove        on                 4 Jan 2027   3
-formatter           on                 9 Jan 2027   46
+PART                  STATE              LAST USED    TIMES
+pstack                on, version 1.0.0  9 Jan 2027   31
+  pstack:deslop                          6 Jan 2027   4
+  pstack:poteto-mode                     9 Jan 2027   27
+docs-checkup          on                 never        0
+grill-me              on                 24 Dec 2026  1
+grilling              on                 8 Jan 2027   5
+security-check        on                 7 Jan 2027   1
+verify                on                 9 Jan 2027   9
+writing-for-agents    on                 3 Jan 2027   2
+/code-review          on                 9 Jan 2027   12
+/security-review      on                 5 Jan 2027   2
+istack check          on                 9 Jan 2027   21
+istack merge          on                 9 Jan 2027   12
+istack prove          on                 4 Jan 2027   3
+formatter             on                 9 Jan 2027   46
 
 Counted on this machine since 23 Dec 2026.
 ```
 
-It notes only the name and the time, in a file on your computer. The docs checkup reads the list before a release: a part nobody uses gets a better pointer, or goes.
+It notes the part, the project and the time, in a file on your computer. The docs checkup reads the list before a release. For a part nobody uses, Claude finds out why. Then it makes clearer when to use the part, or proposes to take it out.
 
 ## Before real people come in
+
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/security-phone.svg" />
+  <img src="assets/security.svg" width="100%" alt="Before real people come in: the command /security-check. A list of 33 rules fills with ticks, one for each rule that has its proof. Two rules fail, and Claude fixes them. One is yours to settle, and you do. With all 33 answered, the barrier in front of your app goes up, the sign turns from closed to open, and three people who were waiting walk in." />
+</picture>
+</p>
 
 Type one command in Claude Code:
 
@@ -196,7 +235,7 @@ First, Anthropic's own [Claude Security](https://code.claude.com/docs/en/claude-
 
 Then Claude goes through the whole app with [33 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
 
-It fixes what is safe to fix, each with a test, and writes the proof down in the security page. Then it tells you in plain words whether people can come in, what is still open, and what only you can do.
+It fixes what is safe to fix, each with a test, and writes the proof down in the security page. What needs your password, your payment or your account goes on your list, with the exact steps. Then it tells you in plain words whether people can come in and what is still open.
 
 Run it again whenever you want to know. It starts by correcting what the page says that is no longer true.
 
@@ -286,7 +325,7 @@ Six projects gave istack its parts:
 
 | Project | In istack |
 |---|---|
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), [ported to Claude Code](https://github.com/michael-denyer/pstack-claude) by Michael Denyer | The workflow: plan, build, review |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), [ported to Claude Code](https://github.com/michael-denyer/pstack-claude) by Michael Denyer | The workflow: plan, build, try, review |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `grilling`, `grill-me`, `writing-for-agents` |
 | Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | `docs/` as memory |
 | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | `hot.md`, the decision log's archive, the docs check |
@@ -306,6 +345,8 @@ And these teams published how they run coding agents:
 | [OpenAI](https://openai.com/index/harness-engineering) | Short instructions, and lint messages that carry the fix |
 
 [The full list](https://github.com/irakli941/istack-cli/blob/main/docs/research.md) says what each team does and what istack left out.
+
+The security check runs Anthropic's [Claude Security](https://code.claude.com/docs/en/claude-security) and `/security-review` as they are, and its 33 rules were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/). `istack update` works the way [Copier](https://copier.readthedocs.io/en/latest/updating/) and [cruft](https://github.com/cruft/cruft) keep a project in step with its template.
 
 ## FAQ
 
