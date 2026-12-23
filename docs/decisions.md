@@ -57,7 +57,7 @@ Each time Claude stops, `istack unsaved` looks for files the session didn't comm
 
 - **Once for each file and commit,** and never twice in a row, so it can't keep Claude from stopping. What was there before the session is left out, because it can be someone else's.
 - **Silent** while a subagent or `istack merge` still works, in plan mode, halfway through a merge or a rebase, and in a project without a remote.
-- **A worktree counts when Claude worked in it.** Another session may be in the middle of something in the others.
+- **A worktree counts when Claude went there or changed a file there,** and a branch when it was checked out in such a place. Another session may be in the middle of something in the others. The first version counted every worktree that was mentioned and every branch without a worktree, and a review showed that it would hand Claude another session's commits.
 - **It asks Claude, and pushes nothing itself.** Only Claude can tell its own files from someone else's, and a page from a password.
 - **It is a row in `istack parts` and not a guard in `istack doctor`,** so no project that passes today starts failing.
 
