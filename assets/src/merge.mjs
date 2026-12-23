@@ -6,7 +6,7 @@ const gates = [
   { name: 'newest main', does: 'brought in first' },
   { name: 'pull request', does: 'tried, reviewed, proven' },
   { name: 'checks', does: 'lint, tests, docs' },
-  { name: 'GitHub', does: 'its own checks' },
+  { name: 'CI', does: 'if you have it' },
 ];
 
 // `compact` is the narrow version for phones: the road runs down instead of across.
@@ -130,7 +130,7 @@ ${lamp(at, ROAD - 90, i)}
   return frame({
     ...(compact ? { w: 420, h: 716 } : {}),
     label:
-      'One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request says how the change was tried, answers its review and proves its fix. The checks pass: lint, tests and docs. The checks on GitHub pass. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed.',
+      'One command merges it: istack merge. A change passes four gates. The newest main is brought in first. The pull request says how the change was tried, answers its review and proves its fix. The checks pass: lint, tests and docs. CI passes, if the project has it. Then it lands on main, and the terminal says: Merged PR 12 into main. A second change has a bug in it and is stopped at the checks. The terminal says: Not merged: a check failed.',
     css: tl.css(),
     body,
   });
