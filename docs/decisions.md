@@ -51,3 +51,14 @@ The rules for pull requests come as rules level 3, so a project that passes toda
 ## Two gaps a project found (23 Dec 2026)
 - **The rules for `git commit -n` and a force push hold after git's own options too.** `git commit -n` was refused, but `git -C <folder> commit -n` skipped the commit hook, and with it the look for keys. The same way round worked for a forced push. Each of these rules is now in the deny list twice, the second time with `git -*`, and `-c core.hooksPath=` is refused. A push to `main` gets no second rule, because the pre-push hook stops it anyway and the rule would refuse ordinary commit messages. Why not a program that reads each command: a deny rule needs nothing installed, and the hooks in `.githooks/` stay behind it. (ADR 0003)
 - **`istack parts` says since when it counts, and what.** It showed 0 for three skills a session had used. Two had run before the hooks came into the project, in the middle of that session. The third was followed by running its script, which no hook sees. Left out: counting every command that touches a skill's folder, because editing or reviewing a skill would then count as using it.
+
+## Claude is told about work that is only on this machine (23 Dec 2026)
+Each time Claude stops, `istack unsaved` looks for files the session didn't commit and commits it didn't push, and tells Claude to save them on a branch. Why: twice in one day, in two projects, finished work was only on one computer: pages nobody had committed, and 35 commits nobody had pushed. `istack merge` refuses to merge while something isn't committed, but a session that ends without a merge never gets there.
+
+- **Once for each file and commit,** and never twice in a row, so it can't keep Claude from stopping. What was there before the session is left out, because it can be someone else's.
+- **Silent** while a subagent or `istack merge` still works, in plan mode, halfway through a merge or a rebase, and in a project without a remote.
+- **A worktree counts when Claude worked in it.** Another session may be in the middle of something in the others.
+- **It asks Claude, and pushes nothing itself.** Only Claude can tell its own files from someone else's, and a page from a password.
+- **It is a row in `istack parts` and not a guard in `istack doctor`,** so no project that passes today starts failing.
+
+With it, two more ways round the deny list are closed: `git commit -qn` and `git push origin +branch`. (ADR 0003)
