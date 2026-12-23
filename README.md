@@ -218,6 +218,8 @@ istack prove          on                 4 Jan 2027   3
 formatter             on                 9 Jan 2027   46
 
 Counted on this machine since 23 Dec 2026.
+The first skill counted in this project ran on 23 Dec 2026 at 10:41. Any before that are not in the table.
+A skill counts when Claude calls it or you type it, not when Claude opens its file or runs its script.
 ```
 
 It notes the part, the project and the time, in a file on your computer. The docs checkup reads the list before a release. For a part nobody uses, Claude finds out why. Then it makes clearer when to use the part, or proposes to take it out.
