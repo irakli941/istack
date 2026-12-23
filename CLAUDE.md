@@ -23,7 +23,8 @@
 - **Grill every spec, plan, roadmap or scope change** with the `grilling` skill before the owner sees it. Here you play both sides: ask the questions, look up the facts in `docs/` and the official documentation, and settle each one yourself. Check the plan against `docs/architecture/` and `docs/adr/` and name any conflict. Always ask "which hard blocks does this need?" too (ADR 0003). Then build.
 - **Say exactly how far a thing got,** in the words of `docs/product.md`: planned, built, on, tested live. "Built" is never reported as "works".
 - **Done means tested live:** run against the real service or device, end to end, with the date and how it was checked written down.
-- **Try every change in the running app** before the PR's review. The project's `verify` skill starts the app and uses it the way a person does, a web page by clicking and typing in a real browser, with test accounts and made-up data. Once per PR is enough, not before each commit, but again when a fix from the review changes what the app does. Write under "Proof" what you did and what you saw. A PR that adds or changes a feature updates its page in the skill too.
+- **Say what a PR is:** `Kind: feature`, `Kind: fix` or `Kind: other` in its body. `istack merge` refuses a feature with no test or no "Tried:" line, and a fix that isn't proven. An honest "No test: <why>" is better than a wrong kind.
+- **Try every change in the running app** before the PR's review. The project's `verify` skill starts the app and uses it the way a person does, a web page by clicking and typing in a real browser, with test accounts and made-up data. Once per PR is enough, not before each commit, but again when a fix from the review changes what the app does. Write after "Tried:" what you did and what you saw. A PR that adds or changes a feature updates its page in the skill too.
 - **No `verify` skill yet?** Make it with `pstack:create-verification-skill` as soon as `main` has a feature that runs, in a PR of its own, before the next feature.
 - **Every PR keeps the docs true.** It updates its line in `docs/hot.md`, and `docs/architecture/`, `docs/product.md` and `docs/runbooks/` where it changes what they say, and adds or edits an ADR for a lasting technical choice (`docs/adr/README.md` says when). Outside research goes in `docs/research/`, a platform's rules in `docs/platforms/`.
 - **Trunk-based.** Branch from `main`; merge back as soon as your own review is answered. Stacks are at most 3 PRs deep, each branch already in a PR. They merge from the bottom, each next one moved to `main` first (`gh pr edit <n> --base main`).
@@ -33,7 +34,7 @@
 - **Checks run on the owner's Mac** (ADR 0004). Full suites run only through `istack check` or `istack merge`, so they wait their turn; single test files while developing.
 - **Unfinished or unproven features merge behind a flag, off** (ADR 0005).
 - **Bug fixes start with a failing test.** Commit both, then `istack prove <command that runs the test>` shows that it fails without the fix. Rules that must hold for every input (money, permissions, limits, never doing a thing twice) get a property test beside the examples.
-- **Strict linting, always.** The linter runs at its strictest with warnings as errors, and has this project's own rules. An exception is one line, with the reason beside it. The formatter runs on each file Claude edits (`istack format-edited`), and `check format` gates the merge.
+- **Strict linting, always.** The linter runs at its strictest with warnings as errors, and has this project's own rules. An exception is one line, with the reason beside it. The commit hook formats what you commit, and `check format` gates the merge.
 - **A correction made twice becomes a check, not more text:** a lint rule whose message names the cause and the fix, proven on a bad and an allowed sample, or a test (ADR 0003). A rule no check can hold, about one part of the code, goes in `.claude/rules/<part>.md` with `paths:`, so it loads only there.
 - **Watch production yourself,** once something is live. After each deploy and live test, read the error tracker and the server logs, fix what is real, and close what is fixed.
 - **Free tiers only.** Pick services with a free plan that can't turn into a bill. A paid plan, or a sign-up that asks for a card, goes in `docs/owner-todo.md` with the price and why.
@@ -71,6 +72,7 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 ## Commands
 - Merge a PR: `istack merge <n>`. The checks alone: `istack check --pr <n>`. What they run is listed in `harness/checks`.
 - Docs only: `istack docs`. The guards only: `istack doctor`
+- Which parts of istack are on, and when each was last used: `istack parts`
 - A newer istack, only when the owner asks: `istack update`, then a PR of its own.
 - `istack` missing on this machine: https://github.com/irakli941/istack-cli#install
 - Install: {{INSTALL_COMMAND}}

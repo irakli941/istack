@@ -21,5 +21,5 @@ Free GitHub Actions minutes for private repos run out, and nothing here may be b
 ## Consequences
 - On a free private repo GitHub itself doesn't stop a merge with failing checks. For Claude the deny list does; someone who merges on GitHub's page can still skip them.
 - The git hooks stop slips, not intent.
-- A new machine needs istack installed once. Until then `istack check` is a command that isn't found, and Claude Code's formatter hook reports a blocking error after every edit, naming the missing command (Claude Code 2.1.295 or later).
+- A new machine needs istack installed once. Until then `istack check` is a command that isn't found, and Claude Code reports an error each time a skill runs, naming the missing command (Claude Code 2.1.295 or later). The commit hook says that nothing was formatted.
 - With paid or new free minutes, a workflow only has to install istack and call `istack check`.
