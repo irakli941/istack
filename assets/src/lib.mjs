@@ -133,8 +133,8 @@ export function brick(tl, { w = 320, h = 60, fill, label, blinks = [], mouth = '
 
 // Frames for something that drops from above and lands at `t` with a squash.
 export const landing = (t, { from = -460, fall = 0.42 } = {}) => [
-  [0, { y: from, o: 0 }, 'hold'],
-  [t - fall, { y: from, o: 1 }, 'in'],
+  // A landing in the first moments starts its fall at 0: a keyframe before 0 is dropped by browsers.
+  ...(t > fall ? [[0, { y: from, o: 0 }, 'hold'], [t - fall, { y: from, o: 1 }, 'in']] : [[0, { y: from, o: 1 }, 'in']]),
   [t, { y: 0, sx: 1, sy: 1, o: 1 }, 'out'],
   [t + 0.09, { y: 0, sx: 1.07, sy: 0.84, o: 1 }, 'out'],
   [t + 0.25, { y: 0, sx: 0.97, sy: 1.07, o: 1 }, 'io'],

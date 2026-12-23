@@ -62,7 +62,7 @@ ${flash}</g></g>`;
   const click = (t, p) => [[t, { ...p, s: 1 }, 'out'], [t + 0.08, { ...p, s: 0.82 }, 'out'], [t + 0.22, { ...p, s: 1 }, 'hold']];
   const moves = tl.anim([
     [0, { ...off, o: 0 }, 'hold'],
-    [1.0, { ...off }, 'io'],
+    [1.0, { ...off, o: 0 }, 'io'],
     [1.6, { ...stops.f1 }, 'hold'],
     [2.3, { ...stops.f1 }, 'io'],
     [2.7, { ...stops.f2 }, 'hold'],
@@ -76,8 +76,7 @@ ${flash}</g></g>`;
     [7.8, { ...stops.btn }, 'hold'],
     ...click(CLICKS[1], stops.btn),
     [11.2, { ...stops.btn }, 'in'],
-    [11.9, { ...off }, 'hold'],
-    [11.95, { ...off, o: 0 }, 'hold'],
+    [11.9, { ...off, o: 0 }, 'hold'],
   ]);
   const claude = `<g opacity="0" class="${moves}">${hand('claude', color.app, { left: compact })}</g>`;
 

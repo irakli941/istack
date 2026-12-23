@@ -54,24 +54,22 @@ ${boxes}`;
   const tagged = (name, fill, frames) => `<g opacity="0" class="${tl.anim(frames)}">${hand(name, fill, { left: compact })}</g>`;
   const claude = tagged('claude', color.app, [
     [0, { ...away, o: 0 }, 'hold'],
-    [5.7, { ...away }, 'io'],
+    [5.7, { ...away, o: 0 }, 'io'],
     [6.2, { ...tip(HOLES[0]) }, 'hold'],
     ...click(6.4, tip(HOLES[0])),
     [6.7, { ...tip(HOLES[0]) }, 'io'],
     [7.05, { ...tip(HOLES[1]) }, 'hold'],
     ...click(7.2, tip(HOLES[1])),
     [7.5, { ...tip(HOLES[1]) }, 'in'],
-    [8.0, { ...away }, 'hold'],
-    [8.05, { ...away, o: 0 }, 'hold'],
+    [8.0, { ...away, o: 0 }, 'hold'],
   ]);
   const you = tagged('you', color.memory, [
     [0, { ...away, o: 0 }, 'hold'],
-    [8.1, { ...away }, 'io'],
+    [8.1, { ...away, o: 0 }, 'io'],
     [8.6, { ...tip(YOURS) }, 'hold'],
     ...click(8.8, tip(YOURS)),
     [9.2, { ...tip(YOURS) }, 'in'],
-    [9.8, { ...away }, 'hold'],
-    [9.85, { ...away, o: 0 }, 'hold'],
+    [9.8, { ...away, o: 0 }, 'hold'],
   ]);
 
   // The barrier, the app behind it, and three people who wait until the list is done.
@@ -81,7 +79,7 @@ ${boxes}`;
   const PIVOT = 58;
   const stripes = Array.from({ length: Math.floor(g.arm / 30) }, (_, i) => `<rect x="${-g.arm + 12 + i * 30}" y="-7" width="15" height="14" fill="#fff"/>`).join('');
   const lift = tl.anim([[OPEN, { r: 0 }, 'io'], [OPEN + 0.6, { r: 78 }, 'hold'], [RESET, { r: 78 }, 'io'], [until, { r: 0 }, 'hold']]);
-  const sign = (text, fill, cls) => `<g class="${cls}"><rect x="-36" y="${-PIVOT - 50}" width="80" height="28" rx="8" class="ln"/><rect x="-40" y="${-PIVOT - 54}" width="80" height="28" rx="8" fill="${fill}" class="o" stroke-width="3.5"/>
+  const sign = (text, fill, cls, hidden = false) => `<g${hidden ? ' opacity="0"' : ''} class="${cls}"><rect x="-36" y="${-PIVOT - 50}" width="80" height="28" rx="8" class="ln"/><rect x="-40" y="${-PIVOT - 54}" width="80" height="28" rx="8" fill="${fill}" class="o" stroke-width="3.5"/>
 <text y="${-PIVOT - 35}" font-size="14" letter-spacing="1" text-anchor="middle" class="mb ln">${text}</text></g>`;
   const barrier = `<g transform="translate(${g.post} ${g.ground})">
 <g transform="translate(0 ${-PIVOT})"><g class="${lift}"><clipPath id="arm"><rect x="${-g.arm}" y="-7" width="${g.arm}" height="14" rx="7"/></clipPath>
@@ -89,7 +87,7 @@ ${boxes}`;
 <rect x="${-g.arm}" y="-7" width="${g.arm}" height="14" rx="7" fill="none" class="o" stroke-width="3.5"/></g></g>
 <rect x="-9" y="${-PIVOT - 12}" width="18" height="${PIVOT + 12}" rx="5" fill="var(--chip)" class="o" stroke-width="4"/>
 ${sign('closed', color.bug, tl.anim([[0, { o: 1 }, 'hold'], [OPEN, { o: 0 }, 'hold'], [until, { o: 1 }, 'hold']]))}
-${sign('open', color.checks, tl.anim([[0, { o: 0 }, 'hold'], [OPEN, { o: 1 }, 'hold'], [until, { o: 0 }, 'hold']]))}</g>`;
+${sign('open', color.checks, tl.anim([[0, { o: 0 }, 'hold'], [OPEN, { o: 1 }, 'hold'], [until, { o: 0 }, 'hold']]), true)}</g>`;
   const person = (fill, i) => {
     const from = g.waits[i];
     const to = g.ends[i];
