@@ -13,4 +13,4 @@ The smallest useful path, deployed and tested live. Once it runs, the `verify` s
 ## Phase 2: the rest of v1
 
 ## Phase 3: launch
-Starts with `/whole-app-review`, which reads the code one part of the app at a time, and `/security-check`, which goes through the [security checklist](architecture/security.md#checklist) against the whole app. Real people come in once the review has nothing serious open and the security check answers "yes".
+Starts with `/whole-app-review`, which reads the code one part of the app at a time, and `/security-check`, which goes through the [security checklist](architecture/security.md#checklist) against the whole app. Real people come in once neither has anything serious open.
