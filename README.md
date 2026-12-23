@@ -41,6 +41,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 | A mistake you corrected on Monday is back on Thursday. | The second time, Claude turns it into a check that runs before every merge. |
 | Work sits on your computer for days, and is gone if the computer breaks. | Before Claude stops, istack looks for work that isn't on GitHub and tells Claude to save it. |
 | A tool was set up on day one, and nobody knows whether it is used. | `istack parts` shows which parts are on, and when each was last used. |
+| Every change was reviewed, and two of them still don't work together. | `/whole-app-review` reads the whole app before launch, one part at a time. |
 | The app is ready for real people, and nobody has checked that it is safe. | `/security-check` goes through the whole app, fixes what it can and tells you what is still open. |
 
 ## Quick start
@@ -102,7 +103,7 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 </picture>
 </p>
 
-Tests can pass on an app that doesn't open. So before a change is reviewed, Claude starts your app and uses the change the way a person would. It writes what it did and what it saw into the pull request, on a line that starts with `Tried:`.
+Tests can pass on an app that doesn't open. So before a change is reviewed, Claude starts your app and uses the change the way a person would. It also looks where faults hide: in the browser's error log, on a page left open while something happens elsewhere, on the cheapest plan and without a connection. It writes what it did and what it saw into the pull request, on a line that starts with `Tried:`.
 
 `istack merge` looks for that line. A feature without it is refused:
 
@@ -137,7 +138,7 @@ Claude tries the change, opens a pull request, reviews it with `/code-review`, a
 istack merge 12
 ```
 
-It brings in the newest `main`, makes sure every check passes on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. A project that has CI, checks that run on GitHub, waits for those too. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
+It brings in the newest `main`, makes sure every check passes on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. A project that has CI, checks that run on GitHub, waits for those too. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges. When a change also needs a step by hand, such as a deploy that doesn't start by itself, the merge ends by naming it.
 
 Before the checks run, the pull request has to say what it is, a feature, a fix or something else, and bring its proof:
 
@@ -212,6 +213,7 @@ grill-me              on                 24 Dec 2026  1
 grilling              on                 8 Jan 2027   5
 security-check        on                 7 Jan 2027   1
 verify                on                 9 Jan 2027   9
+whole-app-review      on                 7 Jan 2027   1
 writing-for-agents    on                 3 Jan 2027   2
 /code-review          on                 9 Jan 2027   12
 /security-review      on                 5 Jan 2027   2
@@ -237,7 +239,15 @@ It notes the part, the project and the time, in a file on your computer. The doc
 </picture>
 </p>
 
-Type one command in Claude Code:
+Two commands in Claude Code go through the whole app. The first looks for bugs:
+
+```
+/whole-app-review
+```
+
+A review of one change sees only that change. This one reads all the code, one part of the app at a time, such as orders or chats. It finds what sits between changes, like two jobs that touch the same order at the same moment. The findings go on one list in `docs/`, and Claude fixes them in groups, the worst first.
+
+The second looks for holes:
 
 ```
 /security-check
@@ -277,7 +287,7 @@ my-app/
 │   └── checks          your linter and tests, one per line
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
-│   └── skills/         setup, grilling, docs checkup, security check, verify
+│   └── skills/         setup, grilling, docs checkup, whole-app review, security check, verify
 ├── .githooks/          refuse a push to main and a commit with a key, format each commit
 └── .github/            the pull request template
 ```
@@ -302,6 +312,7 @@ my-app/
 | [`grilling`](.claude/skills/grilling/SKILL.md) | Argues with a spec or a plan while changing it is still cheap |
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | Asks you the questions instead |
 | [`docs-checkup`](.claude/skills/docs-checkup/SKILL.md) | Compares the docs with the code, then sends a session with no memory through them |
+| [`whole-app-review`](.claude/skills/whole-app-review/SKILL.md) | Reviews the code of the whole app, one part at a time, and fixes what it finds |
 | [`security-check`](.claude/skills/security-check/SKILL.md) | Checks the whole app against 33 security rules, scans the code, fixes what it can, and tells you what is still open |
 | [`writing-for-agents`](.claude/skills/writing-for-agents/SKILL.md) | Keeps the pages Claude follows short and unambiguous |
 | `verify` | Starts your app and tries a change. Claude makes it for your project once the first feature runs |

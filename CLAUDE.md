@@ -24,7 +24,7 @@
 - **Say exactly how far a thing got,** in the words of `docs/product.md`: planned, built, on, tested live. "Built" is never reported as "works".
 - **Done means tested live:** run against the real service or device, end to end, with the date and how it was checked written down.
 - **Say what a PR is:** `Kind: feature`, `Kind: fix` or `Kind: other` in its body. `istack merge` refuses a feature with no test or no "Tried:" line, and a fix that isn't proven. An honest "No test: <why>" is better than a wrong kind.
-- **Try every change in the running app** before the PR's review. The project's `verify` skill starts the app and uses it the way a person does, a web page by clicking and typing in a real browser, with test accounts and made-up data. Once per PR is enough, not before each commit, but again when a fix from the review changes what the app does. Write after "Tried:" what you did and what you saw. A PR that adds or changes a feature updates its page in the skill too.
+- **Try every change in the running app** before the PR's review, with the project's `verify` skill: as a person does, a web page by clicking and typing in a real browser, with test accounts and made-up data. Then where faults hide: read the browser console, leave the page open while something happens outside, and repeat it on the lowest plan and with the connection dropped. Once per PR, and again when a review fix changes what the app does. Write after "Tried:" what you did and saw. A PR that adds or changes a feature updates its page in the skill too.
 - **No `verify` skill yet?** Make it with `pstack:create-verification-skill` as soon as `main` has a feature that runs, in a PR of its own, before the next feature.
 - **Every PR keeps the docs true.** It updates its line in `docs/hot.md`, and `docs/architecture/`, `docs/product.md` and `docs/runbooks/` where it changes what they say, and adds or edits an ADR for a lasting technical choice (`docs/adr/README.md` says when). Outside research goes in `docs/research/`, a platform's rules in `docs/platforms/`.
 - **Trunk-based.** Branch from `main`; merge back as soon as your own review is answered. Stacks are at most 3 PRs deep, each branch already in a PR. They merge from the bottom, each next one moved to `main` first (`gh pr edit <n> --base main`).
@@ -57,6 +57,7 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 | Reviewing a diff before merge | `/code-review` |
 | A change to sign-in, payments, customer data or a way in | `/security-review` on its branch before the merge, answered like `/code-review` |
 | Before a release | `docs-checkup`, then `pstack:maintain-verification-skill`, which tries every feature |
+| Before launch | `whole-app-review`: the bugs that reviews of one change can't see |
 | Before launch, or the owner asks if the app is safe | `security-check`: the whole app, not one change |
 | Editing `CLAUDE.md`, a skill, or another page agents follow | `writing-for-agents` |
 | The same mistake twice | `pstack:correct`, ending in a lint rule or test |

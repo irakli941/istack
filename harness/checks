@@ -1,4 +1,4 @@
-# What `istack check` runs before every merge, in order. Any command in any language:
+# What `istack check` runs before every merge, in order, so the quick ones go first. Any command in any language:
 #   check <name>: <command>
 # Write the command itself, not the name of a script that holds it, such as one in package.json. A
 # PR that changes this file says why, and nobody asks when the script changes.
@@ -14,6 +14,9 @@
 # Files that hold a rule, such as the linter's settings. A PR that changes one says why. This file,
 # .claude/settings.json and .githooks/ always count:
 #   guards: <file>
+# What someone still has to do by hand after a merge that changed a file, such as a deploy that
+# doesn't start by itself. `istack merge` ends with it:
+#   after <file or folder>: <step>
 # A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.

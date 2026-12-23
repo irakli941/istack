@@ -62,3 +62,13 @@ Each time Claude stops, `istack unsaved` looks for files the session didn't comm
 - **It is a row in `istack parts` and not a guard in `istack doctor`,** so no project that passes today starts failing.
 
 With it, two more ways round the deny list are closed: `git commit -qn` and `git push origin +branch`. (ADR 0003)
+
+## What a project's history showed, tried before it went in (23 Dec 2026)
+A project went back over everything it had merged and wrote down what the harness had let through. Each idea was then tried on the old code: fresh sessions that didn't know the faults, one with the old rules and one with the new. Only what found more, or saved a run, went in.
+
+- **`whole-app-review` reads the code one part of the app at a time, before launch.** Why: a review of a change sees only that change, and the faults that were left sat between changes. On one part of the old code it found most of the faults that were known by then. Every one of them had passed a review.
+- **Trying a change now names where faults hide:** the browser console, a page left open while something happens outside, the lowest plan, a lost connection. With the old rule a session found none of the known faults in three features. With this one it found more than half, in the same time.
+- **`after <path>: <step>` in `harness/checks`** makes `istack merge` end with what is left to do by hand. Why: a merged change waited for a deploy that doesn't start by itself, and nothing said so.
+- **A proof from `istack prove` holds when only `docs/` changes after it.** Why: one line in a page asked for the same proof again.
+
+Left out, because it changed nothing when we tried it: a rule on how to name a worktree in a review, and a rule to leave the checkout alone during a merge. Sessions did both without it, and the merge's refusal now says to use another worktree. "Look again after an action has ended" and "as a second person" found nothing extra either. Left out without a try: quick checks before slow ones, because `istack check` already runs them in the order they are written and stops at the first failure; and a rule that a cause has to be shown, because pstack's bug playbook asks for it.
