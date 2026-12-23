@@ -36,10 +36,12 @@ One row per rule. **How** names the file or the setting. **Proof** is a test tha
 | A webhook with a wrong or missing signature is refused before anything is saved. | | | |
 | Requests have a size limit. An uploaded file is also checked for its real type, saved under a name we made, and never run. | | | 5.2.1, 5.2.2, 5.3.1, 5.3.2 |
 | Sign-in and public forms have a limit per person and per minute that holds when requests arrive at the same moment. | | | 6.3.1 |
-| No database query, command or code is built by joining text from outside. | | | 1.2.4, 1.2.5, 1.3.2 |
+| No database query, command, file path, template or code is built by joining text from outside. | | | 1.2.4, 1.2.5, 1.3.2, 1.3.7, 5.3.2 |
+| Data from outside is read by a parser that can't run code or open other files: no `pickle`, no unsafe YAML loading, no outside entities in XML. | | | 1.5.1, 1.5.2 |
 | Text people wrote is shown as text, never as HTML. | | | 1.2.1, 1.2.3, 3.2.2 |
 | Opening a link changes nothing. A change needs a POST that comes from our own pages. | | | 3.5.1, 3.5.3 |
 | The server only fetches public addresses, and only redirects to addresses we know. | | | 1.3.6, 3.7.2 |
+| An AI feature can do only what the code lets it, whatever a text it reads tells it to do. Its answer to one person never holds another's data. | | | |
 
 ### Sign-in and access
 | Rule | How | Proof | ASVS |
@@ -57,7 +59,9 @@ One row per rule. **How** names the file or the setting. **Proof** is a test tha
 ### Data, keys and logs
 | Rule | How | Proof | ASVS |
 |---|---|---|---|
+| No key is in the code, in its history or in anything the browser downloads. | | | 13.3.1 |
 | Keys other people trusted us with are encrypted. Keys and links we hand out are stored only as a hash. | | | 11.3.2 |
+| What we encrypt, hash or make unguessable uses the platform's own crypto library, with nothing homemade: no MD5, SHA-1 or `Math.random`. | | | 11.3.1, 11.3.2, 11.4.1, 11.5.1 |
 | Nothing secret or personal is in a web address. | | | 14.2.1 |
 | Logs and the error tracker hold no personal data and no keys. | | | 16.2.5 |
 | An error page shows no code and no details from inside. | | | 16.5.1 |
@@ -66,7 +70,7 @@ One row per rule. **How** names the file or the setting. **Proof** is a test tha
 ### Hosting and accounts
 | Rule | How | Proof | ASVS |
 |---|---|---|---|
-| Everything runs over HTTPS, and browsers are told to insist on it. | | | 3.4.1, 12.2.1 |
+| Everything runs over HTTPS, browsers are told to insist on it, and our own calls to other services check the certificate. | | | 3.4.1, 12.2.1, 12.3.2 |
 | Another site can't put our pages in a frame or read our answers, unless we named it. | | | 3.4.2, 3.4.6 |
 | The database can't be reached from the internet. | | | |
 | Every account that can change the live app has two-factor sign-in, and each key can do only its own job. | | | 13.2.2 |

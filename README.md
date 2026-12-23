@@ -166,11 +166,15 @@ Type one command in Claude Code:
 /security-check
 ```
 
-Claude goes through the whole app with [29 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
+First, Anthropic's own [Claude Security](https://code.claude.com/docs/en/claude-security) reads the code and hunts for holes. Other agents try to disprove each one before it is reported. The scan can take over an hour and uses a lot of your Claude plan, so it asks you before it starts.
+
+Then Claude goes through the whole app with [33 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
 
 It fixes what is safe to fix, each with a test, and writes the proof down in the security page. Then it tells you in plain words whether people can come in, what is still open, and what only you can do.
 
 Run it again whenever you want to know. It starts by correcting what the page says that is no longer true.
+
+Between runs, a change to sign-in, payments or customer data gets `/security-review` before it merges. It is Anthropic's too, and built into Claude Code.
 
 ## What's in the box
 
@@ -221,7 +225,7 @@ my-app/
 | [`grilling`](.claude/skills/grilling/SKILL.md) | Argues with a spec or a plan while changing it is still cheap |
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | Asks you the questions instead |
 | [`docs-checkup`](.claude/skills/docs-checkup/SKILL.md) | Compares the docs with the code, then sends a session with no memory through them |
-| [`security-check`](.claude/skills/security-check/SKILL.md) | Checks the whole app against 29 security rules, fixes what it can, and tells you what is still open |
+| [`security-check`](.claude/skills/security-check/SKILL.md) | Checks the whole app against 33 security rules, scans the code, fixes what it can, and tells you what is still open |
 | [`writing-for-agents`](.claude/skills/writing-for-agents/SKILL.md) | Keeps the pages Claude follows short and unambiguous |
 | `verify` | Starts your app and tries a change. Claude makes it for your project once the first feature runs |
 

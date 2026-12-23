@@ -53,7 +53,8 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 | A spec, plan, roadmap or scope change | `grilling` |
 | A change to what the app does, before its review | `verify`, this project's own |
 | Reviewing a diff before merge | `/code-review` |
-| Before a release | `/security-review`, `docs-checkup`, then `pstack:maintain-verification-skill`, which tries every feature |
+| A change to sign-in, payments, customer data or a way in | `/security-review` on its branch before the merge, answered like `/code-review` |
+| Before a release | `docs-checkup`, then `pstack:maintain-verification-skill`, which tries every feature |
 | Before launch, or the owner asks if the app is safe | `security-check`: the whole app, not one change |
 | Editing `CLAUDE.md`, a skill, or another page agents follow | `writing-for-agents` |
 | The same mistake twice | `pstack:correct`, ending in a lint rule or test |
