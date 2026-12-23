@@ -8,7 +8,7 @@ Each phase ends in something that can be checked, and starts with what takes lon
 The owner's steps are in [owner-todo.md](owner-todo.md).
 
 ## Phase 1: one feature, end to end
-The smallest useful path, deployed and tested live.
+The smallest useful path, deployed and tested live. Once it runs, the `verify` skill is made from it, before phase 2 (`CLAUDE.md` says how).
 
 ## Phase 2: the rest of v1
 

@@ -29,7 +29,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 | What happens | What istack does |
 |---|---|
 | A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and the current state. Every session starts from the current state and looks up the rest. |
-| Claude says "done" about code that nobody ran. | Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested, and the docs check fails when two pages disagree. |
+| Claude says "done" about code that nobody ran. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested, and the docs check fails when two pages disagree. |
 | A bug fix comes with a test that would pass without it. | `istack prove` takes the fix out and runs the test again. A test that still passes is refused. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the pull request until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, it becomes an automatic check that runs before every merge. |
@@ -87,6 +87,20 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 
 </details>
 
+## Claude tries it first
+
+Tests can pass on an app that doesn't open. So before a change is reviewed, Claude starts your app, uses the change the way a person would, and writes what it did and saw into the pull request.
+
+Every app starts and works differently. As soon as your first feature runs, Claude makes a skill for your project, called `verify`. It holds:
+
+- how to start the app, and how to tell that it is ready
+- a page for each feature: where to find it, how to use it, and what should happen
+- what to keep as proof, such as a screenshot
+
+Every session then tries the app the same way. Before a release, Claude goes through all the features.
+
+[pstack](https://github.com/michael-denyer/pstack-claude) knows how to make this skill and keep it current. istack says when.
+
 ## How a change reaches main
 
 <p>
@@ -96,7 +110,7 @@ Paste [these instructions](docs/project-instructions.md) into the project's sett
 </picture>
 </p>
 
-Claude opens a pull request, reviews it with `/code-review`, and runs one command:
+Claude tries the change, opens a pull request, reviews it with `/code-review`, and runs one command:
 
 ```bash
 istack merge 12
@@ -182,7 +196,7 @@ my-app/
 │   └── checks          your linter and tests, one per line
 ├── .claude/
 │   ├── settings.json   dangerous commands, blocked
-│   └── skills/         setup, grilling, docs checkup, security check
+│   └── skills/         setup, grilling, docs checkup, security check, verify
 ├── .githooks/          refuse a push to main and a commit with a key
 └── .github/            the pull request template
 ```
@@ -209,6 +223,7 @@ my-app/
 | [`docs-checkup`](.claude/skills/docs-checkup/SKILL.md) | Compares the docs with the code, then sends a session with no memory through them |
 | [`security-check`](.claude/skills/security-check/SKILL.md) | Checks the whole app against 29 security rules, fixes what it can, and tells you what is still open |
 | [`writing-for-agents`](.claude/skills/writing-for-agents/SKILL.md) | Keeps the pages Claude follows short and unambiguous |
+| `verify` | Starts your app and tries a change. Claude makes it for your project once the first feature runs |
 
 Planning, building and reviewing come from [pstack](https://github.com/michael-denyer/pstack-claude). To use another workflow, change one table in [`CLAUDE.md`](CLAUDE.md).
 

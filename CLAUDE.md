@@ -23,6 +23,8 @@
 - **Grill every spec, plan, roadmap or scope change** with the `grilling` skill before the owner sees it. Here you play both sides: ask the questions, look up the facts in `docs/` and the official documentation, and settle each one yourself. Check the plan against `docs/architecture/` and `docs/adr/` and name any conflict. Always ask "which hard blocks does this need?" too (ADR 0003). Then build.
 - **Say exactly how far a thing got,** in the words of `docs/product.md`: planned, built, on, tested live. "Built" is never reported as "works".
 - **Done means tested live:** run against the real service or device, end to end, with the date and how it was checked written down.
+- **Try every change in the running app** before the PR's review. The project's `verify` skill starts the app and uses it the way a person does, with test accounts and made-up data. Run it once per PR, not before each commit, and write under "Proof" what you did and what you saw. A PR that adds or changes a feature updates its page in the skill too.
+- **No `verify` skill yet?** Make it with `pstack:create-verification-skill` as soon as `main` has a feature that runs, in a PR of its own, before the next feature.
 - **Every PR keeps the docs true.** It updates its line in `docs/hot.md`, and `docs/architecture/`, `docs/product.md` and `docs/runbooks/` where it changes what they say, and adds or edits an ADR for a lasting technical choice (`docs/adr/README.md` says when). Outside research goes in `docs/research/`, a platform's rules in `docs/platforms/`.
 - **Trunk-based.** Branch from `main`; merge back as soon as your own review is answered. Stacks are at most 3 PRs deep, each branch already in a PR. They merge from the bottom, each next one moved to `main` first (`gh pr edit <n> --base main`).
 - **Review before merge.** Run `/code-review` and answer each finding under "## Review" in the PR. Also ask "does this change make `docs/architecture/security.md` wrong?" and correct the page in the same PR. Fix now what loses data or money, opens a hole, or breaks the task. Write the rest down in `docs/hot.md` or a spec ("later:"), or say why not ("dismissed:"). At most two rounds: when serious findings are still left, the change is too big, so make it smaller. A hole this PR opens is fixed in this PR; one already on `main` gets a small PR of its own.
@@ -49,8 +51,9 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 |---|---|
 | Any non-trivial work: feature, bug, refactor, slow page | `pstack:poteto-mode`; it picks the playbook |
 | A spec, plan, roadmap or scope change | `grilling` |
+| A change to what the app does, before its review | `verify`, this project's own |
 | Reviewing a diff before merge | `/code-review` |
-| Before a release | `/security-review`, then `docs-checkup` |
+| Before a release | `/security-review`, `docs-checkup`, then `pstack:maintain-verification-skill`, which tries every feature |
 | Before launch, or the owner asks if the app is safe | `security-check`: the whole app, not one change |
 | Editing `CLAUDE.md`, a skill, or another page agents follow | `writing-for-agents` |
 | The same mistake twice | `pstack:correct`, ending in a lint rule or test |
