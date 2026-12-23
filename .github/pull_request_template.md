@@ -19,9 +19,10 @@ Tried: <!-- what you did in the running app with the `verify` skill, and what yo
 - dismissed: <what, and why>
 With none: No findings -->
 
-<!-- Three more lines, each only when it applies:
+<!-- Four more lines, each only when it applies:
 No test: <why>            a feature that no test can check.
 No failing test: <why>    a bug fix no test can catch. Otherwise run `istack prove`.
+No grilling run: <why>    a spec whose grilling this machine didn't count: where it ran, or why it didn't.
 Guards changed: <why>     a changed check, hook, deny rule or linter setting, or a test that is gone. -->
 
 ## Local checks

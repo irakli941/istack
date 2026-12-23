@@ -20,7 +20,7 @@
 # A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.
-istack: 3
+istack: 4
 
 check docs: istack docs
 check harness: istack doctor

@@ -11,10 +11,12 @@ Teams that publish how their agents work put these steps in code and not in inst
 ## Decision
 - **`istack merge <n>` merges, and nothing else does.** The deny list refuses `gh pr merge` and the same call through the API.
 - It merges the newest `main` into the branch, runs every check on the result and merges that commit only. Merges of one repository wait for each other.
-- **The PR's own rules come first,** because they take seconds: the review is answered, a bug fix is proven, a feature has a test and was tried, a loosened check has a reason, a changed screen is shown.
+- **The PR's own rules come first,** because they take seconds: the review is answered, a bug fix is proven, a feature has a test and was tried, a spec was grilled, a loosened check has a reason, a changed screen is shown.
 - **The PR says what it is,** in a `Kind:` line: feature, fix or other. The rules for a fix and a feature follow from it, not from the words in the title. Each rule has one way out: a written reason.
 - It writes what passed into the PR, so the proof is never typed by hand.
 - **A review ends.** At most two rounds, and a finding can be fixed, written down for later or dismissed with a reason. Without an end, each round finds something smaller and the change grows.
+
+- **A spec needs a counted run of the `grilling` skill that named it.** The spec's own words can't show it: "Settled while grilling" is filled in just as well without a grilling. The hooks that count skills can. A draft can be merged on its own without a run, and a spec that was past `draft` before is left alone.
 
 ## Not done, and why
 - **Checks each time Claude stops.** They slow every step, and a half-done change fails them for no reason.
@@ -24,3 +26,7 @@ Teams that publish how their agents work put these steps in code and not in inst
 ## Consequences
 - A merge takes as long as the checks, unless they already passed on exactly the same files.
 - The review is as honest as whoever writes it. istack sees that each finding has an answer, not that the answer is right. The same goes for the kind and the "Tried:" line: they turn forgetting into a false statement someone can check.
+- Skills are counted on one machine. A spec grilled in the cloud or on another computer needs the line that says so.
+
+## Changes
+- 23 Dec 2026: the rule for specs, with rules level 4.
