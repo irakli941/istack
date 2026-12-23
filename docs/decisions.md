@@ -47,3 +47,7 @@ We compared what this template promises with what really ran in projects that us
 - **The formatter runs on each commit** and no longer after each edit. The old hook saw only Claude's edit tools, and Claude writes most files through the shell.
 
 The rules for pull requests come as rules level 3, so a project that passes today still does until it updates. Left out: a merge that asks the log whether `/code-review` ran, because the log is on one machine and a review on another one counts too. Formatting after each shell command, because it would run on every command to catch the few that write a file. (ADR 0003, ADR 0006)
+
+## Two gaps a project found (23 Dec 2026)
+- **A rule for a commit or a push holds after git's own options too.** `git commit -n` was refused, but `git -C <folder> commit -n` skipped the commit hook, and with it the look for keys. The same way round worked for a forced push. Each of these rules is now in the deny list twice, the second time with `git -*`, and a commit with `-c core.hooksPath=` is refused. Why not a program that reads each command: a deny rule needs nothing installed, and the hooks in `.githooks/` stay behind it. (ADR 0003)
+- **`istack parts` says since when it counts, and what.** It showed 0 for three skills a session had used. Two had run before the hooks came into the project, in the middle of that session. The third was followed by running its script, which no hook sees. Left out: counting every command that touches a skill's folder, because editing or reviewing a skill would then count as using it.
