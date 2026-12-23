@@ -16,6 +16,6 @@ Run once, on a branch, ending in the project's first PR.
 7. **List what needs the owner** in `docs/owner-todo.md`: accounts and approvals first, since they take longest.
 8. **Guard `main` on GitHub.** `gh api repos/{owner}/{repo}/rulesets --input .claude/skills/start-project/main-ruleset.json` makes `main` change only through a pull request, with no force push and no deletion. GitHub refuses it for a private repository on the free plan, and without `gh` there is no way to ask; then the pre-push hook is the guard (ADR 0004), so go on.
 9. **Open the PR** and run the walk test from the `docs-checkup` skill, without the questions about finished work.
-10. **Delete this skill's folder** in the last commit, then review the PR and run `istack merge <n>`. From now on `istack docs` fails on any blank left behind. Then build phase 1.
+10. **Delete this skill's folder** in the last commit, then review the PR and run `istack merge <n>`. From now on `istack docs` fails on any blank left behind. Then build phase 1, which ends with the project's `verify` skill: there is nothing to run before that.
 
 Done when the walk test passes, the PR is merged, `istack check` passes without this folder with no check skipped, and the owner has the to-do list.

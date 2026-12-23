@@ -3,7 +3,7 @@
 ## What changed
 
 ## Proof
-<!-- What was checked, and how far: built, or tested live (docs/product.md says what each means). -->
+<!-- What you did in the running app with the `verify` skill, and what you saw. Then how far it is: built, or tested live (docs/product.md says what each means). -->
 
 ## Review
 <!-- Run /code-review, then one line for each finding:
