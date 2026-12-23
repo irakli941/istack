@@ -48,14 +48,14 @@ export function hero({ compact = false } = {}) {
   const press = tl.anim(CLICKS.flatMap((t) => [[t, { sx: 1, sy: 1 }, 'out'], [t + 0.08, { sx: 1.03, sy: 0.9 }, 'out'], [t + 0.24, { sx: 0.99, sy: 1.04 }, 'io'], [t + 0.36, { sx: 1, sy: 1 }, 'hold']]));
   const appBrick = `<g transform="translate(${CX} ${at(3)})"><g class="${app}"><g class="${press}">${brick(tl, { fill: color.app, label: 'your app', blinks: [7.6, 11.2, 15.7, 19.9, 23.4] })}</g></g></g>`;
   const SPOT = [CX + 30, at(3) - 24]; // where the pointer clicks
+  const AWAY = [SPOT[0] + 46, SPOT[1] - 104]; // it comes from above and leaves there, clear of the faces below
   const hand = tl.anim([
-    [0, { x: SPOT[0] + 330, y: SPOT[1] + 250, o: 0 }, 'hold'],
-    [8.2, { x: SPOT[0] + 330, y: SPOT[1] + 250, o: 1 }, 'out'],
+    [0, { x: AWAY[0], y: AWAY[1], o: 0 }, 'hold'],
+    [8.3, { x: AWAY[0], y: AWAY[1], o: 0 }, 'out'],
     [9.05, { x: SPOT[0], y: SPOT[1], s: 1, o: 1 }, 'hold'],
     ...CLICKS.flatMap((t) => [[t, { x: SPOT[0], y: SPOT[1], s: 1, o: 1 }, 'out'], [t + 0.08, { x: SPOT[0], y: SPOT[1], s: 0.82, o: 1 }, 'out'], [t + 0.22, { x: SPOT[0], y: SPOT[1], s: 1, o: 1 }, 'hold']]),
     [10.6, { x: SPOT[0], y: SPOT[1], o: 1 }, 'in'],
-    [11.3, { x: SPOT[0] + 330, y: SPOT[1] + 250, o: 1 }, 'hold'],
-    [11.35, { x: SPOT[0] + 330, y: SPOT[1] + 250, o: 0 }, 'hold'],
+    [11.2, { x: AWAY[0], y: AWAY[1], o: 0 }, 'hold'],
   ]);
   const rings = CLICKS.map((t) => `<circle r="20" fill="none" stroke="#fff" stroke-width="5" opacity="0" class="${tl.anim([[0, { s: 0.2, o: 0 }, 'hold'], [t, { s: 0.2, o: 1 }, 'out'], [t + 0.45, { s: 1.5, o: 0 }, 'hold']])}"/>`).join('');
   const tryIt = `<g transform="translate(${SPOT[0]} ${SPOT[1]})">${rings}</g><g opacity="0" class="${hand}">${pointer()}</g>`;

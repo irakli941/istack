@@ -25,26 +25,26 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>
 
+You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. istack works with any programming language.
+
+Three words on this page, in case they are new: a **pull request** is one change, waiting to go in. **`main`** is the version of your project that counts. To **merge** is to put the change into `main`.
+
 As a project grows, the same problems come back. istack has an answer for each:
 
 | What goes wrong | What istack does |
 |---|---|
 | A new session doesn't know what was decided last week. | `docs/` holds the scope, the decisions and where work stands. Every session reads where work stands first and looks up the rest. |
-| Claude says "done" about a feature it never opened. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. `istack merge` refuses a feature that has no test, or no line that says how it was tried. |
-| "Built" gets reported as "works". | Every feature has a status: *planned*, *built*, *on* or *tested live*. *Tested live* needs the date and how it was tested. |
-| A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` takes the fix out and runs the test again. A test that still passes proves nothing, and the fix is refused. |
+| Claude says "done" about a feature it never opened. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. `istack merge` asks every feature for its test, and for a line that says how it was tried. |
+| "Built" gets reported as "works". | Every feature is *planned*, *built* or *on*. Whether it was *tested live* is written beside it, with the date and how. |
+| A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` runs the test without the fix. A test that still passes doesn't catch the bug. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the change until it says why. |
-| A mistake you corrected on Monday is back on Thursday. | The second time, it becomes a check that runs before every merge. |
+| A mistake you corrected on Monday is back on Thursday. | The second time, Claude turns it into a check that runs before every merge. |
 | A tool was set up on day one, and nobody knows whether it is used. | `istack parts` shows which parts are on, and when each was last used. |
 | The app is ready for real people, and nobody has checked that it is safe. | `/security-check` goes through the whole app, fixes what it can and tells you what is still open. |
 
-You say what you want, approve one page of scope, and do the few things only you can, such as passwords and payments. It works with any programming language.
-
-Three words on this page, in case they are new: a **pull request** is one change, waiting to go in. **`main`** is the version of your project that counts. To **merge** is to put the change into `main`.
-
 ## Quick start
 
-You need [Claude Code](https://claude.com/product/claude-code), `git` and the [GitHub CLI](https://cli.github.com), on macOS or Linux.
+You need [Claude Code](https://claude.com/product/claude-code), `git` and the [GitHub CLI](https://cli.github.com), signed in to your GitHub account with `gh auth login`, on macOS or Linux.
 
 **1. Make your own private copy.**
 
@@ -52,7 +52,7 @@ You need [Claude Code](https://claude.com/product/claude-code), `git` and the [G
 gh repo create my-app --template irakli941/istack --private --clone
 ```
 
-**2. Install the `istack` program and the workflow plugin.** Once per computer. If the installer says its folder isn't on your `PATH`, carry on. Setup fixes it.
+**2. Install the `istack` program and the workflow plugin.** Once per computer. If the installer mentions your `PATH`, carry on. Claude fixes it during setup.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh
@@ -119,7 +119,7 @@ Every app starts and works differently, so each project gets its own instruction
 
 Every session then tries the app the same way. Before a release, Claude goes through all the features.
 
-[pstack](https://github.com/michael-denyer/pstack-claude) knows how to make this skill and keep it current. istack says when.
+[pstack](https://github.com/michael-denyer/pstack-claude) knows how to make this skill and keep it current. istack's rules tell Claude when to make it and when to use it.
 
 ## How a change reaches main
 
@@ -136,7 +136,7 @@ Claude tries the change, opens a pull request, reviews it with `/code-review`, a
 istack merge 12
 ```
 
-It brings in the newest `main`, runs every check on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
+It brings in the newest `main`, makes sure every check passes on the result, writes what passed into the pull request, and merges that commit and no other. If `main` moves in the meantime, it starts again. The template blocks `gh pr merge` in Claude Code, so this is how Claude merges.
 
 Before the checks run, the pull request has to say what it is, a feature, a fix or something else, and bring its proof:
 
@@ -145,12 +145,10 @@ Before the checks run, the pull request has to say what it is, a feature, a fix 
 | adds a feature | a test, and the line that says how it was tried in the running app |
 | fixes a bug | a test that fails without the fix |
 | changes a screen | a screenshot |
-| deletes or skips a test, silences a lint rule, or changes a check | the reason |
+| deletes or skips a test, switches off a linter rule, or changes a check | the reason |
 | was reviewed | an answer to every finding: fixed, written down for later, or dismissed with a reason |
 
 Where one of these can't be done, the pull request says why.
-
-`istack merge` also refuses when a check fails, on your computer or on GitHub, and when the pull request is a draft, comes from a fork or isn't based on `main`.
 
 A refusal names what is missing. This change skipped two tests:
 
@@ -160,11 +158,19 @@ Not merged: the pull request is not ready
 - guards: write "Guards changed: <why>" in the PR body for 2 fewer tests, "it.skip" added 2×
 ```
 
-It knows how JavaScript, TypeScript, Python, Go, Java, Kotlin, Swift and Rust skip a test or silence a lint rule.
+<details>
+<summary><b>What else it refuses</b></summary>
+<br />
+
+A check that fails, on your computer or on GitHub. A pull request that is marked as a draft, comes from someone else's copy of the repository, or would go into a branch other than `main`.
+
+It knows how JavaScript, TypeScript, Python, Go, Java, Kotlin, Swift and Rust skip a test or switch off a linter rule.
+
+</details>
 
 Keys are caught earlier, each time Claude saves a step of its work as a commit. A commit with a `.env` file, a private key, a database password, or a key from one of 104 services is refused. OpenAI, Stripe, GitHub, AWS, Google, Cloudflare and Shopify are among them. A key from any other service is found by the name beside it: a random value called `api_key`, `token`, `secret` or `password` is refused too.
 
-Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/tree/main/internal/cli), against real git repositories.
+The merge rules and the key search are [tested in istack-cli](https://github.com/irakli941/istack-cli/tree/main/internal/cli), against real git repositories.
 
 ## Once is a fix. Twice is a rule.
 
@@ -175,7 +181,7 @@ Each of these is [tested in istack-cli](https://github.com/irakli941/istack-cli/
 </picture>
 </p>
 
-Claude can skip an instruction. A check has to pass before `istack merge` merges. So istack keeps the instructions short and moves what it can into checks:
+Claude can skip an instruction, but a check has to pass before `istack merge` merges. So istack keeps the instructions short and moves what it can into checks:
 
 1. **A bug fix starts with a failing test.** `istack prove` shows that the test catches the bug.
 2. **The second time a mistake shows up, it becomes a check:** a lint rule whose message names the cause and the fix, or a test.
@@ -190,7 +196,7 @@ Claude can skip an instruction. A check has to pass before `istack merge` merges
 </picture>
 </p>
 
-A skill can sit in a project for months without running once, and nothing looks wrong. So istack counts every use. Here, nobody has run the docs checkup yet:
+A part that is switched on and never used looks the same as one that is used every day. So istack counts each time a skill, a check or a merge runs. Here, nobody has run the docs checkup yet:
 
 ```
 $ istack parts
@@ -231,15 +237,15 @@ Type one command in Claude Code:
 /security-check
 ```
 
-First, Anthropic's own [Claude Security](https://code.claude.com/docs/en/claude-security) reads the code and hunts for holes. Other agents try to disprove each one before it is reported. The scan can take over an hour and uses a lot of your Claude plan, so it asks you before it starts.
+First, Anthropic's own [Claude Security](https://code.claude.com/docs/en/claude-security) reads the code and hunts for holes. Other agents try to disprove each one before it is reported. The scan takes a while and uses a lot of your Claude plan, so it asks you before it starts. The first time, Claude installs it and asks you to type the command again.
 
 Then Claude goes through the whole app with [33 rules](docs/architecture/security.md#checklist), such as "one customer never sees another's data", and looks for proof of each one. They were compared with [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the public security standard for web apps. For sign-in, payments and customer data it reads that standard's full chapters. It also looks for packages with known holes.
 
 It fixes what is safe to fix, each with a test, and writes the proof down in the security page. What needs your password, your payment or your account goes on your list, with the exact steps. Then it tells you in plain words whether people can come in and what is still open.
 
-Run it again whenever you want to know. It starts by correcting what the page says that is no longer true.
+Run it again whenever you want to know. Each run also corrects what the security page says that is no longer true.
 
-Between runs, a change to sign-in, payments or customer data gets `/security-review` before it merges. It is Anthropic's too, and built into Claude Code.
+Between runs, Claude runs `/security-review` on a change to sign-in, payments or customer data before it merges. It is Anthropic's too, and built into Claude Code.
 
 ## What's in the box
 
@@ -250,7 +256,7 @@ Between runs, a change to sign-in, payments or customer data gets `/security-rev
 </picture>
 </p>
 
-Every part is a plain file you can read and change.
+Everything in your project is a plain file you can read and change.
 
 ```
 my-app/
@@ -270,7 +276,7 @@ my-app/
 └── .github/            the pull request template
 ```
 
-**Commands.** All of them are one program, [`istack`](https://github.com/irakli941/istack-cli), a single file with nothing else to install.
+**Commands.** All of them are one program, [`istack`](https://github.com/irakli941/istack-cli), a single file.
 
 | Command | What it does |
 |---|---|
@@ -298,17 +304,17 @@ Planning, building and reviewing come from [pstack](https://github.com/michael-d
 
 ## Updating
 
-When a new version is out, tell Claude to run one command in your project:
+When [a new version](https://github.com/irakli941/istack-cli/releases) is out, tell Claude to run one command in your project:
 
 ```bash
 istack update
 ```
 
-It updates the program on your computer and the files in your project: the rules, the skills, the git hooks and the blocked commands. They arrive as a pull request, so your checks run before anything changes.
+It replaces the program on your computer right away. The files in your project come as a pull request: the rules, the skills, the git hooks and the blocked commands. Your checks run before any of them reaches `main`.
 
 What you changed stays. A rule you added is still there. When you and istack changed the same line, Claude sees both and settles it.
 
-You choose when. A project on an older version keeps working.
+Nothing updates by itself, and a project on an older version keeps working.
 
 If your `istack` doesn't know the command yet, run the install line from step 2 once more. From then on, `istack update` is enough.
 
@@ -386,7 +392,7 @@ No. They run on your computer, so a private repository costs nothing. If the rep
 <summary><b>Why is the program written in Go?</b></summary>
 <br />
 
-Go builds one small file per platform. It needs nothing else installed, works with a project in any language, and behaves the same on every machine.
+Go builds one small file per platform. It runs without Node or Python, works with a project in any language, and behaves the same on every machine.
 
 </details>
 

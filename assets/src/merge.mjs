@@ -16,7 +16,7 @@ export function merge({ compact = false } = {}) {
   const BW = compact ? 116 : 136;
   const BH = 50;
   const ROAD = compact ? 104 : 304; // the line everything moves along
-  const START = compact ? 176 : 120;
+  const START = compact ? 200 : 120;
   const END = compact ? 640 : 1058;
   const spot = (i) => (compact ? 262 + i * 88 : 300 + i * 188);
   const place = (along) => (compact ? { x: ROAD, y: along } : { x: along, y: ROAD });
