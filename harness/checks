@@ -14,13 +14,16 @@
 # Files that hold a rule, such as the linter's settings. A PR that changes one says why. This file,
 # .claude/settings.json and .githooks/ always count:
 #   guards: <file>
+# Files where a mistake can't lose data or money, such as the texts people read or the colours. A PR
+# that changes nothing else needs no review, kind or proof; every check still runs. Never list code:
+#   light: <file or folder>
 # What someone still has to do by hand after a merge that changed a file, such as a deploy that
 # doesn't start by itself. `istack merge` ends with it:
 #   after <file or folder>: <step>
 # A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.
-istack: 4
+istack: 5
 
 check docs: istack docs
 check harness: istack doctor

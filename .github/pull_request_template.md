@@ -7,6 +7,8 @@ other     the rest -->
 
 ## What changed
 
+Decided in chat: <!-- "nothing", or what the owner decided while this was made and the page that has it now. -->
+
 ## Proof
 Tried: <!-- what you did in the running app with the `verify` skill, and what you saw. A feature needs this line. When it can't be tried: "Not tried: <why>". -->
 
@@ -19,9 +21,11 @@ Tried: <!-- what you did in the running app with the `verify` skill, and what yo
 - dismissed: <what, and why>
 With none: No findings -->
 
-<!-- Four more lines, each only when it applies:
+<!-- Six more lines, each only when it applies:
 No test: <why>            a feature that no test can check.
 No failing test: <why>    a bug fix no test can catch. Otherwise run `istack prove`.
+Docs unchanged: <why>     work that changes nothing docs/hot.md or docs/product.md says.
+Same session: <why>       a second task in one session.
 No grilling run: <why>    a spec whose grilling this machine didn't count: where it ran, or why it didn't.
 Guards changed: <why>     a changed check, hook, deny rule or linter setting, or a test that is gone. -->
 

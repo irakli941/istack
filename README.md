@@ -38,7 +38,7 @@ As a project grows, the same problems come back. istack has an answer for each:
 | Claude says "done" about a feature it never opened. | Claude starts your app and [tries each change](#claude-tries-it-first) the way a person would. `istack merge` asks every feature for its test, and for a line that says how it was tried. |
 | Claude says it questioned its own plan, and never did. | `istack merge` looks for [the run of the `grilling` skill](#a-plan-gets-questioned-first) on that plan. |
 | "Built" gets reported as "works". | Every feature is *planned*, *built* or *on*. Whether it was *tested live* is written beside it, with the date and how. |
-| A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` runs the test without the fix. A test that still passes doesn't catch the bug. |
+| A bug fix comes with a test that passes whether or not the bug is fixed. | `istack prove` runs the test without the fix. One that still passes, never ran, or failed for another reason doesn't count. |
 | A test gets in the way, so it is skipped or deleted. | `istack merge` refuses the change until it says why. |
 | A mistake you corrected on Monday is back on Thursday. | The second time, Claude turns it into a check that runs before every merge. |
 | Work sits on your computer for days, and is gone if the computer breaks. | Before Claude stops, istack looks for work that isn't on GitHub and tells Claude to save it. |
@@ -317,7 +317,7 @@ my-app/
 |---|---|
 | `istack check` | Runs every check in [`harness/checks`](harness/checks), on your computer |
 | `istack merge` | Merges a pull request, as above |
-| `istack prove` | Shows that a bug fix's test fails without the fix |
+| `istack prove` | Shows that a bug fix's test fails on its own check without the fix |
 | `istack docs` | Finds broken links, pages nothing links to, out-of-date pages, and pages that disagree about a feature's status |
 | `istack doctor` | Tries the guards with a made-up push to `main` and a made-up key, tries the formatter on a commit, and reads the list of blocked commands |
 | `istack parts` | Shows which parts are on, and when each was last used |
