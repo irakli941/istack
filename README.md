@@ -21,7 +21,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/irakli941/istack/actions/workflows/selftest.yml"><img src="https://github.com/irakli941/istack/actions/workflows/selftest.yml/badge.svg" alt="Self-test" /></a>
   <a href="https://github.com/irakli941/istack-cli/releases/latest"><img src="https://img.shields.io/github/v/release/irakli941/istack-cli?label=istack-cli&color=5B9BFF" alt="Latest istack-cli release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-35D58A" alt="License: MIT" /></a>
 </p>

@@ -90,4 +90,6 @@ The owner asked what was weak after a project had been built with istack for a d
 - **A PR brings `docs/hot.md` up to date and says what was decided in chat,** and `istack docs` finds a feature that the roadmap doesn't name. Why: decisions came faster than the pages changed. A program can't hear a chat, so this makes Claude answer the question; it can't tell whether the answer is right.
 - **A change to only the `light:` paths needs no review, kind or proof.** Why: a changed word took the same steps as a payment. The project lists the paths and istack compares the files, so Claude can't call its own change small. Left out: a limit on the number of lines, because one line of code can lose money. Tests, guards and code beside the words are never light, and every check still runs.
 
+- **No tests on GitHub Actions, the kit's own included.** Why: the owner wants them on their Mac.
+
 Rules level 5, except for `istack prove`: a wrong "proved" is wrong at every level, so a proof from before has to be made again. (ADR 0006)
