@@ -1,6 +1,6 @@
 # Roadmap
 
-What comes in which order. The state of each feature is in [product.md](product.md).
+What comes in which order. The state of each feature is in [product.md](product.md). Every feature there is named here once, in the same words: `istack docs` compares them.
 
 Each phase ends in something that can be checked, and starts with what takes longest to arrive from outside: accounts, approvals, reviews.
 

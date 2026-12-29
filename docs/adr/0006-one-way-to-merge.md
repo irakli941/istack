@@ -29,4 +29,5 @@ Teams that publish how their agents work put these steps in code and not in inst
 - Skills are counted on one machine. A spec grilled in the cloud or on another computer needs the line that says so.
 
 ## Changes
+- 29 Dec 2026: rules level 5: docs, one task per session, and a shorter way for light changes. `istack prove` looks at why the test failed.
 - 23 Dec 2026: the rule for specs, with rules level 4.

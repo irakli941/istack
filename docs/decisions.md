@@ -81,3 +81,15 @@ In a project, Claude wrote a feature's plan in the cloud, asked itself some ques
 - **A session without istack or pstack writes no code and says what is missing.** Why it is only a written rule: the cloud threads of a Claude project don't run a repository's hooks or its deny list, so no check of ours starts there. The merge, on the owner's computer, is where the spec is caught.
 
 Left out: a block on writing code before the grilling, because it would also stop the small fixes that need no spec; a check that pstack was used, because a merge can't tell a change that needed it from one that didn't; and a judgment of how good the questions were. Rules level 4. (ADR 0006)
+
+## Four weak spots, after a first day of building with it (29 Dec 2026)
+The owner asked what was weak after a project had been built with istack for a day.
+
+- **`istack prove` says "proved" only when the same test ran both times and failed on its own check.** Why: any failure counted, so code that no longer compiled without the fix was "proved", and so was a test name that matched nothing. It reads the reports of go test, vitest, jest and pytest. For another runner, `--failure '<text>'` names what the test prints, and that text has to be in the test. `--since <commit>` takes out only the fix when the code it fixes is new on the branch.
+- **A session that merged a task is told to leave the next one to a fresh session,** and `istack merge` asks for a reason when it doesn't. Why: the rule was only text, and a session went past it until the owner asked, twice. Why not a hard stop: the owner may want to go on, and a question is no new task.
+- **A PR brings `docs/hot.md` up to date and says what was decided in chat,** and `istack docs` finds a feature that the roadmap doesn't name. Why: decisions came faster than the pages changed. A program can't hear a chat, so this makes Claude answer the question; it can't tell whether the answer is right.
+- **A change to only the `light:` paths needs no review, kind or proof.** Why: a changed word took the same steps as a payment. The project lists the paths and istack compares the files, so Claude can't call its own change small. Left out: a limit on the number of lines, because one line of code can lose money. Tests, guards and code beside the words are never light, and every check still runs.
+
+- **No tests on GitHub Actions, the kit's own included.** Why: the owner wants them on their Mac.
+
+Rules level 5, except for `istack prove`: a wrong "proved" is wrong at every level, so a proof from before has to be made again. (ADR 0006)
