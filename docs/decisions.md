@@ -93,3 +93,6 @@ The owner asked what was weak after a project had been built with istack for a d
 - **No tests on GitHub Actions, the kit's own included.** Why: the owner wants them on their Mac.
 
 Rules level 5, except for `istack prove`: a wrong "proved" is wrong at every level, so a proof from before has to be made again. (ADR 0006)
+
+## Parallel sessions share one page (29 Dec 2026)
+- **git keeps both lines when two sessions change `docs/hot.md`,** and `istack docs` warns from 3,000 characters and fails from 4,000. Why: three sessions side by side clashed there four times in one evening, because every PR brings the page up to date. Left out: a page for each session, because every session would then have to load all of them, and nobody takes the old ones away. The price is that an old line can stay beside its new one until someone takes it out.
