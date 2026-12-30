@@ -14,6 +14,9 @@ Two workflow packs bring two sets of plan, review and ship steps that contradict
 - **Upkeep is checked.** `istack docs` fails on a pointer to something missing, an orphan page, a feature or ADR whose status differs between two pages, a stale `hot.md`, or a `CLAUDE.md` grown too long. It warns about outside facts older than 180 days. The `docs-checkup` skill covers whether pages are still true.
 - **The files alone are enough.** The walk test in `docs-checkup` sends an agent with no memory through the docs. State lives in them too: a spec's status line says what is left.
 
+## Changes
+- 30 Dec 2026: pstack is a copy in `.claude/`, made by `harness/copy-pstack.sh`, and no longer a plugin, so that cloud threads have it too. `harness/pstack` names the release. The copy leaves out pstack's own tests, the `pstack:` before each name and its session hook. Its MIT licences are in `.claude/skills/poteto-mode/references/licenses`.
+
 ## Not done, and why
 `hot.md`, the fold and the wider docs lint are ideas from [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) (MIT, checked 21 Dec 2026). The plugin itself is left out: it is a 15-skill pack for research notes that would sit beside pstack, and it needs Python.
 

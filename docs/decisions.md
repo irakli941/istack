@@ -102,6 +102,6 @@ The owner decided it: a cloud thread writes code only when istack and pstack wor
 
 - **`harness/cloud.sh` installs istack and what the project needs, tries each, and ends with "cloud: ready" or "NOT READY".** Why a script: every thread setting itself up by hand would skip a part and go on. Why `CLAUDE.md` has to name it: [a Claude project's cloud threads](https://code.claude.com/docs/en/claude-projects.md#what-threads-pick-up-from-your-repositories) don't run a repository's hooks, so nothing can start it.
 - **Building there is allowed without Claude's blocked commands.** They don't load in those threads either, and nothing inside can switch them on. The git hooks do work: no push to `main`, no key in a commit. Skipping them and a force push are only a written rule there. The merge stays on the owner's computer, where every check runs again.
-- **pstack comes from the owner's claude.ai account,** so its version can differ from the one on their computer.
+- **pstack is copied into the repository,** version 1.0.0, and the plugin is off. Why: a cloud thread loads skills from a repository and no plugin from its settings, and now every machine uses the same version. The price is 2.9 MB, and a new release comes only with `sh harness/copy-pstack.sh <release>`. Its session hook, which only said when to use it, is gone; `CLAUDE.md` says the same. (ADR 0002)
 
 This replaces "a session without istack or pstack writes no code" for the cloud. (ADR 0004)

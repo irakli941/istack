@@ -55,14 +55,10 @@ You need [Claude Code](https://claude.com/product/claude-code), `git` and the [G
 gh repo create my-app --template irakli941/istack --private --clone
 ```
 
-**2. Install the `istack` program and the workflow plugin.** Once per computer. If the installer mentions your `PATH`, carry on. Claude fixes it during setup.
+**2. Install the `istack` program.** Once per computer. If the installer mentions your `PATH`, carry on. Claude fixes it during setup.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/irakli941/istack-cli/main/install.sh | sh
-```
-
-```bash
-claude plugin install pstack --marketplace michael-denyer/pstack-claude
 ```
 
 **3. Open the folder and say what you want.**
@@ -221,14 +217,13 @@ A part that is switched on and never used looks the same as one that is used eve
 ```
 $ istack parts
 PART                  STATE              LAST USED    TIMES
-pstack                on, version 1.0.0  9 Jan 2027   31
-  pstack:deslop                          6 Jan 2027   4
-  pstack:poteto-mode                     9 Jan 2027   27
+deslop                on                 6 Jan 2027   4
 docs-checkup          on                 never        0
 grill-me              on                 24 Dec 2026  1
 grilling              on                 8 Jan 2027   5
   docs/specs/split.md                    8 Jan 2027   2
   docs/specs/tips.md                     29 Dec 2026  1
+poteto-mode           on                 9 Jan 2027   27
 security-check        on                 7 Jan 2027   1
 verify                on                 9 Jan 2027   9
 whole-app-review      on                 7 Jan 2027   1

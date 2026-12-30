@@ -43,3 +43,6 @@ check lint: {{LINT_COMMAND}}
 check test: {{TEST_COMMAND}}
 tests: {{TEST_FILES}}
 guards: {{LINT_SETTINGS}}
+copied: .claude/skills/create-verification-skill
+copied: .claude/skills/poteto-mode
+copied: .claude/skills/setup-pstack

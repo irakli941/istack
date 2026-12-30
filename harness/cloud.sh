@@ -44,14 +44,15 @@ need "git hooks (istack doctor)" istack doctor
 # doctor reads the blocked commands and Claude's hooks in .claude/settings.json, but the threads of
 # a Claude project never load them, and nothing in here can switch them on.
 echo "note     blocked commands and Claude's hooks may not run here. Their rules still hold: no"
-echo "         --no-verify, no force push, no merge. Git itself refuses a push to main and a key."
+echo "         --no-verify, no force push, no merge, no rm -rf, no live service (ADR 0008). Git"
+echo "         itself refuses a push to main and a key."
 
-# Plugins reach a cloud session only from the owner's claude.ai account.
-pstack() {
-  find "$HOME/.claude/plugins" -path '*poteto-mode/SKILL.md' 2>/dev/null | grep -q . ||
-    { echo "Turn pstack on at https://claude.ai/customize/plugins, then start a new session."; return 1; }
-}
-need "pstack" pstack
+# Only a copy in the repository reaches every cloud thread (ADR 0002). Whether Claude lists its
+# skills can't be seen from here.
+need "pstack $(head -n 1 harness/pstack)" test -f .claude/skills/poteto-mode/SKILL.md
+echo "note     no poteto-mode among the skills you can call? Then this session is not ready either."
+echo "         An agent of pstack is not among your agent types? Start general-purpose instead, and"
+echo "         have it read .claude/agents/<name>.md first."
 
 # The project's own: its language, its packages, its test database and browser. Each one is a
 # `need` line that installs it and tries it, such as:
