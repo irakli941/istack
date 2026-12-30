@@ -96,3 +96,12 @@ Rules level 5, except for `istack prove`: a wrong "proved" is wrong at every lev
 
 ## Parallel sessions share one page (29 Dec 2026)
 - **git keeps both lines when two sessions change `docs/hot.md`,** and `istack docs` warns from 3,000 characters and fails from 4,000. Why: three sessions side by side clashed there four times in one evening, because every PR brings the page up to date. Left out: a page for each session, because every session would then have to load all of them, and nobody takes the old ones away. The price is that an old line can stay beside its new one until someone takes it out.
+
+## The cloud may build when a script says it can (30 Dec 2026)
+The owner decided it: a cloud thread writes code only when istack and pstack work there.
+
+- **`harness/cloud.sh` installs istack and what the project needs, tries each, and ends with "cloud: ready" or "NOT READY".** Why a script: every thread setting itself up by hand would skip a part and go on. Why `CLAUDE.md` has to name it: [a Claude project's cloud threads](https://code.claude.com/docs/en/claude-projects.md#what-threads-pick-up-from-your-repositories) don't run a repository's hooks, so nothing can start it.
+- **Building there is allowed without Claude's blocked commands.** They don't load in those threads either, and nothing inside can switch them on. The git hooks do work: no push to `main`, no key in a commit. Skipping them and a force push are only a written rule there. The merge stays on the owner's computer, where every check runs again.
+- **pstack is copied into the repository,** version 1.0.0, and the plugin is off. Why: a cloud thread loads skills from a repository and no plugin from its settings, and now every machine uses the same version. The price is 2.9 MB, and a new release comes only with `sh harness/copy-pstack.sh <release>`. Its session hook, which only said when to use it, is gone; `CLAUDE.md` says the same. (ADR 0002)
+
+This replaces "a session without istack or pstack writes no code" for the cloud. (ADR 0004)
