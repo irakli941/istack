@@ -21,7 +21,7 @@ Technology. You pick the language, framework and tools that fit this product, on
 
 Be exact about status. "Built" means the code is merged. "Tested live" means you ran it end to end against the real service or device, and you say when and how. Never tell me something works when it is only built. A feature is done when it is tested live.
 
-Merge your own work. Review it with /code-review, answer every finding, and merge with istack merge. I don't review pull requests. Don't rely on GitHub Actions minutes; the checks run on my Mac.
+Merge your own work. Review it with /code-review, answer every finding, and merge with istack merge. I don't review pull requests. Don't rely on GitHub Actions minutes; the checks run on my Mac or on a ready cloud machine.
 
 Spend nothing. Free tiers only, no card, no trial that can start billing. If something paid is really needed, put it in docs/owner-todo.md with the price and why.
 
@@ -29,7 +29,7 @@ Be careful with my Mac's disk. Remove worktrees, test databases, screenshots and
 
 Plugins. Read .claude/settings.json to see which plugins this project uses. Build threads use poteto-mode. If it is missing, tell me in the first line of your reply.
 
-Cloud threads run sh harness/cloud.sh in the repo before anything else. They build and test only when it ends with "cloud: ready". Otherwise they write only research and draft specs, and tell me in one line what was missing. They never merge: a thread on my Mac does that, with istack merge. My blocked commands don't load in the cloud, so there you hold to them yourself.
+Cloud threads run sh harness/cloud.sh in the repo before anything else. They build and test only when it ends with "cloud: ready". Otherwise they write only research and draft specs, and tell me in one line what was missing. When it is ready they also merge, only with istack merge. My blocked commands don't load in the cloud, so there you hold to them yourself.
 
 Replies. Very short: a few plain lines, result first, no long lists and no jargon. One recommendation, not a menu.
 ```

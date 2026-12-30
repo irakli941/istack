@@ -105,3 +105,13 @@ The owner decided it: a cloud thread writes code only when istack and pstack wor
 - **pstack is copied into the repository,** version 1.0.0, and the plugin is off. Why: a cloud thread loads skills from a repository and no plugin from its settings, and now every machine uses the same version. The price is 2.9 MB, and a new release comes only with `sh harness/copy-pstack.sh <release>`. Its session hook, which only said when to use it, is gone; `CLAUDE.md` says the same. (ADR 0002)
 
 This replaces "a session without istack or pstack writes no code" for the cloud. (ADR 0004)
+
+## Merging no longer needs the Mac (30 Dec 2026)
+The owner asked why finished work is tested on their Mac at all, and wanted finished pieces joined in one branch and tested together there.
+
+- **`istack merge` runs on a ready cloud machine too.** What stopped it was only that it asked GitHub with `gh pr`, which cloud sessions refuse. The same questions through `gh api` are allowed there, merging included; it was tried on GitHub between throwaway branches.
+- **One turn to merge for all machines, in the branch `istack-ledger`.** Why a branch: a lock on the Mac can't be seen from the cloud, GitHub's own branch protection and merge queue aren't on the free plan, and a push that only adds a commit is something GitHub refuses when another machine was quicker.
+- **A full check counts on every machine when the files are exactly the same.** Why: the Mac ran again what the cloud had just passed. The price: a fault that only a Mac shows isn't found by such a merge.
+- **Several finished PRs are joined, tested once and merged once.** Why: each merge changes `main`, so ten waiting PRs meant ten full test runs. (ADR 0004, ADR 0006)
+
+This replaces "the merge stays on the owner's computer" of the same day.
