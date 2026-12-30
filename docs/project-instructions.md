@@ -27,9 +27,9 @@ Spend nothing. Free tiers only, no card, no trial that can start billing. If som
 
 Be careful with my Mac's disk. Remove worktrees, test databases, screenshots and logs as soon as a pull request merges. At most 3 builds at once. Close browser tabs when done.
 
-Plugins. Read .claude/settings.json to see which plugins this project uses. Build threads run on my Mac and use pstack:poteto-mode. If a plugin you expect is missing, tell me in the first line of your reply.
+Plugins. Read .claude/settings.json to see which plugins this project uses. Build threads use pstack:poteto-mode. If a plugin you expect is missing, tell me in the first line of your reply.
 
-Cloud threads don't build. They have no istack, git hooks or blocked commands, and pstack only if I turned it on for them. There, write only research and draft specs, tell me in one line what was missing, and leave the code to a thread on my Mac.
+Cloud threads run sh harness/cloud.sh in the repo before anything else. They build and test only when it ends with "cloud: ready". Otherwise they write only research and draft specs, and tell me in one line what was missing. They never merge: a thread on my Mac does that, with istack merge. My blocked commands don't load in the cloud, so there you hold to them yourself.
 
 Replies. Very short: a few plain lines, result first, no long lists and no jargon. One recommendation, not a menu.
 ```

@@ -22,7 +22,7 @@
 - **A light change** touches only the `light:` paths in `harness/checks`, such as wording. It needs a look at the screen and `istack merge`: no spec, pstack or review.
 - **Spec first.** Every feature starts with a short spec in `docs/specs/`.
 - **Grill every spec, plan, roadmap or scope change** before the owner sees it: call the `grilling` skill with the file's path, which `istack merge` looks for. Play both sides, with facts from `docs/` and the official docs. Name any conflict with `docs/architecture/` or `docs/adr/`. Always ask "which hard blocks does this need?" (ADR 0003).
-- **No `istack` or pstack here,** as in the cloud? Tell the owner in one line, and write no code.
+- **In the cloud, run `sh harness/cloud.sh` first.** Write code only when it ends with `cloud: ready`. Otherwise tell the owner in one line what is missing, and write no code. Never merge from there.
 - **Say exactly how far a thing got,** in the words of `docs/product.md`: planned, built, on, tested live. "Built" is never reported as "works".
 - **Done means tested live:** run against the real service or device, end to end, with the date and how it was checked written down.
 - **Say what a PR is:** `Kind: feature`, `Kind: fix` or `Kind: other` in its body. An honest "No test: <why>" is better than a wrong kind.
