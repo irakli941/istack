@@ -15,7 +15,8 @@ Free GitHub Actions minutes for private repos run out, and nothing here may be b
 - Where GitHub's plan allows it, a ruleset on `main` refuses the same pushes on GitHub's side. Setup tries to add it.
 
 ## Changes
-- 30 Dec 2026: a cloud thread may run the checks and build, once `harness/cloud.sh` ends with "cloud: ready". What merges is still checked on the Mac.
+- 30 Dec 2026: a ready cloud thread may merge too, with `istack merge`. A full check that passed on exactly the same files counts on every machine, so the Mac doesn't run it again (ADR 0006).
+- 30 Dec 2026: a cloud thread may run the checks and build, once `harness/cloud.sh` ends with "cloud: ready". What merges was still checked on the Mac then.
 - 29 Dec 2026: nothing runs on GitHub Actions, the kit's own self-test included. The owner asked for it.
 - 22 Dec 2026: rules level 2. The proof is written by `istack merge` instead of pasted.
 - 21 Dec 2026: the harness moved out of the project. The `sh` and Perl scripts in `harness/` became the `istack` program, with the rules level in `harness/checks` and a ruleset on `main` where the plan allows one.
@@ -24,4 +25,4 @@ Free GitHub Actions minutes for private repos run out, and nothing here may be b
 - On a free private repo GitHub itself doesn't stop a merge with failing checks. For Claude the deny list does; someone who merges on GitHub's page can still skip them.
 - The git hooks stop slips, not intent.
 - A new machine needs istack installed once. Until then `istack check` is a command that isn't found, and Claude Code reports an error each time a skill runs, naming the missing command (Claude Code 2.1.295 or later). The commit hook says that nothing was formatted.
-- The tests run on Linux too when a cloud thread builds. A test can fail there alone, and is slower.
+- The tests run on Linux too when a cloud thread builds. A test can fail there alone, and is slower. A fault that only a Mac shows can reach `main`.

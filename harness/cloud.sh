@@ -4,7 +4,7 @@
 # project don't run the hooks in .claude/settings.json, so nothing starts it by itself. On the
 # owner's Mac it does nothing.
 #
-# It ends with one line. Only "cloud: ready" allows writing code. A second run takes a few seconds.
+# It ends with one line. Only "cloud: ready" allows writing code and merging. A second run takes a few seconds.
 set -u
 [ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud: not a cloud session, nothing to do"; exit 0; }
 cd "$(dirname "$0")/.." || exit 1
@@ -44,8 +44,8 @@ need "git hooks (istack doctor)" istack doctor
 # doctor reads the blocked commands and Claude's hooks in .claude/settings.json, but the threads of
 # a Claude project never load them, and nothing in here can switch them on.
 echo "note     blocked commands and Claude's hooks may not run here. Their rules still hold: no"
-echo "         --no-verify, no force push, no merge, no rm -rf, no live service (ADR 0008). Git"
-echo "         itself refuses a push to main and a key."
+echo "         --no-verify, no force push, no rm -rf, no live service (ADR 0008), and no merge except"
+echo "         with istack merge. Git itself refuses a push to main and a key."
 
 # Only a copy in the repository reaches every cloud thread (ADR 0002). Whether Claude lists its
 # skills can't be seen from here.
