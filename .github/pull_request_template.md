@@ -25,7 +25,7 @@ With none: No findings -->
 No test: <why>            a feature that no test can check.
 No failing test: <why>    a bug fix no test can catch. Otherwise run `istack prove`.
 Docs unchanged: <why>     work that changes nothing docs/hot.md or docs/product.md says.
-Same session: <why>       a second task in one session.
+Same session: <why>       a second task in one session, such as a brief with several PRs.
 No grilling run: <why>    a spec whose grilling this machine didn't count: where it ran, or why it didn't.
 Guards changed: <why>     a changed check, hook, deny rule or linter setting, or a test that is gone. -->
 
@@ -33,4 +33,4 @@ Guards changed: <why>     a changed check, hook, deny rule or linter setting, or
 <!-- `istack merge <n>` writes this. -->
 
 ## Screenshots
-<!-- When the PR changes something people see: the changed screens from the running app. If none can be taken, write "No screenshots:" and why, on its own line. `istack check` looks for it. -->
+<!-- When the PR changes something people see: the changed screens from the running app, as ![what it shows](link) or <img src="link">, not only file names. If none can be taken, write "No screenshots:" and why, on its own line. `istack check` looks for it. -->

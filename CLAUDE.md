@@ -57,7 +57,7 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 | A spec, plan, roadmap or scope change | `grilling` |
 | A change to what the app does, before its review | `verify`, this project's own |
 | Reviewing a diff before merge | `/code-review` |
-| A change to sign-in, payments, customer data or a way in | `/security-review` on its branch before the merge, answered like `/code-review` |
+| A change to sign-in, payments, customer data or a way in | `/security-review` on its branch before the merge, answered like `/code-review`. In a worktree, check that it names your branch: it can read the folder the session was opened in |
 | Before a release | `docs-checkup`, then `pstack:maintain-verification-skill`, which tries every feature |
 | Before launch | `whole-app-review`: the bugs that reviews of one change can't see |
 | Before launch, or the owner asks if the app is safe | `security-check`: the whole app, not one change |
